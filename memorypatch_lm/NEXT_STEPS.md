@@ -29,10 +29,11 @@ Qwen. Git identity is a local placeholder (`yagya@local`) — change with
 - **Patch-verification benchmark** (Task 6): `run_verification_benchmark.py`
   measures the verifier on 10 crafted patches (valid + adversarial) with known
   outcomes. Measured: accept/reject/overall accuracy all **1.0** (10/10).
+- **Canonicalized extraction keys** (Task 5): `canonicalize.py` normalizes every
+  claim key to `domain.entity.attribute` (post-processed, LLM-independent);
+  covered by `run_canonicalization_tests.py` (12 cases + invariants, all pass).
 
 ### Remaining onward
-- Task 5: canonicalize noisy LLM extraction keys (`domain.entity.attribute`) +
-  canonicalization tests.
 - Task 7: scale the open-world benchmark to 50 -> 200 users / 500+ route
   examples across all categories.
 - Task 8: no fine-tuning required (the contribution is the model-independent
@@ -281,6 +282,21 @@ confidence: number
 ```
 
 Add canonicalization tests.
+
+**Status: DONE (2026-07-09).** Implemented `src/memorypatch_lm/canonicalize.py`
+(`canonicalize_key`, `is_canonical`) and wired it into
+`LLMAnalyzer._canonicalize_knowledge_claim` so every extracted claim key is
+normalized to a stable dot-separated `domain.entity.attribute` form: lowercase,
+alnum-only segments, stopwords removed, capped to 3 segments (first + last two
+for long phrases). The prompt now also explicitly demands canonical keys. Because
+it runs as a post-processor on the raw LLM key, canonicalization holds regardless
+of whether Qwen actually complies with the instruction — e.g.
+`memory_controller_for_small_llm_agents` -> `memory.llm.agents`,
+`keep_old_memories_archived` -> `keep.memories.archived`,
+`current_city` -> `current.city`. Verified by `scripts/run_canonicalization_tests.py`
+(12 cases + invariants: lowercase, valid segments, <=3 segments, no stopword
+segments, idempotency, is_canonical); all pass. Output:
+`outputs/canonicalization_tests.json`.
 
 ## Task 6: Add Real Before/After Patch Verification
 

@@ -79,7 +79,9 @@ Run from project root:
   scripts\run_ingestion_pipeline.py `
   scripts\run_compaction_demo.py `
   scripts\run_verification_benchmark.py `
+  scripts\run_canonicalization_tests.py `
   src\memorypatch_lm\sources.py `
+  src\memorypatch_lm\canonicalize.py `
   src\memorypatch_lm\compaction.py `
   src\memorypatch_lm\ingestion.py `
   src\memorypatch_lm\__init__.py `
@@ -244,6 +246,7 @@ outputs\text_ingestion_demo.json
 outputs\source_verification_demo.json
 outputs\compaction_demo.json
 outputs\verification_benchmark.json
+outputs\canonicalization_tests.json
 ```
 
 ## Current Architecture

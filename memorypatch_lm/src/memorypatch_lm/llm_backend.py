@@ -6,6 +6,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from .knowledge import KnowledgeClaim
+from .canonicalize import canonicalize_key
 from .schema import MemoryRoute, OpenMemoryCandidate, RouteDecision
 
 
@@ -413,7 +414,7 @@ Return JSON array only. No markdown.
 
 Each claim must have:
 {{
-  "key": "dot.separated.stable.key",
+  "key": "domain.entity.attribute",
   "value": "short current value",
   "content": "one sentence evidence from the source",
   "confidence": 0.0
@@ -423,7 +424,10 @@ Rules:
 - Extract only durable facts useful for future answers.
 - Prefer current project goals, definitions, decisions, dates, versions, or verified conclusions.
 - Do not extract passwords, secrets, or temporary noise.
-- Use stable lowercase keys with dots, like ai.memorypatch.goal.
+- Keys MUST be canonical: lowercase, dot-separated, exactly the form
+  domain.entity.attribute (at most 3 parts). Examples: ai.memorypatch.goal,
+  framework.pytorch.version, model.qwen.size. Do NOT write full sentences or
+  snake_case phrases as keys (never keep_old_memories_archived).
 - Return at most {max_claims} claims.
 
 Source name: {source_name}
@@ -463,7 +467,10 @@ Source text:
         if "goal" in combined and ("memorypatch" in combined or "project" in combined):
             extracted_value = self._extract_goal_value(content) or self._extract_goal_value(value) or value
             return "ai.memorypatch.goal", extracted_value
-        return key, value
+        # General canonicalization: normalize any noisy key (phrase / snake_case /
+        # over-long) into a stable dot-separated domain.entity.attribute form so
+        # the same fact groups under one key across sources. See canonicalize.py.
+        return canonicalize_key(key), value
 
     def _extract_goal_value(self, text: str) -> str:
         patterns = [

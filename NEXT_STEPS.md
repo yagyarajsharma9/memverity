@@ -1,8 +1,44 @@
 # MemoryPatch-LM Next Steps
 
-Last updated: 2026-07-06
+Last updated: 2026-07-09
 
 This file is the continuation plan for the next LLM or future session.
+
+## Status Snapshot (2026-07-09)
+
+First git commit: `75c55bc` ("Add MemoryPatch-LM prototype with verified
+compaction") at repo root `LLM_research` (the project lives in `memorypatch_lm`).
+All code compiles; demos verified deterministically and with the real cached
+Qwen. Git identity is a local placeholder (`yagya@local`) — change with
+`git config user.name/email` if needed.
+
+### Done so far
+- Fixed-key + LLM memory-patch benchmarks. Honest 20-user headline
+  **0.982** accuracy (adversarial, guardrails-off); `outdated_leakage` 0.
+- Open-world memory routing (route + memory-write accuracy metrics).
+- Cross-source verification (`KnowledgeMemoryManager`): 2+ independent or
+  high-trust sources promote a value; a lone low-trust source is held `PENDING`
+  until corroborated; a losing but well-supported value is `ARCHIVED` (not
+  deleted); private/secret content rejected.
+- Free keyless ingestion pipeline (`sources.py` + `ingestion.py`; local folder
+  / DuckDuckGo / GitHub) and a persistent JSONL memory store (`load/save`,
+  idempotent re-ingest).
+- **Verified compaction** (`compaction.py`): cluster/summarize/archive via the
+  patch verifier; rejects stale-value leakage; `LLMAnalyzer.summarize_cluster`
+  LLM summarizer with a deterministic latest-value fallback.
+
+### Remaining onward
+- Task 5: canonicalize noisy LLM extraction keys (`domain.entity.attribute`) +
+  canonicalization tests.
+- Task 6: before/after patch-verification *benchmark* — measured
+  target/regression/forgetting/leakage pass-rates across crafted scenarios
+  (currently only hand-picked demos exist).
+- Task 7: scale the open-world benchmark to 50 -> 200 users / 500+ route
+  examples across all categories.
+- Task 8: no fine-tuning required (the contribution is the model-independent
+  memory layer). Comparison vs RAG/vector memory and a clear paper remain.
+
+See the task sections below for detailed checklists.
 
 ## Current Project Stage
 

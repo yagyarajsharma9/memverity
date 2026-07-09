@@ -1,0 +1,119 @@
+{
+  "leakage_before": 0,
+  "leakage_after": 0,
+  "main_compaction": {
+    "report": {
+      "attempted": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "clusters": [
+        {
+          "summary_key": "project",
+          "summary_value": "project.phase=prototype; project.type=controller; project.goal=verified memory",
+          "covered_keys": [
+            "project.goal",
+            "project.phase",
+            "project.type"
+          ],
+          "member_count": 3,
+          "accepted": true,
+          "verification": {
+            "has_summary": true,
+            "not_gibberish": true,
+            "not_placeholder": true,
+            "covered_keys_nonempty": true,
+            "forgetting_test": true,
+            "regression_test": true,
+            "leakage_test": true,
+            "leaked_keys": [],
+            "passed": true
+          }
+        },
+        {
+          "summary_key": "user.brother",
+          "summary_value": "user.brother.country=Nepal; user.brother.name=Aarav; user.brother.city=Pokhara",
+          "covered_keys": [
+            "user.brother.city",
+            "user.brother.country",
+            "user.brother.name"
+          ],
+          "member_count": 3,
+          "accepted": true,
+          "verification": {
+            "has_summary": true,
+            "not_gibberish": true,
+            "not_placeholder": true,
+            "covered_keys_nonempty": true,
+            "forgetting_test": true,
+            "regression_test": true,
+            "leakage_test": true,
+            "leaked_keys": [],
+            "passed": true
+          }
+        }
+      ]
+    },
+    "active_count_after": 3,
+    "archived_count_after": 6,
+    "active_after": [
+      {
+        "content": "I prefer detailed answers.",
+        "key": "preference",
+        "value": "detailed answers",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "38d8fdae-4fda-4910-9431-08c91bd754e8",
+        "created_at": "2026-07-09T15:16:13.891328+00:00",
+        "updated_at": "2026-07-09T15:16:13.891328+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "compaction summary for project.goal, project.phase, project.type",
+        "key": "project",
+        "value": "project.phase=prototype; project.type=controller; project.goal=verified memory",
+        "memory_type": "fact",
+        "source": "compaction",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "59f43db8-76cb-41ac-a916-77ae34a7c324",
+        "created_at": "2026-07-09T15:16:13.891328+00:00",
+        "updated_at": "2026-07-09T15:16:13.891328+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "compaction summary for user.brother.city, user.brother.country, user.brother.name",
+        "key": "user.brother",
+        "value": "user.brother.country=Nepal; user.brother.name=Aarav; user.brother.city=Pokhara",
+        "memory_type": "fact",
+        "source": "compaction",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "7319c54e-c275-4d7b-890a-195e970483b6",
+        "created_at": "2026-07-09T15:16:13.891328+00:00",
+        "updated_at": "2026-07-09T15:16:13.891328+00:00",
+        "supersedes": [],
+        "metadata": {}
+      }
+    ]
+  },
+  "safety_demo": {
+    "status": "rejected",
+    "verification": {
+      "has_summary": true,
+      "not_gibberish": true,
+      "not_placeholder": true,
+      "covered_keys_nonempty": true,
+      "forgetting_test": true,
+      "regression_test": true,
+      "leakage_test": false,
+      "leaked_keys": [
+        "pokhara"
+      ],
+      "passed": false
+    }
+  }
+}

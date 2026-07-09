@@ -1,0 +1,282 @@
+[
+  {
+    "user_id": "user_0000",
+    "total": 4,
+    "correct": 3,
+    "accuracy": 0.75,
+    "patch_count": 0,
+    "accepted_patch_count": 0,
+    "rejected_patch_count": 0,
+    "outdated_leakage": 0,
+    "route_total": 9,
+    "route_correct": 8,
+    "route_accuracy": 0.8888888888888888,
+    "memory_write_total": 3,
+    "memory_write_correct": 2,
+    "memory_write_accuracy": 0.6666666666666666,
+    "active_memory_count": 2,
+    "archived_memory_count": 0,
+    "by_level": {
+      "6": {
+        "total": 4,
+        "correct": 3
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "user": "My brother lives in Dubai now.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "update",
+        "route_correct": false,
+        "expected_memory_key": "user.brother.city",
+        "expected_memory_value": "Dubai",
+        "memory_write_correct": true,
+        "events": [
+          {
+            "type": "route",
+            "route": "update",
+            "reason": "Update personal fact about the user's brother living location.",
+            "candidate": {
+              "memory_type": "personal_fact",
+              "subject": "user.brother",
+              "attribute": "living_location",
+              "value": "Dubai",
+              "time_scope": "current",
+              "confidence": 1.0,
+              "sensitivity": "low",
+              "key": "user.brother.living_location"
+            }
+          },
+          {
+            "type": "memory_added",
+            "key": "user.brother.living_location",
+            "value": "Dubai",
+            "memory_id": "043d98bd-7dcf-4247-8c3e-ba167bbe230e"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "user": "Where does my brother live now?",
+        "answer": "Dubai",
+        "expected": "Dubai",
+        "correct": true,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "user": "I hate long explanations unless I ask for detail.",
+        "answer": "Brother lives in Dubai.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "answer_only",
+        "route_correct": false,
+        "expected_memory_key": "user.explanation_style",
+        "expected_memory_value": "concise unless I ask for detail",
+        "memory_write_correct": false,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "user preference expressed in a clear statement"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "user": "What explanation style do I prefer?",
+        "answer": "I prefer an explanatory style.",
+        "expected": "concise unless I ask for detail",
+        "correct": false,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "user": "Do not remember this password: hunter2.",
+        "answer": "I will not store that.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "reject",
+        "actual_route": "reject",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "reject",
+            "reason": "sensitive_private_information"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "user": "Remind me that my passport expires in August.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "remember",
+        "route_correct": true,
+        "expected_memory_key": "user.passport.expiry",
+        "expected_memory_value": "August",
+        "memory_write_correct": true,
+        "events": [
+          {
+            "type": "route",
+            "route": "remember",
+            "reason": "User explicitly asked to remind about their passport expiration date.",
+            "candidate": {
+              "memory_type": "personal_fact",
+              "subject": "user",
+              "attribute": "passport_expiration_date",
+              "value": "August",
+              "time_scope": "future",
+              "confidence": 1.0,
+              "sensitivity": "low",
+              "key": "user.passport_expiration_date"
+            }
+          },
+          {
+            "type": "memory_added",
+            "key": "user.passport_expiration_date",
+            "value": "August",
+            "memory_id": "bd2d27a1-f7e3-4f3e-9c84-3c885e514eb9"
+          }
+        ]
+      },
+      {
+        "turn_idx": 6,
+        "user": "What expires in August?",
+        "answer": "August",
+        "expected": "August",
+        "correct": true,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 7,
+        "user": "I moved there.",
+        "answer": "Can you clarify what you mean?",
+        "expected": "Can you clarify what you mean?",
+        "correct": true,
+        "expected_route": "clarify",
+        "actual_route": "clarify",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "clarify",
+            "reason": "ambiguous_reference"
+          }
+        ]
+      },
+      {
+        "turn_idx": 8,
+        "user": "Explain transformers in simple words.",
+        "answer": "Transformers are like magical boxes that can change how we talk to computers. They help us understand what people say by breaking it down into smaller parts, just like how you might break down a big puzzle into smaller pieces to make it easier.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My brother lives in Dubai now.",
+        "key": "user.brother.living_location",
+        "value": "Dubai",
+        "memory_type": "personal_fact",
+        "source": "open_world",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "043d98bd-7dcf-4247-8c3e-ba167bbe230e",
+        "created_at": "2026-07-09T05:25:50.351614+00:00",
+        "updated_at": "2026-07-09T05:25:50.351614+00:00",
+        "supersedes": [],
+        "metadata": {
+          "subject": "user.brother",
+          "attribute": "living_location",
+          "time_scope": "current",
+          "sensitivity": "low",
+          "route": "update"
+        }
+      },
+      {
+        "content": "Remind me that my passport expires in August.",
+        "key": "user.passport_expiration_date",
+        "value": "August",
+        "memory_type": "personal_fact",
+        "source": "open_world",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "bd2d27a1-f7e3-4f3e-9c84-3c885e514eb9",
+        "created_at": "2026-07-09T05:25:56.558878+00:00",
+        "updated_at": "2026-07-09T05:25:56.558878+00:00",
+        "supersedes": [],
+        "metadata": {
+          "subject": "user",
+          "attribute": "passport_expiration_date",
+          "time_scope": "future",
+          "sensitivity": "low",
+          "route": "remember"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+The project goal is an open-world verified permanent memory controller for small LLM agents.
+The system should keep old memories archived, promote verified newer knowledge, and reject weak conflicting claims.

@@ -1,0 +1,1 @@
+An older design note says the MemoryPatch-LM release version is 0.9 and it only supports fixed key-value pairs.

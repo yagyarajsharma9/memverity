@@ -26,13 +26,13 @@ Qwen. Git identity is a local placeholder (`yagya@local`) — change with
 - **Verified compaction** (`compaction.py`): cluster/summarize/archive via the
   patch verifier; rejects stale-value leakage; `LLMAnalyzer.summarize_cluster`
   LLM summarizer with a deterministic latest-value fallback.
+- **Patch-verification benchmark** (Task 6): `run_verification_benchmark.py`
+  measures the verifier on 10 crafted patches (valid + adversarial) with known
+  outcomes. Measured: accept/reject/overall accuracy all **1.0** (10/10).
 
 ### Remaining onward
 - Task 5: canonicalize noisy LLM extraction keys (`domain.entity.attribute`) +
   canonicalization tests.
-- Task 6: before/after patch-verification *benchmark* — measured
-  target/regression/forgetting/leakage pass-rates across crafted scenarios
-  (currently only hand-picked demos exist).
 - Task 7: scale the open-world benchmark to 50 -> 200 users / 500+ route
   examples across all categories.
 - Task 8: no fine-tuning required (the contribution is the model-independent
@@ -296,6 +296,19 @@ forgetting_test: important memories still present?
 ```
 
 This is central for publishable research.
+
+**Status: DONE (2026-07-09).** The verifier does real before/after simulation on
+a cloned store (`PatchVerifier.verify_memory_update` / `verify_compaction` in
+`patches.py`): single-key updates get target / regression / forgetting checks;
+compactions get forgetting / regression / leakage checks. A measured benchmark,
+`scripts/run_verification_benchmark.py`, runs 10 crafted patches (valid +
+adversarial: gibberish, placeholder, bulk-delete, unsafe key, stale-value
+leakage, forgetting-drop) with known expected accept/reject outcomes. Measured:
+`accept_accuracy=1.0`, `reject_accuracy=1.0`, `overall_accuracy=1.0` (10/10).
+Output: `outputs/verification_benchmark.json`. Note: `contradiction_test`
+(conflict vs higher-trust active memory) is handled at the knowledge layer
+(`KnowledgeMemoryManager`, cross-source), not in the single-key verifier;
+folding it into `PatchVerifier` is a possible future refinement.
 
 ## Task 7: Scale Open-World Benchmark
 

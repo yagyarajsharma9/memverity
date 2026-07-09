@@ -78,6 +78,7 @@ Run from project root:
   scripts\run_cross_source_benchmark.py `
   scripts\run_ingestion_pipeline.py `
   scripts\run_compaction_demo.py `
+  scripts\run_verification_benchmark.py `
   src\memorypatch_lm\sources.py `
   src\memorypatch_lm\compaction.py `
   src\memorypatch_lm\ingestion.py `
@@ -217,6 +218,20 @@ Optional LLM summarizer (loads the cached Qwen model):
   --model-name Qwen/Qwen2.5-1.5B-Instruct --local-files-only
 ```
 
+### Patch-Verification Benchmark (Task 6)
+
+```powershell
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_verification_benchmark.py
+```
+
+Expected (pure Python; 10 crafted patches, all classified correctly):
+
+```text
+accept_accuracy  : 1.000  (3/3)
+reject_accuracy  : 1.000  (7/7)
+overall_accuracy : 1.000  (10/10)
+```
+
 ## Current Outputs
 
 Important outputs:
@@ -228,6 +243,7 @@ outputs\consolidation_demo.json
 outputs\text_ingestion_demo.json
 outputs\source_verification_demo.json
 outputs\compaction_demo.json
+outputs\verification_benchmark.json
 ```
 
 ## Current Architecture

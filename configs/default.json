@@ -1,0 +1,15 @@
+{
+  "memory": {
+    "prefer_active": true,
+    "archive_on_update": true,
+    "min_confidence": 0.5
+  },
+  "patching": {
+    "verify_before_apply": true,
+    "rollback_enabled": true
+  },
+  "benchmark": {
+    "seed": 42
+  }
+}
+

@@ -1,0 +1,40 @@
+{
+  "system": "no_memory",
+  "scenarios": 3,
+  "total_questions": 33,
+  "correct": 0,
+  "accuracy": 0.0,
+  "patch_count": 0,
+  "accepted_patch_count": 0,
+  "rejected_patch_count": 0,
+  "outdated_leakage": 0,
+  "avg_active_memory_count": null,
+  "avg_archived_memory_count": null,
+  "by_level": {
+    "1": {
+      "total": 9,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "2": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "3": {
+      "total": 3,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "4": {
+      "total": 12,
+      "correct": 0,
+      "accuracy": 0.0
+    },
+    "5": {
+      "total": 6,
+      "correct": 0,
+      "accuracy": 0.0
+    }
+  }
+}

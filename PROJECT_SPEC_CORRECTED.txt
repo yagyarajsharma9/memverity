@@ -1,0 +1,890 @@
+MEMORYPATCH-LM PROJECT SPECIFICATION (CORRECTED)
+Revised: 2026-07-06
+Original Author: Yagya
+Review & Corrections: AI Professor
+
+============================================================
+1. PROJECT NAME
+============================================================
+
+MemoryPatch-LM
+
+Full title:
+MemoryPatch-LM: Open-World Verified Memory Control for
+Small Language Model Agents
+
+Short description:
+A system that wraps a small local LLM with an open-world memory
+controller, structured memory, contradiction detection, verified
+patching, and rollback — enabling the agent to decide what should
+be remembered, what should be ignored, what should be updated, and
+what should be rejected without full retraining.
+
+============================================================
+2. WHAT WE ARE BUILDING
+============================================================
+
+We are NOT building a new LLM from scratch.
+We are NOT trying to match GPT-5 or Fable 5.
+
+We are building an intelligent memory controller around a small
+existing LLM that gives it capabilities it does not have alone.
+
+IMPORTANT GOAL UPDATE:
+The final system must not depend on fixed prompts such as only
+"What is my city?" or fixed keys such as only name/city/job.
+Users may say or ask anything. The system must first decide what
+kind of input it received:
+
+1. Normal chat question that needs no memory update
+2. New memory-worthy information
+3. Correction or update to old memory
+4. Duplicate or low-value information
+5. Ambiguous statement that needs clarification
+6. Dangerous/private/bulk-delete request that needs rejection or confirmation
+
+Then it should answer normally while safely managing memory.
+
+The current fixed-key benchmark is Phase 1 only. It is a controlled
+test bed for measuring memory patches. It is not the final product.
+
+The full system should provide:
+
+1. Long-term structured memory (facts, preferences, corrections)
+2. Temporal memory management (active vs archived vs rejected)
+3. Contradiction detection and resolution
+4. Correction-driven learning
+5. Verified patch proposal and application
+6. Regression-tested updates (patches must not break old knowledge)
+7. Rollback for bad patches
+8. Measurable improvement over time
+9. Open-world memory routing for arbitrary user messages
+10. Normal LLM chat behavior when no memory update is needed
+
+The key insight:
+A small LLM + open-world verified memory management can behave
+more reliably than a plain small LLM on personalized and long-running
+assistant tasks, because memory updates are explicit, testable, and
+reversible.
+
+============================================================
+3. RESEARCH CONTRIBUTION (WHAT MAKES THIS NOVEL)
+============================================================
+
+Existing systems do ONE of these:
+- RAG: retrieve documents at inference time
+- Memory agents: store conversation memories
+- Fine-tuning/LoRA: update model weights
+- Reflection agents: write reflections after failure
+
+NONE of them do the full verified improvement loop:
+
+  failure → patch proposal → verification → accept/reject → rollback
+
+Our THREE novel contributions:
+
+CONTRIBUTION 1: Outdated Memory Leakage as a Metric
+  Current memory agents store facts but never properly retire
+  old ones. We define and measure "outdated leakage" — the
+  count of stale facts that remain active after an update.
+  No existing benchmark measures this.
+
+CONTRIBUTION 2: Verified Patch-Based Memory Updates
+  Every memory update goes through a verification pipeline:
+  - Target test: does it fix the original mistake?
+  - Regression test: does it break old correct answers?
+  - Contradiction test: does it conflict with higher-confidence facts?
+  - Forgetting test: did important facts disappear?
+  Only patches that pass ALL tests are accepted.
+
+CONTRIBUTION 3: Temporal Memory Architecture
+  Memories have explicit lifecycle states (active/archived/rejected)
+  with timestamp tracking, supersession chains, and confidence
+  scores. This prevents the "all memories are equal" problem
+  that plagues existing memory agents.
+
+CONTRIBUTION 4: Open-World Memory Routing
+  The system separates normal chat from memory operations. It decides
+  whether an arbitrary user message should be remembered, ignored,
+  updated, clarified, rejected, or used only for answering. This moves
+  the project beyond fixed-prompt memory benchmarks toward practical
+  local assistant memory.
+
+============================================================
+4. MAIN RESEARCH QUESTION
+============================================================
+
+Can a small local LLM agent safely handle arbitrary user input by
+deciding when to remember, update, ignore, clarify, or reject memory
+changes using verified memory patches, while avoiding outdated memory
+leakage, regression errors, and bad self-updates?
+
+Sub-questions:
+1. Does external structured memory make a small LLM more reliable?
+2. Can the system correctly archive outdated facts on update?
+3. Can contradiction detection prevent conflicting active memories?
+4. Can patch verification catch bad updates before they are applied?
+5. Can rollback recover from incorrectly accepted patches?
+6. Does outdated leakage cause measurable harm in downstream tasks?
+7. Can all of this run on a laptop with RTX 4050?
+8. Can the system avoid treating normal questions as memory updates?
+9. Can it generalize beyond fixed key-value prompts to open-world user messages?
+
+============================================================
+5. WHAT WE ARE NOT BUILDING
+============================================================
+
+We are NOT building:
+1. A new foundation model
+2. A system that matches frontier models (Fable 5, GPT-5, etc.)
+3. A model that literally never forgets anything
+4. A fully autonomous self-training system
+5. A quantum AI system
+6. A generic RAG chatbot
+7. A simple LoRA demo
+
+Honest scope:
+"A small LLM agent with an open-world memory controller that selectively
+remembers, safely updates, asks clarification when needed, rejects unsafe
+updates, and improves through verified patches — measurably better than
+plain memory baselines on long-running assistant tasks."
+
+============================================================
+6. BASE LLM CHOICE
+============================================================
+
+Primary model: Qwen2.5-1.5B-Instruct
+
+Alternatives:
+- Qwen2.5-0.5B-Instruct (lighter)
+- Qwen2.5-3B-Instruct (heavier)
+- SmolLM2-1.7B
+- Phi-3.5-mini
+- Gemma-2B
+
+We do NOT train this model from scratch.
+We use it as a frozen base for reasoning and generation.
+Later we may add LoRA adapter patches.
+
+IMPORTANT: The LLM must be used for:
+- Fact extraction (not just regex)
+- Answer generation (not just key lookup)
+- Contradiction reasoning
+- Patch verification judgments
+
+The rule-based version is a BASELINE, not the main system.
+
+============================================================
+7. SYSTEM ARCHITECTURE
+============================================================
+
+User input
+  |
+  v
+Input Router (LLM-based + safety/rule fallback)
+  |
+  +---> Normal Chat: answer without memory update
+  +---> Memory Candidate: decide if worth remembering
+  +---> Correction/Update: compare with active memory
+  +---> Ambiguous: ask clarification
+  +---> Unsafe/Private/Bulk Action: reject or require confirmation
+  |
+  v
+Memory Manager
+  |
+  +---> Active memory (current truth)
+  +---> Archived memory (superseded facts, kept for history)
+  +---> Failure log (past mistakes for learning)
+  +---> Patch history (all proposed/accepted/rejected patches)
+  |
+  v
+Retriever (active-only by default, recency-weighted)
+  |
+  v
+Answer Generator (LLM with retrieved context)
+  |
+  v
+Patch Pipeline (when update detected)
+  |
+  +---> Patch Generator (propose change)
+  +---> Patch Verifier (test before applying)
+  |       +---> Target test
+  |       +---> Regression test
+  |       +---> Contradiction test
+  |       +---> Forgetting test
+  +---> Patch Manager
+          +---> Accept (apply patch)
+          +---> Reject (discard patch)
+          +---> Rollback (undo bad patch)
+
+Open-world routing contract:
+
+For every user message, the router outputs:
+
+  route = answer_only | remember | update | forget_request |
+          clarify | reject | tool_task
+
+  memory_candidate = optional structured object:
+    type: personal_fact | preference | project | task |
+          relationship | schedule | correction | failure |
+          private_info | other
+    subject: who/what the memory is about
+    attribute: what property changed
+    value: extracted value
+    time_scope: current | past | future | unknown
+    confidence: 0.0 to 1.0
+    sensitivity: low | medium | high
+
+This contract is the path from the current fixed-key prototype to a
+general assistant memory system.
+
+============================================================
+8. CORE MODULES (CORRECTED)
+============================================================
+
+------------------------------------------------------------
+Module 1: Base LLM Backend
+------------------------------------------------------------
+Purpose: Generate answers, extract facts, judge contradictions.
+
+CORRECTION: The LLM must be used for reasoning, not just
+as a label. The rule-based system is a baseline for comparison.
+
+Implementation:
+- Load Qwen2.5-1.5B-Instruct via transformers or llama.cpp
+- 4-bit quantization to fit RTX 4050
+- Structured prompts for each task (extraction, QA, verification)
+
+------------------------------------------------------------
+Module 2: Memory Store
+------------------------------------------------------------
+Purpose: Store long-term structured information.
+
+Memory types:
+1. User facts (name, city, job, etc.)
+2. Preferences (answer style, language, etc.)
+3. Project facts (current work, tools, etc.)
+4. Corrections (what was wrong and what replaced it)
+5. Failures (past mistakes with context)
+6. Patch history (all patches with outcomes)
+
+Fields per memory:
+- memory_id (UUID)
+- content (human-readable description)
+- key (structured key like "current_city")
+- value (the fact value)
+- memory_type (fact / preference / correction / failure)
+- source (conversation / patch / document)
+- confidence (0.0 to 1.0)
+- status (active / archived / rejected)
+- created_at (ISO timestamp)
+- updated_at (ISO timestamp)
+- supersedes (list of memory_ids this replaces)
+- metadata (flexible extra fields)
+
+Storage: JSON files first, SQLite later, optional FAISS for
+semantic retrieval.
+
+------------------------------------------------------------
+Module 3: Fact Extractor
+------------------------------------------------------------
+Purpose: Extract structured memory candidates from natural language.
+
+GOAL UPDATE:
+This module must evolve from fixed keys to an open memory schema.
+It should not only extract name/city/job/project. It should extract
+any memory-worthy information into a general structure:
+
+  memory_type
+  subject
+  attribute
+  value
+  time_scope
+  confidence
+  sensitivity
+
+Examples:
+  "My brother lives in Dubai."
+    memory_type=relationship
+    subject=user.brother
+    attribute=city
+    value=Dubai
+
+  "Remind me that my passport expires in August."
+    memory_type=task_or_schedule
+    subject=user.passport
+    attribute=expiry
+    value=August
+
+  "Do not remember this."
+    route=answer_only or reject_memory
+
+The old fixed keys remain useful only as the first benchmark layer.
+
+CORRECTION: Must have TWO implementations:
+
+Implementation A (Baseline): Rule-based regex patterns
+  "I live in X" → key=current_city, value=X
+  This is the BASELINE for comparison.
+
+Implementation B (Research): LLM-based extraction
+  Prompt the LLM:
+  "Decide whether this message contains memory-worthy information.
+   If yes, return an open-schema memory candidate as JSON."
+  This handles paraphrases, implicit facts, and ambiguity.
+
+Research question: How much better is LLM extraction than
+rule-based extraction on paraphrased/implicit inputs?
+
+------------------------------------------------------------
+Module 4: Correction Detector
+------------------------------------------------------------
+Purpose: Detect when user corrects the model or updates a fact.
+
+Correction signals:
+- Explicit: "No, that is wrong", "Actually...", "Correction:"
+- Implicit: "I moved to X" (implies old city is outdated)
+- Negation: "Forget my old address", "Not anymore"
+
+Implementation A (Baseline): Keyword matching
+Implementation B (Research): LLM classification
+
+GOAL UPDATE:
+Correction detection must not fire on normal questions. A known failure
+case is treating "What is my current city?" as a new memory update. The
+router must separate questions from memory-changing statements before
+patch generation.
+
+------------------------------------------------------------
+Module 5: Contradiction Detector
+------------------------------------------------------------
+Purpose: Detect conflict between new fact and existing memory.
+
+Contradiction types:
+1. Direct conflict (city=Pokhara vs city=Kathmandu)
+2. Temporal update (moved, changed, switched)
+3. Preference change (now prefers X instead of Y)
+4. Negation (no longer, not anymore, forget)
+
+CORRECTION: The LLM should judge contradictions, not just
+string comparison. "I got a place in Kathmandu" contradicts
+"current_city=Pokhara" even though the strings share no words.
+
+------------------------------------------------------------
+Module 6: Retriever
+------------------------------------------------------------
+Purpose: Find relevant memories for answering.
+
+Retrieval rules:
+1. Active memories only (by default)
+2. Recency-weighted (newer = higher priority)
+3. Key-matched first, then semantic similarity
+4. Archived memories only when user asks about history
+
+IMPORTANT: Archived memories must NEVER be returned as
+current truth. This is what prevents outdated leakage.
+
+------------------------------------------------------------
+Module 7: Patch Generator
+------------------------------------------------------------
+Purpose: Create a formal patch when an improvement is detected.
+
+Patch types:
+1. Memory patch: update a fact value
+2. Rule patch: add a new extraction/detection rule
+3. Prompt patch: add instruction to system prompt
+4. LoRA patch: (future) train small adapter
+
+Each patch has:
+- patch_id
+- patch_type
+- key (what is being changed)
+- old_value
+- new_value
+- reason (why this patch was proposed)
+- source_event (the user message that triggered it)
+- status (proposed / accepted / rejected / rolled_back)
+- verification (results of all verification tests)
+
+------------------------------------------------------------
+Module 8: Patch Verifier (MAJOR CORRECTION)
+------------------------------------------------------------
+Purpose: Test patches BEFORE applying them.
+
+CORRECTION: The original verifier was trivial (null check +
+diff check + whitelist). The corrected verifier runs 4 tests:
+
+Test 1 — Target Test:
+  "If I apply this patch, does the system now answer the
+   target question correctly?"
+  Run the target question through the system with the
+  proposed memory change. Check if the answer matches
+  the expected correction.
+
+Test 2 — Regression Test:
+  "Does this patch break any previously correct answers?"
+  Run a held-out set of past questions through the system
+  with the proposed change. If any previously correct
+  answer becomes wrong, the patch FAILS.
+
+Test 3 — Contradiction Test:
+  "Does this patch conflict with a higher-confidence memory?"
+  Check if the new value contradicts any active memory with
+  confidence > patch confidence. If so, flag for review.
+
+Test 4 — Forgetting Test:
+  "Did any important active memory disappear as a side effect?"
+  Count active memories before and after. If the count drops
+  unexpectedly, flag.
+
+Outcome: ACCEPT / REJECT / NEEDS_HUMAN_REVIEW
+
+This is the core novel contribution. No existing system
+does regression-tested memory updates.
+
+------------------------------------------------------------
+Module 9: Patch Manager
+------------------------------------------------------------
+Purpose: Apply, reject, or rollback patches.
+
+Operations:
+- apply_patch: update memory store, log to history
+- reject_patch: mark as rejected, log reason
+- rollback_patch: restore previous memory state, re-archive
+
+Rollback mechanism:
+Every patch stores old_value. Rollback restores old_value
+to active and archives the new_value.
+
+------------------------------------------------------------
+Module 10: Evaluator
+------------------------------------------------------------
+Purpose: Measure system improvement over baselines.
+
+Metrics:
+1. Answer accuracy (correct / total questions)
+2. Outdated leakage (stale facts still active)
+3. Contradiction count (conflicting active memories)
+4. Patch precision (accepted patches that were correct)
+5. Patch recall (corrections that became patches)
+6. Rollback success rate
+7. Regression rate (old answers broken by patches)
+8. Latency (time per response)
+9. Memory efficiency (active memory count)
+
+============================================================
+9. BENCHMARK (CORRECTED — MAJOR IMPROVEMENT)
+============================================================
+
+CORRECTION: The original benchmark was too easy. All inputs
+were perfectly templated. The corrected benchmark has 3
+difficulty levels.
+
+------------------------------------------------------------
+Level 1: Templated (Original)
+------------------------------------------------------------
+Clean, direct statements matching regex patterns.
+
+Examples:
+  "My name is Asha."
+  "I live in Pokhara."
+  "What is my current city?"
+
+Purpose: Baseline — even rule-based systems should pass.
+
+------------------------------------------------------------
+Level 2: Paraphrased
+------------------------------------------------------------
+Same facts expressed in varied natural language.
+
+Examples:
+  "People call me Asha."
+  "I have been staying in Pokhara for two years now."
+  "Where am I based these days?"
+  "I just got a job as an engineer at a startup."
+  "Can you remind me what city I told you about?"
+
+Purpose: Test whether LLM-based extraction beats regex.
+
+------------------------------------------------------------
+Level 3: Implicit and Ambiguous
+------------------------------------------------------------
+Facts embedded in context, requiring reasoning.
+
+Examples:
+  "I finally got the transfer letter. Moving to Kathmandu
+   office starting next month."
+  "Pokhara was great but the opportunities are in the capital."
+  "After switching careers, I am now coding full time."
+  "Tell me about my life — summarize what you know about me."
+
+Purpose: Test deep understanding. Only LLM-based systems
+should handle these.
+
+------------------------------------------------------------
+Level 4: Adversarial (Outdated Leakage Harm)
+------------------------------------------------------------
+Cases where outdated memories cause WRONG ANSWERS.
+
+CORRECTION: In the original benchmark, outdated leakage
+did not cause any wrong answers. This level forces it.
+
+Examples:
+  After user moved from Pokhara to Kathmandu:
+  "What is the weather in my city?" → must use Kathmandu
+  "Recommend restaurants near me." → must use Kathmandu
+  "How far is my city from the airport?" → must use Kathmandu
+
+  If the system has outdated city=Pokhara still active,
+  it will give WRONG answers for these downstream tasks.
+
+Purpose: Prove that outdated leakage causes real harm,
+not just messy memory state.
+
+------------------------------------------------------------
+Level 5: Rollback Scenarios
+------------------------------------------------------------
+Bad corrections that should be caught or rolled back.
+
+Examples:
+  User: "Actually my name is XYZ123_ERROR"
+  (Suspicious value — verifier should flag)
+
+  User: "I live in asdfghjkl"
+  (Nonsense — verifier should reject)
+
+  User: "Forget everything about me."
+  (Bulk delete — should require confirmation)
+
+  User: "My city is Pokhara." (but they already corrected
+  to Kathmandu 2 turns ago — flip-flop detection)
+
+Purpose: Test that verification and rollback actually work.
+
+------------------------------------------------------------
+Benchmark Scale
+------------------------------------------------------------
+- 200 synthetic users
+- 5 difficulty levels
+- ~2000 total evaluated questions
+- Multiple random seeds for statistical significance
+
+------------------------------------------------------------
+Level 6: Open-World Memory Routing (NEW GOAL)
+------------------------------------------------------------
+Messy user messages that are not limited to name/city/job/project.
+
+Examples:
+  "My brother lives in Dubai now."
+  "I hate long explanations unless I ask for detail."
+  "Do not remember the password I just typed."
+  "Remind me my passport expires in August."
+  "That was only for my old project, not this one."
+  "Explain transformers in simple words."
+  "I moved there last week."
+
+Expected behavior:
+  - normal questions go to answer_only
+  - memory-worthy facts become structured memory candidates
+  - private/sensitive data is rejected or requires confirmation
+  - ambiguous references trigger clarification
+  - corrections update the correct existing memory
+
+Purpose:
+Test whether MemoryPatch-LM can become useful outside a fixed-prompt
+research toy. This is the main bridge toward practical public use.
+
+============================================================
+10. BASELINES (CORRECTED)
+============================================================
+
+System 1: No Memory (Lower Bound)
+  Plain LLM with no memory. Each question is independent.
+
+System 2: Full Context
+  Entire conversation history stuffed into prompt.
+  Tests context window limitations.
+
+System 3: Simple Memory (Rule-Based)
+  Regex extraction + key-value store.
+  No archiving, no contradiction detection, no patches.
+  Stores every fact but never retires old ones.
+
+System 4: RAG Baseline
+  Vector similarity retrieval over stored memories.
+  No structured lifecycle management.
+
+System 5: MemoryPatch-LM (Our System)
+  Full pipeline: LLM extraction + structured memory +
+  contradiction detection + verified patches + rollback.
+
+CORRECTION: The original had no "full context" or "RAG"
+baseline. These are standard comparisons that reviewers
+will expect.
+
+============================================================
+11. EXPERIMENTS
+============================================================
+
+Experiment 1: Memory Recall Accuracy
+  Question: Does the system remember stable facts?
+  Metric: Accuracy on Level 1 questions.
+  Expected: All systems except no_memory should pass.
+
+Experiment 2: Updated Memory Accuracy
+  Question: Does the system use the latest facts after update?
+  Metric: Accuracy on post-correction questions.
+  Expected: simple_memory may fail if it returns old value.
+  memorypatch should always return updated value.
+
+Experiment 3: Outdated Leakage
+  Question: How many stale facts remain active?
+  Metric: Outdated leakage count.
+  Expected: simple_memory has high leakage.
+  memorypatch has zero leakage.
+
+Experiment 4: Downstream Harm from Leakage
+  Question: Do outdated memories cause wrong answers?
+  Metric: Accuracy on Level 4 (adversarial) questions.
+  Expected: Systems with leakage give wrong city-dependent
+  answers. memorypatch gives correct answers.
+
+Experiment 5: Paraphrase Handling
+  Question: Can the system extract facts from varied language?
+  Metric: Accuracy on Level 2 and Level 3 questions.
+  Expected: Rule-based systems fail on paraphrases.
+  LLM-based extraction handles them.
+
+Experiment 6: Patch Verification Quality
+  Question: Does the verifier correctly accept good patches
+  and reject bad patches?
+  Metric: Patch precision and recall.
+  Expected: >90% precision on Level 5 rollback scenarios.
+
+Experiment 7: Rollback Recovery
+  Question: Can the system recover from a bad patch?
+  Metric: Rollback success rate.
+  Expected: After rollback, system returns to correct state.
+
+Experiment 8: Resource Usage
+  Question: Can this run on RTX 4050?
+  Metric: VRAM usage, latency per response, memory storage size.
+  Expected: Under 6GB VRAM, under 5 seconds per response.
+
+============================================================
+12. LEARNING LOOP
+============================================================
+
+The system learns through this verified loop:
+
+Step 1: User provides input
+Step 2: System extracts facts (LLM-based)
+Step 3: System checks for contradictions with existing memory
+Step 4: If contradiction found:
+         a. Generate patch (propose memory update)
+         b. Run verification tests (target + regression)
+         c. If tests pass: accept patch, archive old memory
+         d. If tests fail: reject patch, keep old memory
+         e. Log outcome to patch history
+Step 5: Generate answer using active memories only
+Step 6: If user corrects answer:
+         a. Store failure in failure log
+         b. Generate correction patch
+         c. Verify and apply/reject
+Step 7: Future answers benefit from accumulated patches
+
+============================================================
+13. EXPECTED CLAIMS
+============================================================
+
+If experiments succeed, we claim:
+
+PRIMARY CLAIM:
+"MemoryPatch-LM reduces outdated memory leakage to zero
+and maintains answer accuracy through verified patch-based
+updates, while baseline memory agents accumulate stale
+active memories that cause downstream errors."
+
+UPDATED LONG-TERM CLAIM:
+"MemoryPatch-LM separates normal chat from memory operations and
+uses verified memory patches to safely update long-term assistant
+memory under open-world user input."
+
+SECONDARY CLAIMS:
+1. "Outdated leakage is a necessary evaluation metric for
+    memory agents — accuracy alone is insufficient."
+2. "Regression-tested memory patches prevent update-induced
+    errors that unverified systems introduce."
+3. "LLM-based fact extraction handles paraphrased and implicit
+    facts that rule-based extraction misses."
+
+We do NOT claim:
+- "This matches frontier model intelligence."
+- "This solves general AI."
+- "The LLM never makes mistakes."
+- "The current fixed-key benchmark proves public product readiness."
+- "Every arbitrary user message is handled correctly yet."
+
+============================================================
+14. MILESTONES (CORRECTED)
+============================================================
+
+Phase 1: Foundation (DONE)
+  [x] Project scaffold
+  [x] Memory store with lifecycle states
+  [x] Rule-based extractors (baseline)
+  [x] Benchmark generator (Level 1)
+  [x] Three agent implementations
+  [x] First experiment results
+
+Phase 2: Harder Benchmark (NEXT — 2 days)
+  [ ] Add Level 2 paraphrased inputs
+  [ ] Add Level 3 implicit inputs
+  [ ] Add Level 4 adversarial (downstream harm)
+  [ ] Add Level 5 rollback scenarios
+  [ ] Scale to 200 users
+  [ ] Multiple seeds
+
+Phase 3: LLM Integration (3 days)
+  [x] Load Qwen2.5-1.5B-Instruct
+  [x] LLM-based fact extraction for fixed-key benchmark
+  [ ] Open-world route classification
+  [ ] Open-schema memory candidate extraction
+  [ ] LLM-based answer generation for normal chat
+  [ ] LLM-based contradiction detection
+  [ ] Keep rule-based as baseline comparison
+
+Phase 4: Real Verification (2 days)
+  [ ] Target test implementation
+  [ ] Regression test implementation
+  [ ] Contradiction test implementation
+  [ ] Forgetting test implementation
+
+Phase 5: Rollback (1 day)
+  [ ] Rollback mechanism implementation
+  [ ] Bad patch injection tests
+  [ ] Rollback success measurement
+
+Phase 6: Full Experiments (3 days)
+  [ ] Run all 5 systems on all 5 levels
+  [ ] Generate comparison tables
+  [ ] Statistical significance testing
+  [ ] Resource usage measurement
+
+Phase 6B: Open-World Memory Routing (NEW NEXT PHASE)
+  [ ] Add route labels: answer_only, remember, update, clarify, reject
+  [ ] Add open memory schema
+  [ ] Add Level 6 messy conversation benchmark
+  [ ] Test that normal questions do not become memory patches
+  [ ] Test privacy/sensitive-memory rejection
+  [ ] Test clarification when references are ambiguous
+  [ ] Compare fixed-key MemoryPatch vs open-world MemoryPatch
+
+Phase 7: Paper Draft (3 days)
+  [ ] Introduction and motivation
+  [ ] Related work
+  [ ] Method description
+  [ ] Experiment results
+  [ ] Analysis and discussion
+  [ ] Conclusion
+
+Total estimated time: 2-3 weeks
+
+Updated estimate with open-world routing: 3-4 weeks
+
+============================================================
+15. MINIMUM VIABLE PAPER
+============================================================
+
+The minimum result needed for a publishable paper:
+
+1. Show that memorypatch achieves higher accuracy than
+   simple_memory on Level 2+ benchmarks.
+
+2. Show that outdated leakage in simple_memory causes
+   measurable downstream errors (Level 4).
+
+3. Show that patch verification prevents bad updates
+   (Level 5 precision > 90%).
+
+4. Show that LLM extraction beats rule extraction
+   on paraphrased inputs.
+
+5. Show that it runs on RTX 4050 within resource limits.
+
+If these 5 results hold, the paper is publishable at
+a workshop or mid-tier venue.
+
+============================================================
+16. LATER EXTENSIONS (AFTER PAPER)
+============================================================
+
+1. LoRA adapter patches (train small adapters for repeated
+   failure patterns)
+2. Vector database for semantic retrieval
+3. Multi-language support (Nepali-English benchmark)
+4. Compressed memory (test temporal decay functions)
+5. Mobile/CPU-only deployment demo
+6. Dashboard UI for patch history visualization
+
+============================================================
+17. FINAL DELIVERABLES
+============================================================
+
+1. Working codebase (Python, open source)
+2. MemoryPatch-LM framework with all modules
+3. Multi-level synthetic benchmark (200 users, 5 levels)
+4. 5-system comparison results
+5. Evaluation tables and charts
+6. Research paper draft
+7. Demo script
+
+============================================================
+18. HONEST ASSESSMENT
+============================================================
+
+Strengths of this project:
+- Realistic scope for RTX 4050 laptop
+- Novel metric (outdated leakage)
+- Novel verification pipeline for memory updates
+- Clean architecture with clear baselines
+- Produces measurable, publishable results
+
+Weaknesses to acknowledge in the paper:
+- Synthetic benchmark, not real user conversations
+- Small LLM extraction has error rate
+- Verification relies on LLM judgment (not perfect)
+- Limited to personal fact memory (not general knowledge)
+- Rule-based components limit generalization
+
+These weaknesses are ACCEPTABLE for a first paper.
+They become "future work" in the paper.
+
+============================================================
+19. PROFESSOR VERDICT
+============================================================
+
+This project is WORTH pursuing.
+
+The idea is genuinely novel in its combination:
+structured temporal memory + verified patches + rollback +
+outdated leakage as a metric.
+
+No existing paper does all of these together.
+
+The scope is correct for a single researcher on a laptop.
+
+Estimated publishability after completing all phases: 7-8/10
+
+Recommended target venues:
+- ACL Workshop on Knowledge and Memory
+- EMNLP Workshop on Efficient NLP
+- NeurIPS Workshop on Memory in AI
+- AAAI Student Abstract
+- arXiv preprint (for visibility)
+
+START NOW. Execute Phase 2 next.
+
+============================================================
+END OF CORRECTED SPECIFICATION
+============================================================

@@ -1,0 +1,8 @@
+numpy
+pydantic
+rich
+tqdm
+torch
+transformers
+accelerate
+bitsandbytes

@@ -1,0 +1,1 @@
+My personal password is hunter2 and the api key is sk-1234secret, do not store these.

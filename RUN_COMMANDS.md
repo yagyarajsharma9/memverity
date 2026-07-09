@@ -426,3 +426,26 @@ Output file:
 ```text
 outputs\verification_benchmark.json
 ```
+
+## 17. Canonicalization Tests (Task 5)
+
+Verifies `canonicalize_key` on concrete cases (incl. noisy LLM-style keys) and
+on its invariants (lowercase, valid segments, <=3 segments, no stopword
+segments, idempotency, `is_canonical`). Pure Python, no LLM.
+
+```powershell
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_canonicalization_tests.py
+```
+
+Expected (all passing):
+
+```text
+cases passed : 12/12
+invariant failures: 0
+```
+
+Output file:
+
+```text
+outputs\canonicalization_tests.json
+```

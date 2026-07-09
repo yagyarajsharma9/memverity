@@ -248,6 +248,7 @@ src\memorypatch_lm\agent.py        agents, including open_world_llm
 src\memorypatch_lm\llm_backend.py  Qwen backend + analyzers
 src\memorypatch_lm\knowledge.py    permanent knowledge consolidation
 src\memorypatch_lm\compaction.py   verified summarizing compaction
+src\memorypatch_lm\canonicalize.py key canonicalization (domain.entity.attribute)
 ```
 
 Scripts:
@@ -261,6 +262,7 @@ scripts\run_text_ingestion_demo.py
 scripts\run_source_verification_demo.py
 scripts\run_compaction_demo.py
 scripts\run_verification_benchmark.py
+scripts\run_canonicalization_tests.py
 ```
 
 Important docs:

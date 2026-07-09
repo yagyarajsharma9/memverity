@@ -260,6 +260,7 @@ scripts\run_consolidation_demo.py
 scripts\run_text_ingestion_demo.py
 scripts\run_source_verification_demo.py
 scripts\run_compaction_demo.py
+scripts\run_verification_benchmark.py
 ```
 
 Important docs:

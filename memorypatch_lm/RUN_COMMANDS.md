@@ -397,3 +397,32 @@ Output file:
 ```text
 outputs\compaction_demo.json
 ```
+
+## 16. Patch-Verification Benchmark (Task 6)
+
+Measures the verifier itself: 10 crafted patches (valid + adversarial) with
+known expected accept/reject outcomes are run through `PatchManager`, and the
+script reports accept/reject/overall accuracy plus a per-invariant breakdown.
+Pure Python, no LLM.
+
+```powershell
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_verification_benchmark.py
+```
+
+Expected (all cases classified correctly):
+
+```text
+accept_accuracy  : 1.000  (3/3)
+reject_accuracy  : 1.000  (7/7)
+overall_accuracy : 1.000  (10/10)
+```
+
+Cases cover: valid new fact, valid correction, gibberish value, placeholder
+value, bulk delete, unsafe key, valid compaction, stale-value leakage,
+gibberish summary, and forgetting-drop.
+
+Output file:
+
+```text
+outputs\verification_benchmark.json
+```

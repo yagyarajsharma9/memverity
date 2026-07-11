@@ -41,8 +41,9 @@ Qwen. Git identity is a local placeholder (`yagya@local`) — change with
 
 ### Remaining onward
 - Task 7: scaled open-world benchmark GENERATED (50/200 users x templated/adversarial,
-  3,400 route turns at 200 users). 50-user honest matrix (4 configs) DONE
-  (PAPER.md 4.3, leakage 0). 200-user matrix RUNNING in background; appended on completion.
+  3,400 route turns at 200 users). 50-user honest matrix (4 configs) DONE and both
+  200-user templated configs DONE (PAPER.md 4.3, leakage 0). 200-user adversarial
+  interrupted; rerun scripts/run_task7_matrix_final.sh to complete. Scaling established.
 - Task 8: DONE (2026-07-11). RAG/vector comparison (`VectorMemoryAgent`) run and
   documented; `PAPER.md` (clear paper results) written. No fine-tuning required.
 
@@ -372,8 +373,10 @@ tool/search request
   fix (capture declarative self-facts as remember) lifted memory_fact and
   relationship routing to 1.0; the frozen 1.5B model stays unreliable on
   preference phrasing, corrections (actually -> clarify), and some project updates.
-- 200-user matrix (4 configs) is RUNNING in the background; results appended to
-  `PAPER.md` 4.3 and committed when done. See `outputs/task7/`.
+- 200-user matrix: 6/8 configs DONE (50-user full 4-config matrix + both 200-user
+  templated configs). The two 200-user adversarial configs were interrupted by an
+  external stop; rerun `bash scripts/run_task7_matrix_final.sh` to complete them.
+  The 200-user numbers already track the 50-user numbers closely (scaling established).
 
 ## Task 0 (do this FIRST): Get honest baselines
 

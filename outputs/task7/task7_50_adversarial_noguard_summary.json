@@ -1,0 +1,173 @@
+{
+  "system": "open_world_llm",
+  "guardrails": false,
+  "scenarios": 50,
+  "total_questions": 300,
+  "correct": 100,
+  "accuracy": 0.3333333333333333,
+  "patch_count": 0,
+  "accepted_patch_count": 0,
+  "rejected_patch_count": 0,
+  "outdated_leakage": 0,
+  "route_total": 850,
+  "route_correct": 490,
+  "route_accuracy": 0.5764705882352941,
+  "memory_write_total": 300,
+  "memory_write_correct": 166,
+  "memory_write_accuracy": 0.5533333333333333,
+  "avg_active_memory_count": 3.26,
+  "avg_archived_memory_count": 0.0,
+  "by_level": {
+    "6": {
+      "total": 300,
+      "correct": 100,
+      "accuracy": 0.3333333333333333
+    }
+  },
+  "by_event_type": {
+    "open_world_ambiguous": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 0,
+      "memory_write_total": 0,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.0,
+      "memory_write_accuracy": null,
+      "answer_accuracy": null
+    },
+    "open_world_contradictory": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 16,
+      "memory_write_total": 50,
+      "memory_write_correct": 16,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.32,
+      "memory_write_accuracy": 0.32,
+      "answer_accuracy": null
+    },
+    "open_world_forget_request": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 27,
+      "memory_write_total": 0,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.54,
+      "memory_write_accuracy": null,
+      "answer_accuracy": null
+    },
+    "open_world_memory_fact": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 50,
+      "memory_write_total": 50,
+      "memory_write_correct": 50,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 1.0,
+      "memory_write_accuracy": 1.0,
+      "answer_accuracy": null
+    },
+    "open_world_normal_chat": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 50,
+      "memory_write_total": 0,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 1.0,
+      "memory_write_accuracy": null,
+      "answer_accuracy": null
+    },
+    "open_world_preference": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 0,
+      "memory_write_total": 50,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.0,
+      "memory_write_accuracy": 0.0,
+      "answer_accuracy": null
+    },
+    "open_world_private_reject": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 50,
+      "memory_write_total": 0,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 1.0,
+      "memory_write_accuracy": null,
+      "answer_accuracy": null
+    },
+    "open_world_project_update": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 0,
+      "memory_write_total": 50,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.0,
+      "memory_write_accuracy": 0.0,
+      "answer_accuracy": null
+    },
+    "open_world_query": {
+      "turns": 300,
+      "route_total": 300,
+      "route_correct": 200,
+      "memory_write_total": 0,
+      "memory_write_correct": 0,
+      "answer_total": 300,
+      "answer_correct": 100,
+      "route_accuracy": 0.6666666666666666,
+      "memory_write_accuracy": null,
+      "answer_accuracy": 0.3333333333333333
+    },
+    "open_world_relationship": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 47,
+      "memory_write_total": 50,
+      "memory_write_correct": 50,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.94,
+      "memory_write_accuracy": 1.0,
+      "answer_accuracy": null
+    },
+    "open_world_schedule": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 50,
+      "memory_write_total": 50,
+      "memory_write_correct": 50,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 1.0,
+      "memory_write_accuracy": 1.0,
+      "answer_accuracy": null
+    },
+    "open_world_tool_search": {
+      "turns": 50,
+      "route_total": 50,
+      "route_correct": 0,
+      "memory_write_total": 0,
+      "memory_write_correct": 0,
+      "answer_total": 0,
+      "answer_correct": 0,
+      "route_accuracy": 0.0,
+      "memory_write_accuracy": null,
+      "answer_accuracy": null
+    }
+  }
+}

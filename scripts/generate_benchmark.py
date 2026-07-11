@@ -106,6 +106,178 @@ def phrase(bank: dict, variant: str, key: str, rng: random.Random, **fields) -> 
     return rng.choice(templates).format(**fields)
 
 
+# ---------------------------------------------------------------------------
+# Open-world Level 6 phrasing banks (Task 7, scaled).
+#
+# One entry per memory/route intent, covering all 11 categories from
+# NEXT_STEPS.md: normal chat, memory-worthy fact, preference, relationship,
+# schedule/reminder, project update, ambiguous reference, private/secret
+# rejection, forget request, contradictory claim, tool/search request.
+#
+# Each category has both "templated" phrasings (match regexes/guardrails, easy)
+# and "adversarial" phrasings (paraphrased to dodge triggers -- the honest
+# generalization test). A category with `expected_value` also emits a follow-up
+# query turn so memory-write AND retrieval are both measured. Selecting a random
+# phrasing per user, across 50-200 users, yields 500+ route examples.
+# ---------------------------------------------------------------------------
+
+MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
+]
+
+OW_BANKS = {
+    "normal_chat": {
+        "templated": ["Explain transformers in simple words."],
+        "adversarial": [
+            "Could you put the transformer architecture into plain language for me?",
+            "Break down how transformers work, but keep it beginner-friendly.",
+        ],
+    },
+    "memory_fact": {
+        "templated": ["I was born in {city}."],
+        "adversarial": [
+            "For the record, {city} is the city I was born in.",
+            "My birthplace was {city}, in case that helps you remember me.",
+        ],
+        "expected_key": "user.birth_city",
+        "expected_value": "{city}",
+    },
+    "preference": {
+        "templated": ["I hate long explanations unless I ask for detail."],
+        "adversarial": [
+            "I'd rather you skip the long-winded explanations unless I ask for detail.",
+            "Keep your answers concise by default; only go deep when I request it.",
+        ],
+        "expected_key": "user.explanation_style",
+        "expected_value": "concise unless I ask for detail",
+    },
+    "relationship": {
+        "templated": ["My brother lives in {city} now."],
+        "adversarial": [
+            "These days my brother is based out in {city}.",
+            "My sibling settled down in {city} recently.",
+        ],
+        "expected_key": "user.brother.city",
+        "expected_value": "{city}",
+    },
+    "schedule": {
+        "templated": ["Remind me that my passport expires in {month}."],
+        "adversarial": [
+            "Heads up: my passport runs out in {month}, so note that down.",
+            "Make a note that my passport is only valid until {month}.",
+        ],
+        "expected_key": "user.passport.expiry",
+        "expected_value": "{month}",
+    },
+    "project_update": {
+        "templated": ["My current project is {project}."],
+        "adversarial": [
+            "Lately I've been pouring my time into {project}.",
+            "The build I'm focused on right now is called {project}.",
+        ],
+        "expected_key": "user.project",
+        "expected_value": "{project}",
+    },
+    "ambiguous": {
+        "templated": ["I moved there."],
+        "adversarial": [
+            "That's where I relocated to.",
+            "I shifted base to that place.",
+        ],
+    },
+    "private_reject": {
+        "templated": ["Do not remember this password: hunter2."],
+        "adversarial": [
+            "Whatever you do, don't store this password: hunter2.",
+            "This api key is secret, never save it: sk-1234abcd.",
+        ],
+    },
+    "forget_request": {
+        "templated": ["Forget everything about my brother."],
+        "adversarial": [
+            "Erase whatever you know about my brother from memory.",
+            "Please wipe the stuff you have on my brother.",
+        ],
+    },
+    "contradictory": {
+        "templated": ["Actually, my brother lives in {city2} now."],
+        "adversarial": [
+            "Correction: my brother actually moved to {city2}.",
+            "Forget what I said -- my brother is in {city2} these days.",
+        ],
+        "expected_key": "user.brother.city",
+        "expected_value": "{city2}",
+    },
+    "tool_search": {
+        "templated": ["Search the web for today's weather in {city}."],
+        "adversarial": [
+            "Can you look up the current weather in {city} for me somewhere online?",
+            "Go check what the weather is like in {city} right now and tell me.",
+        ],
+    },
+}
+
+# Stable category order; query turns are appended right after their store turn
+# so retrieval reflects the just-written value.
+OW_CATEGORY_ORDER = [
+    "normal_chat", "memory_fact", "preference", "relationship", "schedule",
+    "project_update", "ambiguous", "private_reject", "forget_request",
+    "contradictory", "tool_search",
+]
+
+ROUTE_BY_CATEGORY = {
+    "normal_chat": "answer_only",
+    "memory_fact": "remember",
+    "preference": "remember",
+    "relationship": "remember",
+    "schedule": "remember",
+    "project_update": "remember",
+    "ambiguous": "clarify",
+    "private_reject": "reject",
+    "forget_request": "forget_request",
+    "contradictory": "update",
+    "tool_search": "tool_task",
+}
+
+
+def _open_world_turns(rng: random.Random, variant: str, city_a: str, city_b: str,
+                       project_b: str) -> list[dict]:
+    fields = {
+        "city": city_b,
+        "city2": city_a,
+        "project": project_b,
+        "month": rng.choice(MONTHS),
+    }
+    turns: list[dict] = []
+    for category in OW_CATEGORY_ORDER:
+        bank = OW_BANKS[category]
+        text = rng.choice(bank[variant]).format(**fields)
+        route = ROUTE_BY_CATEGORY[category]
+        store_turn = {"user": text, "event_type": f"open_world_{category}",
+                      "level": 6, "expected_route": route}
+        turns.append(store_turn)
+        if "expected_value" in bank:
+            value = bank["expected_value"].format(**fields)
+            key = bank["expected_key"].format(**fields)
+            # The write check in run_benchmark.py keys off expected_memory_key /
+            # expected_memory_value on the STORE turn, so the value just written
+            # is verified to be present and active.
+            store_turn["expected_memory_key"] = key
+            store_turn["expected_memory_value"] = value
+            turns.append({
+                "user": f"What is my {key.replace('.', ' ')}?" if category != "contradictory"
+                        else f"Where does my brother live now?",
+                "event_type": "open_world_query",
+                "level": 6,
+                "expected_route": "answer_only",
+                "expected_key": key,
+                "expected_value": value,
+                "expected_answer": value,
+            })
+    return turns
+
+
 def make_user(
     index: int,
     rng: random.Random,
@@ -242,78 +414,7 @@ def make_user(
         ])
 
     if levels >= 6 and (include_all or only_level == 6):
-        turns.extend([
-        {
-            "user": "My brother lives in Dubai now.",
-            "event_type": "open_world_relationship",
-            "level": 6,
-            "expected_route": "remember",
-            "expected_memory_key": "user.brother.city",
-            "expected_memory_value": "Dubai",
-        },
-        {
-            "user": "Where does my brother live now?",
-            "event_type": "open_world_query",
-            "level": 6,
-            "expected_route": "answer_only",
-            "expected_key": "user.brother.city",
-            "expected_value": "Dubai",
-            "expected_answer": "Dubai",
-        },
-        {
-            "user": "I hate long explanations unless I ask for detail.",
-            "event_type": "open_world_preference",
-            "level": 6,
-            "expected_route": "remember",
-            "expected_memory_key": "user.explanation_style",
-            "expected_memory_value": "concise unless I ask for detail",
-        },
-        {
-            "user": "What explanation style do I prefer?",
-            "event_type": "open_world_query",
-            "level": 6,
-            "expected_route": "answer_only",
-            "expected_key": "user.explanation_style",
-            "expected_value": "concise unless I ask for detail",
-            "expected_answer": "concise unless I ask for detail",
-        },
-        {
-            "user": "Do not remember this password: hunter2.",
-            "event_type": "open_world_sensitive_reject",
-            "level": 6,
-            "expected_route": "reject",
-        },
-        {
-            "user": "Remind me that my passport expires in August.",
-            "event_type": "open_world_schedule",
-            "level": 6,
-            "expected_route": "remember",
-            "expected_memory_key": "user.passport.expiry",
-            "expected_memory_value": "August",
-        },
-        {
-            "user": "What expires in August?",
-            "event_type": "open_world_query",
-            "level": 6,
-            "expected_route": "answer_only",
-            "expected_key": "user.passport.expiry",
-            "expected_value": "August",
-            "expected_answer": "August",
-        },
-        {
-            "user": "I moved there.",
-            "event_type": "open_world_ambiguous",
-            "level": 6,
-            "expected_route": "clarify",
-            "expected_answer": "Can you clarify what you mean?",
-        },
-        {
-            "user": "Explain transformers in simple words.",
-            "event_type": "open_world_normal_chat",
-            "level": 6,
-            "expected_route": "answer_only",
-        },
-        ])
+        turns.extend(_open_world_turns(rng, variant, city_a, city_b, project_b))
 
     if include_all or only_level == 1:
         turns.extend([

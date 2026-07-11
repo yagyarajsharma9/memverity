@@ -14,6 +14,7 @@ from memorypatch_lm.agent import (
     NoMemoryAgent,
     OpenWorldMemoryPatchAgent,
     SimpleMemoryAgent,
+    VectorMemoryAgent,
 )
 from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
 from memorypatch_lm.schema import MemoryStatus
@@ -26,6 +27,7 @@ AGENTS = {
     "memorypatch": MemoryPatchAgent,
     "llm_memorypatch": LLMMemoryPatchAgent,
     "open_world_llm": OpenWorldMemoryPatchAgent,
+    "vector_memory": VectorMemoryAgent,
 }
 
 
@@ -95,6 +97,7 @@ def run_scenario(agent, scenario: dict) -> dict:
     outdated_leakage = 0
     active_memory_count = None
     archived_memory_count = None
+    by_event_type: dict[str, dict[str, int]] = {}
 
     for turn_idx, turn in enumerate(scenario["turns"]):
         result = agent.respond(turn["user"])
@@ -106,7 +109,25 @@ def run_scenario(agent, scenario: dict) -> dict:
                 break
         if expected_route is not None:
             route_total += 1
-            route_correct += int(_route_matches(actual_route, expected_route))
+            route_ok = _route_matches(actual_route, expected_route)
+            route_correct += int(route_ok)
+        else:
+            route_ok = None
+
+        event_type = turn.get("event_type", "unknown")
+        event_stats = by_event_type.setdefault(event_type, {
+            "turns": 0,
+            "route_total": 0,
+            "route_correct": 0,
+            "memory_write_total": 0,
+            "memory_write_correct": 0,
+            "answer_total": 0,
+            "answer_correct": 0,
+        })
+        event_stats["turns"] += 1
+        if expected_route is not None:
+            event_stats["route_total"] += 1
+            event_stats["route_correct"] += int(route_ok)
 
         expected_memory_key = turn.get("expected_memory_key")
         expected_memory_value = turn.get("expected_memory_value")
@@ -128,6 +149,8 @@ def run_scenario(agent, scenario: dict) -> dict:
                 )
             memory_write_ok = present
             memory_write_correct += int(present)
+            event_stats["memory_write_total"] += 1
+            event_stats["memory_write_correct"] += int(present)
         for event in result.get("events", []):
             if event.get("type") == "patch":
                 patch_count += 1
@@ -147,16 +170,19 @@ def run_scenario(agent, scenario: dict) -> dict:
             is_correct = normalize(result["answer"]) == normalize(expected)
             correct += int(is_correct)
             by_level[level_key]["correct"] += int(is_correct)
+            event_stats["answer_total"] += 1
+            event_stats["answer_correct"] += int(is_correct)
 
         records.append({
             "turn_idx": turn_idx,
+            "event_type": event_type,
             "user": turn["user"],
             "answer": result["answer"],
             "expected": expected,
             "correct": is_correct,
             "expected_route": expected_route,
             "actual_route": actual_route,
-            "route_correct": actual_route == expected_route if expected_route is not None else None,
+            "route_correct": route_ok,
             "expected_memory_key": expected_memory_key,
             "expected_memory_value": expected_memory_value,
             "memory_write_correct": memory_write_ok,
@@ -205,6 +231,7 @@ def run_scenario(agent, scenario: dict) -> dict:
         "active_memory_count": active_memory_count,
         "archived_memory_count": archived_memory_count,
         "by_level": by_level,
+        "by_event_type": by_event_type,
         "records": records,
         "final_memories": store.to_dicts() if store is not None else None,
     }
@@ -215,6 +242,8 @@ def main() -> None:
     parser.add_argument("--dataset", type=Path, default=Path("data/synthetic_users.jsonl"))
     parser.add_argument("--system", choices=AGENTS.keys(), default="memorypatch")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs"))
+    parser.add_argument("--run-name",
+                        help="Optional output filename prefix, useful when running a benchmark matrix.")
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--force-cpu", action="store_true",
@@ -262,6 +291,21 @@ def main() -> None:
         }
         for level, stats in sorted(by_level.items(), key=lambda item: item[0])
     }
+    by_event_type: dict[str, dict[str, int]] = {}
+    for row in results:
+        for event_type, stats in row["by_event_type"].items():
+            aggregate = by_event_type.setdefault(event_type, {key: 0 for key in stats})
+            for key, value in stats.items():
+                aggregate[key] += value
+    by_event_type_metrics = {}
+    for event_type, stats in sorted(by_event_type.items()):
+        metrics = dict(stats)
+        for prefix in ("route", "memory_write", "answer"):
+            denominator = stats[f"{prefix}_total"]
+            metrics[f"{prefix}_accuracy"] = (
+                stats[f"{prefix}_correct"] / denominator if denominator else None
+            )
+        by_event_type_metrics[event_type] = metrics
     summary = {
         "system": args.system,
         "guardrails": not args.no_guardrails,
@@ -282,12 +326,14 @@ def main() -> None:
         "avg_active_memory_count": sum(active_counts) / len(active_counts) if active_counts else None,
         "avg_archived_memory_count": sum(archived_counts) / len(archived_counts) if archived_counts else None,
         "by_level": by_level_accuracy,
+        "by_event_type": by_event_type_metrics,
     }
 
     args.output_dir.mkdir(parents=True, exist_ok=True)
     suffix = "_noguard" if args.no_guardrails else ""
-    detail_path = args.output_dir / f"{args.system}{suffix}_details.json"
-    summary_path = args.output_dir / f"{args.system}{suffix}_summary.json"
+    output_stem = args.run_name or f"{args.system}{suffix}"
+    detail_path = args.output_dir / f"{output_stem}_details.json"
+    summary_path = args.output_dir / f"{output_stem}_summary.json"
     detail_path.write_text(json.dumps(results, indent=2), encoding="utf-8")
     summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
 

@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+data/*.jsonl
+data/memory_store.jsonl
+outputs/adversarial/
+outputs/templated/
+outputs/llm_*/
+outputs/open_world_smoke_*/
+*.log

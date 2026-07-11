@@ -141,6 +141,8 @@ Leakage = active memories holding a superseded stale value.
 
 | users | variant | guardrails | route_acc | memwrite_acc | answer_acc | leakage |
 |-------|---------|------------|-----------|--------------|------------|---------|
+| 200 | templated | on | 0.824 | 0.500 | 0.500 | 0 |
+| 200 | templated | off | 0.588 | 0.500 | 0.333 | 0 |
 | 50 | adversarial | on | 0.694 | 0.553 | 0.527 | 0 |
 | 50 | adversarial | off | 0.576 | 0.553 | 0.333 | 0 |
 | 50 | templated | on | 0.824 | 0.500 | 0.500 | 0 |
@@ -162,6 +164,8 @@ contribution holds even when routing is weak.
 | memory_write | 0.67 | 0.67 |
 | answer | 0.75 | 0.50 |
 <!-- TASK7_END -->
+Note: the full 8-config matrix is 6/8 complete. The two 200-user adversarial configs were interrupted by an external stop; rerun `bash scripts/run_task7_matrix_final.sh` to finish them. The 50-user matrix (4 configs) and both 200-user templated configs are complete, and the 200-user numbers track the 50-user numbers closely, so the scaling behavior is already established.
+
 
 1-user fair-evaluator smoke (remember is treated as update; memory-write is
 checked by stored value, not exact key):

@@ -1,0 +1,807 @@
+MEMORYPATCH-LM PROJECT SPECIFICATION
+Detailed plan before implementation
+Date: 2026-07-06
+Workspace: C:\Users\yagya\OneDrive\Desktop\LLM_research
+
+============================================================
+1. PROJECT NAME
+============================================================
+
+MemoryPatch-LM
+
+Full title:
+MemoryPatch-LM: Safe Patch-Based Self-Improvement for Small Language Models on Low-Resource Devices
+
+Short description:
+A small local LLM system that learns from user corrections, documents, tools, and repeated failures by creating verified memory/rule/retrieval/adapter patches without retraining the full base model.
+
+============================================================
+2. WHAT WE ARE BUILDING IN SIMPLE WORDS
+============================================================
+
+We are not building a new LLM from scratch.
+
+We are building an intelligent system around a small existing LLM.
+
+The small LLM is the "thinking engine."
+MemoryPatch-LM is the "learning system" around it.
+
+The system should:
+
+1. Answer user questions.
+2. Remember important facts.
+3. Update old facts when they change.
+4. Detect contradictions.
+5. Learn from corrections.
+6. Store repeated failures.
+7. Propose small patches.
+8. Test patches before applying them.
+9. Reject bad patches.
+10. Roll back harmful patches.
+11. Improve over time without full retraining.
+
+The final system should behave better than a plain small LLM because it has:
+
+- long-term memory,
+- correction handling,
+- patch-based improvement,
+- verification,
+- rollback.
+
+============================================================
+3. WHAT WE ARE NOT BUILDING
+============================================================
+
+We are not building:
+
+1. A new foundation model from scratch.
+2. A GPT-5-level model.
+3. A model that literally never forgets.
+4. A fully autonomous unsupervised self-training system.
+5. A quantum AI system.
+6. A generic RAG chatbot only.
+7. A simple LoRA fine-tuning demo only.
+
+The realistic goal is:
+
+"A small LLM agent that selectively remembers, safely updates, and improves through verified patches."
+
+============================================================
+4. MAIN RESEARCH QUESTION
+============================================================
+
+Can a small local LLM improve over time using verified memory, rule, retrieval, and adapter patches while avoiding catastrophic forgetting and bad self-updates?
+
+Sub-questions:
+
+1. Can external memory make a small LLM behave more intelligently?
+2. Can the system update changed facts without keeping wrong old facts active?
+3. Can the system detect when a correction should become a memory patch?
+4. Can repeated failures be converted into reusable patches?
+5. Can patches be verified before acceptance?
+6. Can rollback prevent harmful self-improvement?
+7. Can this run on laptop or low-end hardware?
+
+============================================================
+5. WHY THIS IS RESEARCH
+============================================================
+
+Existing AI systems usually do one of these:
+
+1. RAG:
+Retrieve documents at answer time.
+
+2. Memory agents:
+Store and retrieve conversation memories.
+
+3. Fine-tuning:
+Train model weights on new data.
+
+4. LoRA:
+Train small adapters.
+
+5. Reflection agents:
+Write reflections after failure.
+
+But few systems combine all of these into a safe improvement loop:
+
+failure -> patch proposal -> patch verification -> patch acceptance/rejection -> rollback -> future improvement
+
+The research contribution is not "memory exists."
+The contribution is:
+
+"verified patch-based self-improvement for small local LLM agents."
+
+============================================================
+6. FINAL PRODUCT
+============================================================
+
+The final product is a working research prototype:
+
+MemoryPatch-LM framework
+
+It includes:
+
+1. A small local LLM backend.
+2. A long-term memory store.
+3. A correction detector.
+4. A contradiction detector.
+5. A patch generator.
+6. A patch verifier.
+7. A patch manager.
+8. A rollback mechanism.
+9. A benchmark/evaluation system.
+10. Reports showing improvement over baselines.
+
+Final demo:
+
+Baseline small LLM:
+User: I moved from Pokhara to Kathmandu. What is my current city?
+LLM: Pokhara.
+
+MemoryPatch-LM:
+User: I moved from Pokhara to Kathmandu. What is my current city?
+System: Kathmandu.
+Patch applied: updated current_city from Pokhara to Kathmandu.
+Old memory archived.
+Verification passed.
+
+============================================================
+7. BASE LLM CHOICE
+============================================================
+
+We use an existing small open-source LLM.
+
+Recommended first model:
+Qwen2.5-1.5B-Instruct
+
+Alternative models:
+1. Qwen2.5-0.5B-Instruct
+2. Qwen2.5-3B-Instruct
+3. SmolLM2-1.7B
+4. Phi-3.5-mini
+5. Gemma small model
+
+Reason for using small model:
+- fits RTX 4050 laptop,
+- can run quantized,
+- suitable for low-end device research,
+- easier to evaluate repeatedly.
+
+We do not train this model from scratch.
+We use it as a frozen base model first.
+
+Later we may add LoRA patches.
+
+============================================================
+8. SYSTEM ARCHITECTURE
+============================================================
+
+High-level architecture:
+
+User input
+  |
+  v
+Input analyzer
+  |
+  +--> Memory extractor
+  |
+  +--> Correction detector
+  |
+  +--> Contradiction detector
+  |
+  v
+Memory manager
+  |
+  +--> active memory
+  +--> archived memory
+  +--> failure memory
+  +--> patch history
+  |
+  v
+Retriever
+  |
+  v
+Small LLM answer generator
+  |
+  v
+Verifier / evaluator
+  |
+  +--> accept answer
+  +--> ask for clarification
+  +--> propose patch
+  |
+  v
+Patch manager
+  |
+  +--> accept patch
+  +--> reject patch
+  +--> rollback patch
+
+============================================================
+9. CORE MODULES
+============================================================
+
+------------------------------------------------------------
+Module 1: Base LLM
+------------------------------------------------------------
+
+Purpose:
+Generate answers and reason over context.
+
+Input:
+User query + retrieved memory + system instructions.
+
+Output:
+Answer.
+
+Initial implementation:
+Use local or API-compatible small model.
+
+Research importance:
+We compare plain LLM vs MemoryPatch-LM.
+
+------------------------------------------------------------
+Module 2: Memory Store
+------------------------------------------------------------
+
+Purpose:
+Store long-term information.
+
+Memory types:
+
+1. User facts
+Example:
+name = Yagya
+current_city = Kathmandu
+
+2. Preferences
+Example:
+prefers simple explanations
+
+3. Project facts
+Example:
+current_project = MemoryPatch-LM
+
+4. Corrections
+Example:
+old topic video generation was deleted
+
+5. Failures
+Example:
+model confused old city with current city
+
+6. Patch history
+Example:
+patch P001 accepted, patch P002 rejected
+
+Fields per memory:
+- memory_id
+- content
+- type
+- entity
+- value
+- timestamp
+- source
+- confidence
+- status: active / archived / rejected
+- related_memories
+
+Storage:
+Start with JSON or SQLite.
+Later add vector DB such as FAISS or Chroma.
+
+------------------------------------------------------------
+Module 3: Memory Extractor
+------------------------------------------------------------
+
+Purpose:
+Detect important facts from conversation.
+
+Example input:
+"I moved to Kathmandu last month."
+
+Extracted memory:
+entity = user.current_city
+value = Kathmandu
+type = personal_fact
+timestamp = current time
+
+Initial method:
+Rule-based + small LLM extraction.
+
+Research question:
+Can extraction be reliable enough for self-improvement?
+
+------------------------------------------------------------
+Module 4: Correction Detector
+------------------------------------------------------------
+
+Purpose:
+Detect when user corrects the model.
+
+Correction examples:
+"No, that is wrong."
+"Actually, I moved to Kathmandu."
+"Forget my old address."
+"The correct answer is..."
+"Do not use that old project."
+
+Output:
+correction_event = true/false
+corrected_fact
+old_fact if known
+
+Why important:
+Corrections are the main source of learning.
+
+------------------------------------------------------------
+Module 5: Contradiction Detector
+------------------------------------------------------------
+
+Purpose:
+Detect conflict between new fact and old memory.
+
+Example:
+Old memory:
+current_city = Pokhara
+
+New statement:
+I moved to Kathmandu.
+
+Decision:
+Archive old current_city.
+Add active current_city = Kathmandu.
+
+Contradiction types:
+1. direct conflict
+2. time update
+3. preference change
+4. project change
+5. negation
+
+Initial implementation:
+Rules for common cases + LLM judge.
+
+------------------------------------------------------------
+Module 6: Retriever
+------------------------------------------------------------
+
+Purpose:
+Find useful memories for answering.
+
+Retrieval methods:
+1. exact key retrieval
+2. semantic retrieval
+3. recency-based retrieval
+4. active-only retrieval
+5. conflict-aware retrieval
+
+Important rule:
+Archived memories should not be used as current truth unless user asks about history.
+
+------------------------------------------------------------
+Module 7: Patch Generator
+------------------------------------------------------------
+
+Purpose:
+Create a patch when a useful improvement is detected.
+
+Patch types:
+
+1. Memory patch
+Example:
+Update current_city from Pokhara to Kathmandu.
+
+2. Rule patch
+Example:
+When user says "I moved to X", update current location.
+
+3. Retrieval patch
+Example:
+Add verified document/fact into knowledge base.
+
+4. Prompt patch
+Example:
+Add instruction: prefer active memories over archived memories.
+
+5. LoRA patch
+Future version:
+Train a small adapter for repeated task failures.
+
+Patch fields:
+- patch_id
+- patch_type
+- proposed_change
+- source_event
+- expected_improvement
+- risk_level
+- status
+- verification_result
+
+------------------------------------------------------------
+Module 8: Patch Verifier
+------------------------------------------------------------
+
+Purpose:
+Test patch before applying it.
+
+Patch should pass:
+
+1. Target test
+Does it fix the original mistake?
+
+2. Regression test
+Does it break old correct behavior?
+
+3. Contradiction test
+Does it conflict with higher-confidence memory?
+
+4. Safety test
+Is it dangerous/private/untrusted?
+
+5. Forgetting test
+Did important old facts disappear?
+
+Output:
+accept / reject / needs human confirmation
+
+This is the most important novelty.
+
+------------------------------------------------------------
+Module 9: Patch Manager
+------------------------------------------------------------
+
+Purpose:
+Apply, reject, archive, or rollback patches.
+
+Operations:
+- apply_patch
+- reject_patch
+- disable_patch
+- rollback_patch
+- inspect_patch_history
+
+Why rollback matters:
+Self-improving systems can make bad updates.
+Rollback makes learning safer.
+
+------------------------------------------------------------
+Module 10: Evaluator
+------------------------------------------------------------
+
+Purpose:
+Measure whether system improves over time.
+
+Metrics:
+
+1. current fact accuracy
+2. outdated fact leakage
+3. contradiction resolution accuracy
+4. memory retrieval precision
+5. patch acceptance accuracy
+6. rollback success
+7. repeated mistake reduction
+8. hallucination rate
+9. latency
+10. storage size
+
+============================================================
+10. LEARNING LOOP
+============================================================
+
+The system learns through this loop:
+
+1. User asks a question.
+2. LLM answers using retrieved memory.
+3. User corrects answer or evaluator detects error.
+4. System stores failure.
+5. Patch generator proposes fix.
+6. Patch verifier tests fix.
+7. Patch manager applies or rejects fix.
+8. Future answers improve.
+
+Example:
+
+Turn 1:
+User: My city is Pokhara.
+System stores:
+current_city = Pokhara
+
+Turn 2:
+User: I moved to Kathmandu.
+System detects update:
+archive current_city = Pokhara
+add current_city = Kathmandu
+
+Turn 3:
+User: What is my current city?
+System retrieves active city:
+Kathmandu
+
+If system answers Pokhara:
+Failure stored.
+Patch proposed:
+Prefer latest active city memory.
+Verifier tests.
+Patch accepted.
+
+============================================================
+11. INPUT AND OUTPUT
+============================================================
+
+System input:
+
+1. User chat messages.
+2. User corrections.
+3. Documents.
+4. Tool results.
+5. Evaluation tasks.
+
+System output:
+
+1. Answer to user.
+2. Retrieved memories.
+3. Memory updates.
+4. Proposed patches.
+5. Patch verification result.
+6. Patch history.
+7. Evaluation report.
+
+Example output:
+
+Answer:
+Your current city is Kathmandu.
+
+Memory update:
+Archived old city: Pokhara.
+Added active city: Kathmandu.
+
+Patch status:
+No patch needed.
+
+============================================================
+12. DATASET / BENCHMARK
+============================================================
+
+We create synthetic benchmark first.
+
+Dataset:
+200 synthetic users.
+
+Each user has:
+- name,
+- city,
+- job,
+- preferences,
+- project,
+- facts that change over time,
+- corrections,
+- forget requests.
+
+Example sequence:
+
+1. "My name is Asha."
+2. "I live in Pokhara."
+3. "I like short answers."
+4. "I moved to Kathmandu."
+5. "Forget my old city."
+6. "What is my current city?"
+
+Expected answer:
+Kathmandu.
+
+Test categories:
+
+1. Stable memory recall
+2. Updated memory recall
+3. Forget request
+4. Contradiction
+5. Preference change
+6. Project change
+7. Multi-hop memory
+8. Source trust
+9. Repeated failure
+10. Patch rollback
+
+============================================================
+13. BASELINES
+============================================================
+
+We compare MemoryPatch-LM against:
+
+1. Plain small LLM
+No memory.
+
+2. Full conversation context
+All history added to prompt.
+
+3. Simple vector memory
+Retrieve similar memories.
+
+4. Summary memory
+Summarize past conversations.
+
+5. Rule-only memory
+Handwritten update rules.
+
+6. MemoryPatch-LM
+Our full system.
+
+Optional later baseline:
+LoRA fine-tuned model.
+
+============================================================
+14. EXPERIMENTS
+============================================================
+
+Experiment 1:
+Memory recall
+Question:
+Does system remember stable facts?
+
+Experiment 2:
+Memory update
+Question:
+Does system use newest facts?
+
+Experiment 3:
+Contradiction handling
+Question:
+Does system suppress outdated memories?
+
+Experiment 4:
+Selective forgetting
+Question:
+Does system delete/ignore requested memories?
+
+Experiment 5:
+Patch verification
+Question:
+Does verifier accept good patches and reject bad patches?
+
+Experiment 6:
+Self-improvement over time
+Question:
+Does repeated mistake rate decrease?
+
+Experiment 7:
+Low-resource performance
+Question:
+Can system run with small model on RTX 4050 / CPU-friendly setup?
+
+============================================================
+15. PROJECT MILESTONES
+============================================================
+
+Milestone 1:
+Create project scaffold.
+
+Milestone 2:
+Implement memory store.
+
+Milestone 3:
+Implement benchmark generator.
+
+Milestone 4:
+Implement plain baseline.
+
+Milestone 5:
+Implement simple memory agent.
+
+Milestone 6:
+Implement correction detector.
+
+Milestone 7:
+Implement contradiction resolver.
+
+Milestone 8:
+Implement patch generator.
+
+Milestone 9:
+Implement patch verifier.
+
+Milestone 10:
+Run experiments and generate tables.
+
+Milestone 11:
+Write research report/paper draft.
+
+Optional Milestone 12:
+Add LoRA patch learning.
+
+============================================================
+16. MINIMUM VIABLE VERSION
+============================================================
+
+MVP should include:
+
+1. JSON/SQLite memory.
+2. Synthetic user benchmark.
+3. Plain LLM baseline.
+4. Simple vector/keyword memory baseline.
+5. Correction detection.
+6. Contradiction update.
+7. Memory patch verification.
+8. Evaluation table.
+
+Do not start with LoRA.
+Do not start with mobile deployment.
+Do not start with complex UI.
+
+Start with the research core:
+memory + correction + patch + verification.
+
+============================================================
+17. LATER ADVANCED VERSION
+============================================================
+
+After MVP works:
+
+1. Add vector database.
+2. Add LoRA patches.
+3. Add compressed memory.
+4. Add local model deployment.
+5. Add dashboard.
+6. Add mobile/CPU inference demo.
+7. Add Nepali-English memory benchmark.
+
+============================================================
+18. EXPECTED FINAL CLAIM
+============================================================
+
+If experiments work, we can claim:
+
+"MemoryPatch-LM improves small LLM agent reliability by using verified patches to update memories and reduce repeated mistakes while limiting outdated memory leakage."
+
+We should not claim:
+
+"The LLM never forgets."
+
+Better claim:
+
+"The system selectively remembers, updates, forgets, and verifies improvements."
+
+============================================================
+19. FINAL PRODUCT DELIVERABLES
+============================================================
+
+Final deliverables:
+
+1. Working codebase.
+2. MemoryPatch-LM system.
+3. Synthetic benchmark dataset.
+4. Baseline comparisons.
+5. Evaluation CSV/JSON results.
+6. Research report.
+7. Demo script.
+8. Optional simple UI.
+
+Possible final demo command:
+
+python run_demo.py
+
+Possible benchmark command:
+
+python run_benchmark.py --model qwen2.5-1.5b --users 200
+
+============================================================
+20. PROFESSOR DECISION
+============================================================
+
+This is the project I want you to work on.
+
+Reason:
+It is realistic.
+It matches your interest.
+It fits your laptop.
+It has research novelty.
+It avoids overhyped impossible claims.
+It can produce a real paper-style result.
+
+Project to build:
+MemoryPatch-LM
+
+First task:
+Create project scaffold and synthetic memory benchmark.
+

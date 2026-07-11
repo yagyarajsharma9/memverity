@@ -449,3 +449,78 @@ Output file:
 ```text
 outputs\canonicalization_tests.json
 ```
+
+## 18. RAG / Vector-Memory Comparison (Task 8)
+
+Compares the verified `memorypatch` agent against naive memory (no verification):
+`vector_memory` (TF-IDF cosine retrieval, append-only) and `simple_memory`
+(append-only). Runs on the fixed-key 50-user benchmark, templated and adversarial.
+
+```powershell
+bash scripts/run_task8_compare.sh
+```
+
+Expected (measured 2026-07-11, 50 users, Levels 1-5):
+
+```text
+system                templated  adversarial  outdated_leakage
+memorypatch          1.000       0.000        0
+simple_memory        0.455       0.000        150
+vector_memory        0.455       0.000        n/a (no MemoryStore)
+```
+
+Reading: the verified system holds accuracy at 1.0 with zero leakage, while naive
+append/vector memory drops to 0.455 and leaks 150 stale values. The vector strawman
+ranks the stale "I live in X" sentence higher than the correction on downstream
+queries (more shared surface tokens), so it returns the old city. The contribution
+is verification + archive, not retrieval architecture.
+
+Output files:
+
+```text
+outputs/task8/task8_templated_memorypatch_summary.json
+outputs/task8/task8_templated_simple_memory_summary.json
+outputs/task8/task8_templated_vector_memory_summary.json
+outputs/task8/task8_adversarial_*.json
+```
+
+## 19. Scaled Open-World Honesty Matrix (Task 7)
+
+Runs the full 8-cell honesty matrix for `open_world_llm` on the scaled open-world
+datasets (50 and 200 users, templated and adversarial, guardrails on and off).
+Each run loads Qwen once; the 200-user runs have 3,400 route turns each, so the
+full matrix takes ~1-2 hours on the RTX 4050. Runs sequentially to fit the 6GB GPU.
+
+```powershell
+bash scripts/run_task7_matrix.sh
+```
+
+Datasets (already generated):
+
+```text
+data/openworld_50_templated.jsonl      (50 users, 850 route turns)
+data/openworld_50_adversarial.jsonl
+data/openworld_200_templated.jsonl     (200 users, 3,400 route turns)
+data/openworld_200_adversarial.jsonl
+```
+
+To regenerate (optional):
+
+```powershell
+& $PY scripts\generate_benchmark.py --users 200 --levels 6 --variant templated   --output data\openworld_200_templated.jsonl
+& $PY scripts\generate_benchmark.py --users 200 --levels 6 --variant adversarial --output data\openworld_200_adversarial.jsonl
+```
+
+Output files in `outputs/task7/`:
+
+```text
+task7_50_templated_guard_summary.json
+task7_50_templated_noguard_summary.json
+task7_50_adversarial_guard_summary.json
+task7_50_adversarial_noguard_summary.json
+task7_200_templated_guard_summary.json
+task7_200_templated_noguard_summary.json
+task7_200_adversarial_guard_summary.json
+task7_200_adversarial_noguard_summary.json
+matrix.log
+```

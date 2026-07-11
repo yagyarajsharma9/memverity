@@ -282,12 +282,13 @@ Schema:
 }}
 
 Rules:
-- Normal questions like "Explain transformers" are answer_only.
+- Normal questions (containing "?" or starting with what/where/which/who/why/how/explain/tell me) are answer_only.
 - Private secrets/passwords/API keys must be reject.
 - If the user says not to remember something, reject memory storage.
-- If the message says "remember" or "remind me", use remember unless it is private.
-- Corrections like "not my old project" or "actually" are update.
-- Ambiguous references like "I moved there" are clarify.
+- Declarative personal statements that state a fact about the user are remember, even when the word "remember" is absent: birth place, residence/city, job, name, preferences ("I prefer X" or "I hate Y"), relationships ("my brother lives in X"), schedule/reminders ("my passport expires in X"), and current project. Capture the fact.
+- If the message explicitly says "remember" or "remind me", use remember unless it is private.
+- Corrections that change an earlier fact are update: messages containing "actually", "correction", "no,", or that restate a previously given attribute with a new value.
+- Ambiguous references with no clear antecedent (like "I moved there" with no stated place) are clarify.
 
 User message:
 {text}

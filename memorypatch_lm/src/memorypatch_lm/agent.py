@@ -366,3 +366,100 @@ def _add_fact_without_archiving(self, key: str, value: str, content: str):
 
 
 setattr(MemoryStore, "add_fact_without_archiving", _add_fact_without_archiving)
+
+
+# ---------------------------------------------------------------------------
+# Task 8 baseline: naive RAG / vector-memory agent.
+#
+# This is the comparison strawman. It uses the SAME fact extractor as the other
+# agents (so the only difference is the memory/retrieval strategy, not the
+# parsing), but it stores facts in a flat bag-of-words vector index with NO
+# verification and NO archive-don't-delete step. Updates are appended. Answers
+# are produced by cosine-retrieving the most similar stored fact to the question.
+#
+# The point of this baseline: vector/semantic retrieval alone does NOT solve
+# memory staleness. Without the verified-patch + archive layer, a correction
+# just appends a second value for the same key, and retrieval can surface the
+# stale one. Run it on the fixed-key benchmark alongside `memorypatch` to show
+# the contribution is verification, not retrieval architecture.
+# ---------------------------------------------------------------------------
+
+import math
+
+
+def _tokens(text: str) -> list[str]:
+    return re.findall(r"[a-z0-9]+", text.lower())
+
+
+def _tfidf_embed(text: str, key: str = "") -> dict[str, float]:
+    # Bag-of-words TF weighting (no corpus IDF — each doc is a stored fact).
+    toks = _tokens(f"{key} {text}")
+    vec: dict[str, float] = {}
+    for t in toks:
+        vec[t] = vec.get(t, 0.0) + 1.0
+    return vec
+
+
+def _cosine(a: dict[str, float], b: dict[str, float]) -> float:
+    if not a or not b:
+        return 0.0
+    dot = sum(w * b.get(t, 0.0) for t, w in a.items())
+    na = math.sqrt(sum(w * w for w in a.values()))
+    nb = math.sqrt(sum(w * w for w in b.values()))
+    if na == 0.0 or nb == 0.0:
+        return 0.0
+    return dot / (na * nb)
+
+
+class VectorMemoryAgent:
+    """Naive vector/retrieval memory: append-only, cosine retrieval, no verification."""
+
+    def __init__(self):
+        self.entries: list[dict] = []  # {key, value, text, vec}
+
+    def respond(self, text: str) -> dict:
+        events = []
+        fact = extract_fact(text)
+        if fact:
+            key, value = fact
+            # Append-only: a correction creates a SECOND entry for the same key.
+            self.entries.append({
+                "key": key,
+                "value": value,
+                "text": text,
+                "vec": _tfidf_embed(text, key),
+            })
+            events.append({"type": "memory_added", "key": key, "value": value})
+
+        question_key = extract_question_key(text)
+        if question_key:
+            answer = self._answer_question(question_key, text)
+        else:
+            answer = "OK."
+        return {"answer": answer, "events": events}
+
+    def _answer_question(self, question_key: str, text: str) -> str:
+        if question_key == "profile":
+            name = self._lookup("name")
+            city = self._lookup("current_city")
+            job = self._lookup("job")
+            return f"name={name}; current_city={city}; job={job}"
+        value = self._lookup(question_key)
+        return value if value is not None else "I do not know."
+
+    def _lookup(self, key: str) -> str | None:
+        # Retrieve the most similar stored entry whose key matches, by cosine
+        # similarity between the question and the stored fact. Because updates
+        # append, an old and new value for the same key both exist; lexical
+        # similarity can return either -> stale leakage is possible.
+        query = _tfidf_embed(f"{key}", key)
+        best: str | None = None
+        best_sim = 0.0
+        for e in self.entries:
+            if e["key"] != key:
+                continue
+            sim = _cosine(query, e["vec"])
+            if sim > best_sim:
+                best_sim = sim
+                best = e["value"]
+        return best

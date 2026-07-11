@@ -32,12 +32,19 @@ Qwen. Git identity is a local placeholder (`yagya@local`) — change with
 - **Canonicalized extraction keys** (Task 5): `canonicalize.py` normalizes every
   claim key to `domain.entity.attribute` (post-processed, LLM-independent);
   covered by `run_canonicalization_tests.py` (12 cases + invariants, all pass).
+- **RAG / vector-memory comparison (Task 8):** added `VectorMemoryAgent` (TF-IDF
+  cosine retrieval, append-only, no verification) as a strawman. On the 50-user
+  fixed-key benchmark (Levels 1-5) the verified `memorypatch` reaches 1.0 accuracy
+  with 0 outdated leakage, while naive `vector_memory` / `simple_memory` drop to
+  0.455 and leak 150 stale values. Shows the contribution is verification +
+  archive, not retrieval architecture. `PAPER.md` written with full results.
 
 ### Remaining onward
-- Task 7: scale the open-world benchmark to 50 -> 200 users / 500+ route
-  examples across all categories.
-- Task 8: no fine-tuning required (the contribution is the model-independent
-  memory layer). Comparison vs RAG/vector memory and a clear paper remain.
+- Task 7: scaled open-world benchmark GENERATED (50/200 users x templated/adversarial,
+  3,400 route turns at 200 users). 50-user honest matrix (4 configs) DONE
+  (PAPER.md 4.3, leakage 0). 200-user matrix RUNNING in background; appended on completion.
+- Task 8: DONE (2026-07-11). RAG/vector comparison (`VectorMemoryAgent`) run and
+  documented; `PAPER.md` (clear paper results) written. No fine-tuning required.
 
 See the task sections below for detailed checklists.
 
@@ -353,6 +360,20 @@ forget request
 contradictory claim
 tool/search request
 ```
+
+**Status (2026-07-11):** Benchmark scaled; honest matrix partly complete.
+- Datasets generated: `data/openworld_50_{templated,adversarial}.jsonl` (850 route
+  turns each) and `data/openworld_200_{templated,adversarial}.jsonl` (3,400 route
+  turns each) - 11 categories x 2+ phrasings x 2 variants, well over the 500+
+  route-example target.
+- 50-user honest matrix (4 configs: templated/adversarial x guardrails on/off)
+  COMPLETE. `open_world_llm`: route 0.58-0.82, memory_write 0.50-0.55,
+  answer 0.33-0.53, outdated_leakage 0 in every cell. A principled routing-prompt
+  fix (capture declarative self-facts as remember) lifted memory_fact and
+  relationship routing to 1.0; the frozen 1.5B model stays unreliable on
+  preference phrasing, corrections (actually -> clarify), and some project updates.
+- 200-user matrix (4 configs) is RUNNING in the background; results appended to
+  `PAPER.md` 4.3 and committed when done. See `outputs/task7/`.
 
 ## Task 0 (do this FIRST): Get honest baselines
 

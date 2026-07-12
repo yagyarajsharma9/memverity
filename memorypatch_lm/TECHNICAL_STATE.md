@@ -51,11 +51,7 @@ Qwen snapshot:
 C:\Users\yagya\.cache\huggingface\hub\models--Qwen--Qwen2.5-1.5B-Instruct\snapshots\989aa7980e4cf806f80c7fef2b1adb7bc71aa306
 ```
 
-For the full environment/package/model location map, read:
-
-```text
-ENVIRONMENT_LOCATIONS.md
-```
+For the environment/package/model location map, see CLAUDE.md (Environment section).
 
 Use local model mode:
 

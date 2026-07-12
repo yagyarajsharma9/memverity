@@ -40,10 +40,9 @@ Qwen. Git identity is a local placeholder (`yagya@local`) — change with
   archive, not retrieval architecture. `PAPER.md` written with full results.
 
 ### Remaining onward
-- Task 7: scaled open-world benchmark GENERATED (50/200 users x templated/adversarial,
-  3,400 route turns at 200 users). 50-user honest matrix (4 configs) DONE and both
-  200-user templated configs DONE (PAPER.md 4.3, leakage 0). 200-user adversarial
-  interrupted; rerun scripts/run_task7_matrix_final.sh to complete. Scaling established.
+- Task 7: DONE (2026-07-12). Scaled open-world benchmark (50/200 users x templated/
+  adversarial, 850 / 3,400 route turns). Full 8-cell honesty matrix run; open_world_llm
+  route 0.58-0.82, memory_write 0.50-0.58, answer 0.33-0.54, leakage 0. See PAPER.md 4.3.
 - Task 8: DONE (2026-07-11). RAG/vector comparison (`VectorMemoryAgent`) run and
   documented; `PAPER.md` (clear paper results) written. No fine-tuning required.
 
@@ -373,10 +372,10 @@ tool/search request
   fix (capture declarative self-facts as remember) lifted memory_fact and
   relationship routing to 1.0; the frozen 1.5B model stays unreliable on
   preference phrasing, corrections (actually -> clarify), and some project updates.
-- 200-user matrix: 6/8 configs DONE (50-user full 4-config matrix + both 200-user
-  templated configs). The two 200-user adversarial configs were interrupted by an
-  external stop; rerun `bash scripts/run_task7_matrix_final.sh` to complete them.
-  The 200-user numbers already track the 50-user numbers closely (scaling established).
+- 200-user matrix: 8/8 configs DONE (50-user full 4-config matrix + both 200-user
+  templated and both 200-user adversarial configs). open_world_llm: route 0.58-0.82,
+  memory_write 0.50-0.58, answer 0.33-0.54, outdated_leakage 0 in every cell. Scaling
+  established (200-user numbers track 50-user numbers closely). See PAPER.md 4.3.
 
 ## Task 0 (do this FIRST): Get honest baselines
 

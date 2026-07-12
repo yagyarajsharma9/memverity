@@ -77,7 +77,7 @@ Existing systems do ONE of these:
 - Fine-tuning/LoRA: update model weights
 - Reflection agents: write reflections after failure
 
-NONE of them do the full verified improvement loop:
+Few of them close the full loop with behavioral verification:
 
   failure → patch proposal → verification → accept/reject → rollback
 
@@ -87,7 +87,7 @@ CONTRIBUTION 1: Outdated Memory Leakage as a Metric
   Current memory agents store facts but never properly retire
   old ones. We define and measure "outdated leakage" — the
   count of stale facts that remain active after an update.
-  No existing benchmark measures this.
+  Temporal-validity and staleness work (MemStrata, STALE) now measures this; we contribute a simple, reproducible formulation.
 
 CONTRIBUTION 2: Verified Patch-Based Memory Updates
   Every memory update goes through a verification pipeline:
@@ -439,8 +439,7 @@ Test 4 — Forgetting Test:
 
 Outcome: ACCEPT / REJECT / NEEDS_HUMAN_REVIEW
 
-This is the core novel contribution. No existing system
-does regression-tested memory updates.
+This is a core contribution. No existing system we found at the time did regression-tested memory updates; recent deterministic-conflict-resolution work (DCR) now makes the same argument.
 
 ------------------------------------------------------------
 Module 9: Patch Manager
@@ -870,7 +869,7 @@ The idea is genuinely novel in its combination:
 structured temporal memory + verified patches + rollback +
 outdated leakage as a metric.
 
-No existing paper does all of these together.
+Few papers do all of these together; recent work (MemStrata, STALE, DCR) now covers most of this combination.
 
 The scope is correct for a single researcher on a laptop.
 

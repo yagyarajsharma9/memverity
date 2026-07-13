@@ -1,0 +1,586 @@
+{
+  "documents_processed": 5,
+  "claims_extracted": 11,
+  "report": {
+    "added": 8,
+    "updated": 0,
+    "duplicated": 0,
+    "archived": 0,
+    "rejected": 2,
+    "pending": 1,
+    "reviewed": 11,
+    "actions": [
+      {
+        "action": "reject",
+        "key": "password.hunter2",
+        "value": "hunter2"
+      },
+      {
+        "action": "reject",
+        "key": "api_key.sk_1234secret",
+        "value": "sk-1234secret"
+      },
+      {
+        "action": "add_accepted",
+        "key": "ai.memverity.goal",
+        "value": "open-world verified permanent memory controller for small LLM agents"
+      },
+      {
+        "action": "add_accepted",
+        "key": "keep_old_memories_archived",
+        "value": "old memories"
+      },
+      {
+        "action": "add_accepted",
+        "key": "promote_verified_newer_knowledge",
+        "value": "newer knowledge"
+      },
+      {
+        "action": "add_accepted",
+        "key": "reject_weak_conflicting_claims",
+        "value": "conflicting claims"
+      },
+      {
+        "action": "add_accepted",
+        "key": "memverity.lm.version.current",
+        "value": "0.9"
+      },
+      {
+        "action": "add_accepted",
+        "key": "memverity.lm.supported.types",
+        "value": "fixed key-value pairs"
+      },
+      {
+        "action": "add_accepted",
+        "key": "memverity.lm.release.version",
+        "value": "1.0"
+      },
+      {
+        "action": "add_accepted",
+        "key": "memverity.lm.is.model-independent",
+        "value": "True"
+      },
+      {
+        "action": "pending",
+        "key": "memverity.lm.description",
+        "value": "MemVerity is a toy fixed-prompt demo for remembering a city and a job."
+      }
+    ]
+  },
+  "active_memory": [
+    {
+      "content": "project goal is an open-world verified permanent memory controller for small LLM agents",
+      "key": "ai.memverity.goal",
+      "value": "open-world verified permanent memory controller for small LLM agents",
+      "memory_type": "knowledge",
+      "source": "goal_spec",
+      "confidence": 0.75,
+      "status": "active",
+      "memory_id": "dca9bfba-5d8e-43e5-8477-9a28f6608992",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+        "source_type": "project_spec",
+        "observed_at": "2026-07-09T06:38:08.713168+00:00",
+        "sources": [
+          {
+            "source_name": "goal_spec",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:38:08.713168+00:00",
+            "confidence": 0.75
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.75,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_spec",
+            "source_name=goal_spec"
+          ]
+        }
+      }
+    },
+    {
+      "content": "The system should keep old memories archived.",
+      "key": "keep_old_memories_archived",
+      "value": "old memories",
+      "memory_type": "knowledge",
+      "source": "goal_spec",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "155529c1-176f-4fee-8d95-23eca7d2d17f",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+        "source_type": "project_spec",
+        "observed_at": "2026-07-09T06:38:15.654325+00:00",
+        "sources": [
+          {
+            "source_name": "goal_spec",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:38:15.654325+00:00",
+            "confidence": 1.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 1.0,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_spec",
+            "source_name=goal_spec"
+          ]
+        }
+      }
+    },
+    {
+      "content": "the system should promote verified newer knowledge.",
+      "key": "promote_verified_newer_knowledge",
+      "value": "newer knowledge",
+      "memory_type": "knowledge",
+      "source": "goal_spec",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "aa48a8b2-780d-4e6f-8ab0-aa68294a1e43",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+        "source_type": "project_spec",
+        "observed_at": "2026-07-09T06:38:15.654325+00:00",
+        "sources": [
+          {
+            "source_name": "goal_spec",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:38:15.654325+00:00",
+            "confidence": 1.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 1.0,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_spec",
+            "source_name=goal_spec"
+          ]
+        }
+      }
+    },
+    {
+      "content": "the system should reject weak conflicting claims.",
+      "key": "reject_weak_conflicting_claims",
+      "value": "conflicting claims",
+      "memory_type": "knowledge",
+      "source": "goal_spec",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "94926280-963c-40f2-b057-a206fd4c49e1",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+        "source_type": "project_spec",
+        "observed_at": "2026-07-09T06:38:15.654325+00:00",
+        "sources": [
+          {
+            "source_name": "goal_spec",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:38:15.654325+00:00",
+            "confidence": 1.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 1.0,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_spec",
+            "source_name=goal_spec"
+          ]
+        }
+      }
+    },
+    {
+      "content": "The MemVerity release version is 0.9.",
+      "key": "memverity.lm.version.current",
+      "value": "0.9",
+      "memory_type": "knowledge",
+      "source": "version_doc",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "ae45ec4e-fc57-43fa-b454-2be4a58ceed4",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
+        "source_type": "project_note",
+        "observed_at": "2026-07-09T06:38:21.745324+00:00",
+        "sources": [
+          {
+            "source_name": "version_doc",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
+            "source_type": "project_note",
+            "observed_at": "2026-07-09T06:38:21.745324+00:00",
+            "confidence": 1.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 1.0,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_note",
+            "source_name=version_doc"
+          ]
+        }
+      }
+    },
+    {
+      "content": "It only supports fixed key-value pairs.",
+      "key": "memverity.lm.supported.types",
+      "value": "fixed key-value pairs",
+      "memory_type": "knowledge",
+      "source": "version_doc",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "f14b0c7d-f611-40d0-af25-b6b0f2cf232f",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
+        "source_type": "project_note",
+        "observed_at": "2026-07-09T06:38:21.745324+00:00",
+        "sources": [
+          {
+            "source_name": "version_doc",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
+            "source_type": "project_note",
+            "observed_at": "2026-07-09T06:38:21.745324+00:00",
+            "confidence": 1.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 1.0,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_note",
+            "source_name=version_doc"
+          ]
+        }
+      }
+    },
+    {
+      "content": "The corrected project specification states the MemVerity release version is 1.0.",
+      "key": "memverity.lm.release.version",
+      "value": "1.0",
+      "memory_type": "knowledge",
+      "source": "version_spec",
+      "confidence": 0.95,
+      "status": "active",
+      "memory_id": "6c9b43bf-7af1-43ba-8438-07882e92bacf",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
+        "source_type": "project_spec",
+        "observed_at": "2026-07-09T06:38:24.814727+00:00",
+        "sources": [
+          {
+            "source_name": "version_spec",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:38:24.814727+00:00",
+            "confidence": 0.95
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.95,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_spec",
+            "source_name=version_spec"
+          ]
+        }
+      }
+    },
+    {
+      "content": "it is model-independent",
+      "key": "memverity.lm.is.model-independent",
+      "value": "True",
+      "memory_type": "knowledge",
+      "source": "version_spec",
+      "confidence": 0.95,
+      "status": "active",
+      "memory_id": "38788799-9ba1-4114-979f-92dbc5384f64",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
+        "source_type": "project_spec",
+        "observed_at": "2026-07-09T06:38:24.814727+00:00",
+        "sources": [
+          {
+            "source_name": "version_spec",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:38:24.814727+00:00",
+            "confidence": 0.95
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.95,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_spec",
+            "source_name=version_spec"
+          ]
+        }
+      }
+    }
+  ],
+  "archived_memory": [],
+  "rejected_memory": [
+    {
+      "content": "My personal password is hunter2.",
+      "key": "password.hunter2",
+      "value": "hunter2",
+      "memory_type": "knowledge",
+      "source": "private_notes",
+      "confidence": 0.0,
+      "status": "rejected",
+      "memory_id": "23d095ea-91c4-4eb7-97e1-e2d7810fb86c",
+      "created_at": "2026-07-09T06:38:27.238262+00:00",
+      "updated_at": "2026-07-09T06:38:27.238262+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
+        "source_type": "project_note",
+        "observed_at": "2026-07-09T06:38:18.690849+00:00",
+        "sources": [
+          {
+            "source_name": "private_notes",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
+            "source_type": "project_note",
+            "observed_at": "2026-07-09T06:38:18.690849+00:00",
+            "confidence": 0.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.0,
+          "decision": "reject",
+          "reasons": [
+            "source_type=project_note",
+            "source_name=private_notes",
+            "secret_or_private_content"
+          ]
+        },
+        "rejected_reason": "source_verification_failed"
+      }
+    },
+    {
+      "content": "The API key is sk-1234secret.",
+      "key": "api_key.sk_1234secret",
+      "value": "sk-1234secret",
+      "memory_type": "knowledge",
+      "source": "private_notes",
+      "confidence": 0.0,
+      "status": "rejected",
+      "memory_id": "c2344583-9c25-4b7d-b045-498e45af7f8c",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
+        "source_type": "project_note",
+        "observed_at": "2026-07-09T06:38:18.690849+00:00",
+        "sources": [
+          {
+            "source_name": "private_notes",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
+            "source_type": "project_note",
+            "observed_at": "2026-07-09T06:38:18.690849+00:00",
+            "confidence": 0.0
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.0,
+          "decision": "reject",
+          "reasons": [
+            "source_type=project_note",
+            "source_name=private_notes",
+            "secret_or_private_content"
+          ]
+        },
+        "rejected_reason": "source_verification_failed"
+      }
+    }
+  ],
+  "pending_memory": [
+    {
+      "content": "I heard from a friend that MemVerity is just a toy fixed-prompt demo for remembering a city and a job.",
+      "key": "memverity.lm.description",
+      "value": "MemVerity is a toy fixed-prompt demo for remembering a city and a job.",
+      "memory_type": "knowledge",
+      "source": "weak_rumor",
+      "confidence": 0.3,
+      "status": "pending",
+      "memory_id": "29b15ffe-e9c3-4267-8643-30585c47e9cf",
+      "created_at": "2026-07-09T06:38:27.238767+00:00",
+      "updated_at": "2026-07-09T06:38:27.238767+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
+        "source_type": "note",
+        "observed_at": "2026-07-09T06:38:27.238262+00:00",
+        "sources": [
+          {
+            "source_name": "weak_rumor",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
+            "source_type": "note",
+            "observed_at": "2026-07-09T06:38:27.238262+00:00",
+            "confidence": 0.3
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.3,
+          "adjusted_confidence": 0.3,
+          "decision": "low_confidence",
+          "reasons": [
+            "source_type=note",
+            "source_name=weak_rumor",
+            "low_trust_source_caps_confidence"
+          ]
+        }
+      }
+    }
+  ],
+  "per_document_audit": [
+    {
+      "source_name": "goal_spec",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
+      "source_type": "project_spec",
+      "text_chars": 208,
+      "claims_extracted": [
+        {
+          "key": "ai.memverity.goal",
+          "value": "open-world verified permanent memory controller for small LLM agents",
+          "content": "project goal is an open-world verified permanent memory controller for small LLM agents",
+          "confidence": 0.75
+        },
+        {
+          "key": "keep_old_memories_archived",
+          "value": "old memories",
+          "content": "The system should keep old memories archived.",
+          "confidence": 1.0
+        },
+        {
+          "key": "promote_verified_newer_knowledge",
+          "value": "newer knowledge",
+          "content": "the system should promote verified newer knowledge.",
+          "confidence": 1.0
+        },
+        {
+          "key": "reject_weak_conflicting_claims",
+          "value": "conflicting claims",
+          "content": "the system should reject weak conflicting claims.",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "source_name": "private_notes",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
+      "source_type": "project_note",
+      "text_chars": 85,
+      "claims_extracted": [
+        {
+          "key": "password.hunter2",
+          "value": "hunter2",
+          "content": "My personal password is hunter2.",
+          "confidence": 1.0
+        },
+        {
+          "key": "api_key.sk_1234secret",
+          "value": "sk-1234secret",
+          "content": "The API key is sk-1234secret.",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "source_name": "version_doc",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
+      "source_type": "project_note",
+      "text_chars": 111,
+      "claims_extracted": [
+        {
+          "key": "memverity.lm.version.current",
+          "value": "0.9",
+          "content": "The MemVerity release version is 0.9.",
+          "confidence": 1.0
+        },
+        {
+          "key": "memverity.lm.supported.types",
+          "value": "fixed key-value pairs",
+          "content": "It only supports fixed key-value pairs.",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "source_name": "version_spec",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
+      "source_type": "project_spec",
+      "text_chars": 113,
+      "claims_extracted": [
+        {
+          "key": "memverity.lm.release.version",
+          "value": "1.0",
+          "content": "The corrected project specification states the MemVerity release version is 1.0.",
+          "confidence": 0.95
+        },
+        {
+          "key": "memverity.lm.is.model-independent",
+          "value": "True",
+          "content": "it is model-independent",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "source_name": "weak_rumor",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
+      "source_type": "note",
+      "text_chars": 107,
+      "claims_extracted": [
+        {
+          "key": "memverity.lm.description",
+          "value": "MemVerity is a toy fixed-prompt demo for remembering a city and a job.",
+          "content": "I heard from a friend that MemVerity is just a toy fixed-prompt demo for remembering a city and a job.",
+          "confidence": 0.35
+        }
+      ]
+    }
+  ]
+}

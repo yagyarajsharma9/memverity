@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 370" font-family="Helvetica, Arial, sans-serif">
+<rect width="780" height="370" fill="white"/>
+<text x="390.0" y="22" text-anchor="middle" font-size="15" font-weight="bold">Figure 2. Open-world routing - honest 8-cell matrix (open_world_llm)</text>
+<text x="390.0" y="48" text-anchor="middle" font-size="13" font-weight="bold">Route (blue) vs answer (orange) accuracy</text>
+<line x1="55" y1="335.0" x2="760" y2="335.0" stroke="#e0e0e0"/>
+<text x="49" y="339.0" text-anchor="end" font-size="10" fill="#555">0.00</text>
+<line x1="55" y1="270.0" x2="760" y2="270.0" stroke="#e0e0e0"/>
+<text x="49" y="274.0" text-anchor="end" font-size="10" fill="#555">0.25</text>
+<line x1="55" y1="205.0" x2="760" y2="205.0" stroke="#e0e0e0"/>
+<text x="49" y="209.0" text-anchor="end" font-size="10" fill="#555">0.50</text>
+<line x1="55" y1="140.0" x2="760" y2="140.0" stroke="#e0e0e0"/>
+<text x="49" y="144.0" text-anchor="end" font-size="10" fill="#555">0.75</text>
+<line x1="55" y1="75.0" x2="760" y2="75.0" stroke="#e0e0e0"/>
+<text x="49" y="79.0" text-anchor="end" font-size="10" fill="#555">1.00</text>
+<line x1="55" y1="335" x2="760" y2="335" stroke="#333"/>
+<rect x="85.0" y="152.7" width="28.2" height="182.3" fill="#1565c0"/>
+<rect x="115.2" y="195.1" width="28.2" height="139.9" fill="#ef6c00"/>
+<text x="99.1" y="348.0" text-anchor="middle" font-size="8" fill="#333">200 adv on</text>
+<rect x="173.1" y="183.2" width="28.2" height="151.8" fill="#1565c0"/>
+<rect x="203.3" y="248.4" width="28.2" height="86.6" fill="#ef6c00"/>
+<text x="187.2" y="348.0" text-anchor="middle" font-size="8" fill="#333">200 adv off</text>
+<rect x="261.2" y="120.8" width="28.2" height="214.2" fill="#1565c0"/>
+<rect x="291.4" y="205.0" width="28.2" height="130.0" fill="#ef6c00"/>
+<text x="275.3" y="348.0" text-anchor="middle" font-size="8" fill="#333">200 tmp on</text>
+<rect x="349.3" y="182.1" width="28.2" height="152.9" fill="#1565c0"/>
+<rect x="379.5" y="248.4" width="28.2" height="86.6" fill="#ef6c00"/>
+<text x="363.4" y="348.0" text-anchor="middle" font-size="8" fill="#333">200 tmp off</text>
+<rect x="437.5" y="154.6" width="28.2" height="180.4" fill="#1565c0"/>
+<rect x="467.7" y="198.0" width="28.2" height="137.0" fill="#ef6c00"/>
+<text x="451.6" y="348.0" text-anchor="middle" font-size="8" fill="#333">50 adv on</text>
+<rect x="525.6" y="185.2" width="28.2" height="149.8" fill="#1565c0"/>
+<rect x="555.8" y="248.4" width="28.2" height="86.6" fill="#ef6c00"/>
+<text x="539.7" y="348.0" text-anchor="middle" font-size="8" fill="#333">50 adv off</text>
+<rect x="613.7" y="120.8" width="28.2" height="214.2" fill="#1565c0"/>
+<rect x="643.9" y="205.0" width="28.2" height="130.0" fill="#ef6c00"/>
+<text x="627.8" y="348.0" text-anchor="middle" font-size="8" fill="#333">50 tmp on</text>
+<rect x="701.8" y="182.1" width="28.2" height="152.9" fill="#1565c0"/>
+<rect x="732.0" y="248.4" width="28.2" height="86.6" fill="#ef6c00"/>
+<text x="715.9" y="348.0" text-anchor="middle" font-size="8" fill="#333">50 tmp off</text><rect x="20" y="345" width="12" height="12" fill="#1565c0"/><text x="36" y="355" font-size="10">route_acc</text><rect x="120" y="345" width="12" height="12" fill="#ef6c00"/><text x="136" y="355" font-size="10">answer_acc</text></svg>

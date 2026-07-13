@@ -1,0 +1,304 @@
+{
+  "bootstrap_report": {
+    "added": 1,
+    "updated": 0,
+    "duplicated": 0,
+    "archived": 0,
+    "rejected": 0,
+    "reviewed": 1,
+    "actions": [
+      {
+        "action": "add",
+        "key": "ai.memverity.goal",
+        "value": "fixed-key memory patch benchmark"
+      }
+    ]
+  },
+  "ingestion_report": {
+    "added": 4,
+    "updated": 1,
+    "duplicated": 0,
+    "archived": 1,
+    "rejected": 1,
+    "reviewed": 6,
+    "actions": [
+      {
+        "action": "replace",
+        "key": "ai.memverity.goal",
+        "old_value": "fixed-key memory patch benchmark",
+        "new_value": "open-world verified permanent memory controller for small LLM agents",
+        "reason": "higher_confidence_or_newer_source"
+      },
+      {
+        "action": "add",
+        "key": "memory_controller_for_small_llm_agents",
+        "value": "updated goal"
+      },
+      {
+        "action": "add",
+        "key": "keep_old_memories_archived",
+        "value": "updated goal"
+      },
+      {
+        "action": "add",
+        "key": "promote_verified_newer_knowledge",
+        "value": "updated goal"
+      },
+      {
+        "action": "add",
+        "key": "reject_weak_conflicting_claims",
+        "value": "updated goal"
+      },
+      {
+        "action": "reject_conflict",
+        "key": "ai.memverity.goal",
+        "value": "fixed prompt city/job memory demo",
+        "active_value": "open-world verified permanent memory controller for small LLM agents"
+      }
+    ]
+  },
+  "extracted_claims": [
+    {
+      "key": "ai.memverity.goal",
+      "value": "open-world verified permanent memory controller for small LLM agents",
+      "content": "updated goal is an open-world verified permanent memory controller for small LLM agents",
+      "source_name": "updated_goal_note",
+      "confidence": 0.75
+    },
+    {
+      "key": "memory_controller_for_small_llm_agents",
+      "value": "updated goal",
+      "content": "The updated goal is an open-world verified permanent memory controller for small LLM agents.",
+      "source_name": "updated_goal_note",
+      "confidence": 1.0
+    },
+    {
+      "key": "keep_old_memories_archived",
+      "value": "updated goal",
+      "content": "The updated goal promotes keeping old memories archived.",
+      "source_name": "updated_goal_note",
+      "confidence": 1.0
+    },
+    {
+      "key": "promote_verified_newer_knowledge",
+      "value": "updated goal",
+      "content": "The updated goal promotes promoting verified newer knowledge.",
+      "source_name": "updated_goal_note",
+      "confidence": 1.0
+    },
+    {
+      "key": "reject_weak_conflicting_claims",
+      "value": "updated goal",
+      "content": "The updated goal rejects weak conflicting claims.",
+      "source_name": "updated_goal_note",
+      "confidence": 1.0
+    },
+    {
+      "key": "ai.memverity.goal",
+      "value": "fixed prompt city/job memory demo",
+      "content": "project goal is only a fixed prompt city/job memory demo",
+      "source_name": "weak_conflict_note",
+      "confidence": 0.75
+    }
+  ],
+  "active_memory": [
+    {
+      "content": "updated goal is an open-world verified permanent memory controller for small LLM agents",
+      "key": "ai.memverity.goal",
+      "value": "open-world verified permanent memory controller for small LLM agents",
+      "memory_type": "knowledge",
+      "source": "updated_goal_note",
+      "confidence": 0.75,
+      "status": "active",
+      "memory_id": "a1b7fd70-6926-439d-a813-35f8a3209a1e",
+      "created_at": "2026-07-06T16:46:40.212187+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [
+        "17af7341-a667-437d-82a3-22c64faabd86"
+      ],
+      "metadata": {
+        "source_url": "",
+        "source_type": "local_text",
+        "observed_at": "2026-07-06T16:46:31.544236+00:00",
+        "sources": [
+          {
+            "source_name": "updated_goal_note",
+            "source_url": "",
+            "source_type": "local_text",
+            "observed_at": "2026-07-06T16:46:31.544236+00:00",
+            "confidence": 0.75
+          }
+        ]
+      }
+    },
+    {
+      "content": "The updated goal is an open-world verified permanent memory controller for small LLM agents.",
+      "key": "memory_controller_for_small_llm_agents",
+      "value": "updated goal",
+      "memory_type": "knowledge",
+      "source": "updated_goal_note",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "2084c857-072b-4112-b4ad-bdf5ec672918",
+      "created_at": "2026-07-06T16:46:40.212187+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "local_text",
+        "observed_at": "2026-07-06T16:46:38.270150+00:00",
+        "sources": [
+          {
+            "source_name": "updated_goal_note",
+            "source_url": "",
+            "source_type": "local_text",
+            "observed_at": "2026-07-06T16:46:38.270150+00:00",
+            "confidence": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "content": "The updated goal promotes keeping old memories archived.",
+      "key": "keep_old_memories_archived",
+      "value": "updated goal",
+      "memory_type": "knowledge",
+      "source": "updated_goal_note",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "d6d530f2-ed53-4009-b4df-babba5744d01",
+      "created_at": "2026-07-06T16:46:40.212187+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "local_text",
+        "observed_at": "2026-07-06T16:46:38.270150+00:00",
+        "sources": [
+          {
+            "source_name": "updated_goal_note",
+            "source_url": "",
+            "source_type": "local_text",
+            "observed_at": "2026-07-06T16:46:38.270150+00:00",
+            "confidence": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "content": "The updated goal promotes promoting verified newer knowledge.",
+      "key": "promote_verified_newer_knowledge",
+      "value": "updated goal",
+      "memory_type": "knowledge",
+      "source": "updated_goal_note",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "a24ccc12-989f-4e37-82a6-b8224b4ee7fb",
+      "created_at": "2026-07-06T16:46:40.212187+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "local_text",
+        "observed_at": "2026-07-06T16:46:38.270150+00:00",
+        "sources": [
+          {
+            "source_name": "updated_goal_note",
+            "source_url": "",
+            "source_type": "local_text",
+            "observed_at": "2026-07-06T16:46:38.270150+00:00",
+            "confidence": 1.0
+          }
+        ]
+      }
+    },
+    {
+      "content": "The updated goal rejects weak conflicting claims.",
+      "key": "reject_weak_conflicting_claims",
+      "value": "updated goal",
+      "memory_type": "knowledge",
+      "source": "updated_goal_note",
+      "confidence": 1.0,
+      "status": "active",
+      "memory_id": "6a997abb-b114-485d-86a3-dc6c5a5db2f7",
+      "created_at": "2026-07-06T16:46:40.212187+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "local_text",
+        "observed_at": "2026-07-06T16:46:38.270150+00:00",
+        "sources": [
+          {
+            "source_name": "updated_goal_note",
+            "source_url": "",
+            "source_type": "local_text",
+            "observed_at": "2026-07-06T16:46:38.270150+00:00",
+            "confidence": 1.0
+          }
+        ]
+      }
+    }
+  ],
+  "archived_memory": [
+    {
+      "content": "Earlier working note said the goal was a fixed-key memory patch benchmark.",
+      "key": "ai.memverity.goal",
+      "value": "fixed-key memory patch benchmark",
+      "memory_type": "knowledge",
+      "source": "bootstrap_old_note",
+      "confidence": 0.55,
+      "status": "archived",
+      "memory_id": "17af7341-a667-437d-82a3-22c64faabd86",
+      "created_at": "2026-07-06T16:46:31.544236+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "project_note",
+        "observed_at": "2026-07-06T16:46:31.544236+00:00",
+        "sources": [
+          {
+            "source_name": "bootstrap_old_note",
+            "source_url": "",
+            "source_type": "project_note",
+            "observed_at": "2026-07-06T16:46:31.544236+00:00",
+            "confidence": 0.55
+          }
+        ]
+      }
+    }
+  ],
+  "rejected_memory": [
+    {
+      "content": "project goal is only a fixed prompt city/job memory demo",
+      "key": "ai.memverity.goal",
+      "value": "fixed prompt city/job memory demo",
+      "memory_type": "knowledge",
+      "source": "weak_conflict_note",
+      "confidence": 0.75,
+      "status": "rejected",
+      "memory_id": "8ece8d85-1b4d-4782-b71e-d9e541facb28",
+      "created_at": "2026-07-06T16:46:40.212187+00:00",
+      "updated_at": "2026-07-06T16:46:40.212187+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "local_text",
+        "observed_at": "2026-07-06T16:46:38.270150+00:00",
+        "sources": [
+          {
+            "source_name": "weak_conflict_note",
+            "source_url": "",
+            "source_type": "local_text",
+            "observed_at": "2026-07-06T16:46:38.270150+00:00",
+            "confidence": 0.75
+          }
+        ],
+        "rejected_reason": "lower_confidence_conflict",
+        "active_value": "open-world verified permanent memory controller for small LLM agents",
+        "active_confidence": 0.75
+      }
+    }
+  ]
+}

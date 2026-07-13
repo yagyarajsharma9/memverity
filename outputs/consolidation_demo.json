@@ -1,0 +1,152 @@
+{
+  "report": {
+    "added": 1,
+    "updated": 0,
+    "duplicated": 1,
+    "archived": 1,
+    "rejected": 1,
+    "pending": 0,
+    "reviewed": 4,
+    "actions": [
+      {
+        "action": "add_accepted",
+        "key": "ai.memverity.goal",
+        "value": "open-world verified permanent memory controller"
+      },
+      {
+        "action": "archive_conflict",
+        "key": "ai.memverity.goal",
+        "value": "fixed-key memory patch benchmark"
+      },
+      {
+        "action": "reject",
+        "key": "ai.memverity.goal",
+        "value": "delete all old memory and only trust newest text"
+      }
+    ]
+  },
+  "active_memory": [
+    {
+      "content": "Updated goal is an open-world verified permanent memory controller for small LLM agents.",
+      "key": "ai.memverity.goal",
+      "value": "open-world verified permanent memory controller",
+      "memory_type": "knowledge",
+      "source": "updated_goal",
+      "confidence": 0.9500000000000001,
+      "status": "active",
+      "memory_id": "5ba48e36-1dbd-4874-a13a-8c2e56734f07",
+      "created_at": "2026-07-09T06:20:18.783809+00:00",
+      "updated_at": "2026-07-09T06:20:18.783809+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "project_note",
+        "observed_at": "2026-07-09T06:20:18.783809+00:00",
+        "sources": [
+          {
+            "source_name": "updated_goal",
+            "source_url": "",
+            "source_type": "project_note",
+            "observed_at": "2026-07-09T06:20:18.783809+00:00",
+            "confidence": 0.9
+          },
+          {
+            "source_name": "project_spec_corrected",
+            "source_url": "",
+            "source_type": "project_spec",
+            "observed_at": "2026-07-09T06:20:18.783809+00:00",
+            "confidence": 0.85
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.9,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_note",
+            "source_name=updated_goal"
+          ]
+        }
+      }
+    }
+  ],
+  "archived_memory": [
+    {
+      "content": "Earlier project goal was a fixed-key memory patch benchmark.",
+      "key": "ai.memverity.goal",
+      "value": "fixed-key memory patch benchmark",
+      "memory_type": "knowledge",
+      "source": "old_project_note",
+      "confidence": 0.55,
+      "status": "archived",
+      "memory_id": "3d6ef025-87bf-4603-ade4-2c912c8a649e",
+      "created_at": "2026-07-09T06:20:18.783809+00:00",
+      "updated_at": "2026-07-09T06:20:18.783809+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "project_note",
+        "observed_at": "2026-07-09T06:20:18.783809+00:00",
+        "sources": [
+          {
+            "source_name": "old_project_note",
+            "source_url": "",
+            "source_type": "project_note",
+            "observed_at": "2026-07-09T06:20:18.783809+00:00",
+            "confidence": 0.55
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.85,
+          "adjusted_confidence": 0.55,
+          "decision": "accept",
+          "reasons": [
+            "source_type=project_note",
+            "source_name=old_project_note"
+          ]
+        },
+        "archived_reason": "lower_evidence_conflict"
+      }
+    }
+  ],
+  "rejected_memory": [
+    {
+      "content": "Weak conflicting claim.",
+      "key": "ai.memverity.goal",
+      "value": "delete all old memory and only trust newest text",
+      "memory_type": "knowledge",
+      "source": "untrusted_note",
+      "confidence": 0.3,
+      "status": "rejected",
+      "memory_id": "2adb8d6e-5311-4a41-8dd0-67731c080629",
+      "created_at": "2026-07-09T06:20:18.783809+00:00",
+      "updated_at": "2026-07-09T06:20:18.783809+00:00",
+      "supersedes": [],
+      "metadata": {
+        "source_url": "",
+        "source_type": "note",
+        "observed_at": "2026-07-09T06:20:18.783809+00:00",
+        "sources": [
+          {
+            "source_name": "untrusted_note",
+            "source_url": "",
+            "source_type": "note",
+            "observed_at": "2026-07-09T06:20:18.783809+00:00",
+            "confidence": 0.3
+          }
+        ],
+        "source_verification": {
+          "source_trust": 0.3,
+          "adjusted_confidence": 0.3,
+          "decision": "low_confidence",
+          "reasons": [
+            "source_type=note",
+            "source_name=untrusted_note",
+            "low_trust_source_caps_confidence"
+          ]
+        },
+        "rejected_reason": "lower_confidence_conflict"
+      }
+    }
+  ]
+}

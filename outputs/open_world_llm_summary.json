@@ -1,0 +1,26 @@
+{
+  "system": "open_world_llm",
+  "scenarios": 1,
+  "total_questions": 4,
+  "correct": 4,
+  "accuracy": 1.0,
+  "patch_count": 0,
+  "accepted_patch_count": 0,
+  "rejected_patch_count": 0,
+  "outdated_leakage": 0,
+  "route_total": 9,
+  "route_correct": 9,
+  "route_accuracy": 1.0,
+  "memory_write_total": 3,
+  "memory_write_correct": 3,
+  "memory_write_accuracy": 1.0,
+  "avg_active_memory_count": 3.0,
+  "avg_archived_memory_count": 0.0,
+  "by_level": {
+    "6": {
+      "total": 4,
+      "correct": 4,
+      "accuracy": 1.0
+    }
+  }
+}

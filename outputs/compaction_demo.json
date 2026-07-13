@@ -1,0 +1,141 @@
+{
+  "leakage_before": 0,
+  "leakage_after": 0,
+  "main_compaction": {
+    "report": {
+      "attempted": 2,
+      "accepted": 2,
+      "rejected": 0,
+      "clusters": [
+        {
+          "summary_key": "user.brother",
+          "summary_value": "user.brother.city=Pokhara; user.brother.name=Aarav; user.brother.country=Nepal",
+          "covered_keys": [
+            "user.brother.city",
+            "user.brother.country",
+            "user.brother.name"
+          ],
+          "member_count": 3,
+          "accepted": true,
+          "verification": {
+            "has_summary": true,
+            "not_gibberish": true,
+            "not_placeholder": true,
+            "covered_keys_nonempty": true,
+            "forgetting_test": true,
+            "regression_test": true,
+            "leakage_test": true,
+            "leaked_keys": [],
+            "passed": true
+          }
+        },
+        {
+          "summary_key": "project",
+          "summary_value": "project.phase=prototype; project.type=controller; project.goal=verified memory",
+          "covered_keys": [
+            "project.goal",
+            "project.phase",
+            "project.type"
+          ],
+          "member_count": 3,
+          "accepted": true,
+          "verification": {
+            "has_summary": true,
+            "not_gibberish": true,
+            "not_placeholder": true,
+            "covered_keys_nonempty": true,
+            "forgetting_test": true,
+            "regression_test": true,
+            "leakage_test": true,
+            "leaked_keys": [],
+            "passed": true
+          }
+        }
+      ]
+    },
+    "active_count_after": 3,
+    "archived_count_after": 6,
+    "active_after": [
+      {
+        "content": "I prefer detailed answers.",
+        "key": "preference",
+        "value": "detailed answers",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "7e934320-2799-4aa5-802a-3a58828066b5",
+        "created_at": "2026-07-13T17:01:06.659564+00:00",
+        "updated_at": "2026-07-13T17:01:06.659564+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "compaction summary for user.brother.city, user.brother.country, user.brother.name",
+        "key": "user.brother",
+        "value": "user.brother.city=Pokhara; user.brother.name=Aarav; user.brother.country=Nepal",
+        "memory_type": "fact",
+        "source": "compaction",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "ec97b719-e668-4f31-969c-c4ef304a02f2",
+        "created_at": "2026-07-13T17:01:06.659564+00:00",
+        "updated_at": "2026-07-13T17:01:06.659564+00:00",
+        "supersedes": [],
+        "metadata": {
+          "covered_keys": [
+            "user.brother.city",
+            "user.brother.country",
+            "user.brother.name"
+          ],
+          "key_values": {
+            "user.brother.city": "Pokhara",
+            "user.brother.name": "Aarav",
+            "user.brother.country": "Nepal"
+          }
+        }
+      },
+      {
+        "content": "compaction summary for project.goal, project.phase, project.type",
+        "key": "project",
+        "value": "project.phase=prototype; project.type=controller; project.goal=verified memory",
+        "memory_type": "fact",
+        "source": "compaction",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "fe2c7ab6-6cfb-47de-a47f-f00dd72b551a",
+        "created_at": "2026-07-13T17:01:06.659564+00:00",
+        "updated_at": "2026-07-13T17:01:06.659564+00:00",
+        "supersedes": [],
+        "metadata": {
+          "covered_keys": [
+            "project.goal",
+            "project.phase",
+            "project.type"
+          ],
+          "key_values": {
+            "project.phase": "prototype",
+            "project.type": "controller",
+            "project.goal": "verified memory"
+          }
+        }
+      }
+    ]
+  },
+  "safety_demo": {
+    "status": "rejected",
+    "verification": {
+      "has_summary": true,
+      "not_gibberish": true,
+      "not_placeholder": true,
+      "covered_keys_nonempty": true,
+      "forgetting_test": true,
+      "regression_test": false,
+      "leakage_test": false,
+      "leaked_keys": [
+        "pokhara"
+      ],
+      "passed": false
+    }
+  }
+}

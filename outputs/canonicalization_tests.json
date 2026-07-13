@@ -1,0 +1,81 @@
+{
+  "case_total": 12,
+  "case_passed": 12,
+  "invariant_failures": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "raw": "ai.memverity.goal",
+      "expected": "ai.memverity.goal",
+      "got": "ai.memverity.goal",
+      "ok": true
+    },
+    {
+      "raw": "framework.pytorch.version",
+      "expected": "framework.pytorch.version",
+      "got": "framework.pytorch.version",
+      "ok": true
+    },
+    {
+      "raw": "AI.MemVerity.Goal",
+      "expected": "ai.memverity.goal",
+      "got": "ai.memverity.goal",
+      "ok": true
+    },
+    {
+      "raw": "memory_controller_for_small_llm_agents",
+      "expected": "memory.llm.agents",
+      "got": "memory.llm.agents",
+      "ok": true
+    },
+    {
+      "raw": "keep_old_memories_archived",
+      "expected": "keep.memories.archived",
+      "got": "keep.memories.archived",
+      "ok": true
+    },
+    {
+      "raw": "model qwen size",
+      "expected": "model.qwen.size",
+      "got": "model.qwen.size",
+      "ok": true
+    },
+    {
+      "raw": "model-qwen-size",
+      "expected": "model.qwen.size",
+      "got": "model.qwen.size",
+      "ok": true
+    },
+    {
+      "raw": "the goal of the project",
+      "expected": "goal.project",
+      "got": "goal.project",
+      "ok": true
+    },
+    {
+      "raw": "current_city",
+      "expected": "current.city",
+      "got": "current.city",
+      "ok": true
+    },
+    {
+      "raw": "user.user.city",
+      "expected": "user.city",
+      "got": "user.city",
+      "ok": true
+    },
+    {
+      "raw": "...",
+      "expected": "misc",
+      "got": "misc",
+      "ok": true
+    },
+    {
+      "raw": "",
+      "expected": "misc",
+      "got": "misc",
+      "ok": true
+    }
+  ],
+  "failures": []
+}

@@ -86,12 +86,14 @@ class MemoryPatchAgent:
         fact = extract_fact(text)
         correction = is_correction(text)
 
+        route = None
         if fact:
             key, value = fact
             old = self.store.latest_active(key)
             if old is None:
                 memory = self.store.upsert_fact(key, value, text)
                 events.append({"type": "memory_added", "key": key, "value": value, "memory_id": memory.memory_id})
+                route = "remember"
             elif old.value != value or correction:
                 patch = self.patches.propose_memory_update(
                     key=key,
@@ -101,6 +103,7 @@ class MemoryPatchAgent:
                 )
                 patch = self.patches.verify_and_apply(patch)
                 events.append({"type": "patch", "patch": asdict(patch)})
+                route = "update"
         elif "forget everything" in text.lower():
             patch = self.patches.propose_memory_update(
                 key="*",
@@ -110,13 +113,19 @@ class MemoryPatchAgent:
             )
             patch = self.patches.verify_and_apply(patch)
             events.append({"type": "patch", "patch": asdict(patch)})
+            route = "forget_request"
 
         question_key = extract_question_key(text)
         if question_key:
             answer = self._answer_question(question_key)
+            if route is None:
+                route = "answer_only"
         else:
             answer = "OK."
+            if route is None:
+                route = "chat"
 
+        events.append({"type": "route", "route": route})
         return {"answer": answer, "events": events}
 
     def _answer_question(self, question_key: str) -> str:

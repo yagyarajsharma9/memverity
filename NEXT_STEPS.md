@@ -173,6 +173,19 @@ git status --short   # only the 3 real improvements + real outputs + STATUS.md
 If `git status` shows anything other than the documented real improvements + real
 outputs + `.claude/` + `STATUS.md`, stop and investigate before writing code.
 
+## P1b — Local HTTP server mode (DONE)
+
+`scripts/serve.py` exposes MemoryPatch-LM as an external verified-memory service
+over a stdlib-only HTTP server (no flask/fastapi). Endpoints: `POST /route`,
+`POST /remember`, `POST /answer`, `GET /memory` (active/archived/rejected buckets),
+`GET /health`, `POST /reset` (confirmed). Defaults to `--system memorypatch`
+(rule-based, starts in <1s, no GPU); LLM systems via the same flags as
+`run_benchmark.py`. Persistent store loaded/saved per request via the existing
+`MemoryStore.load_jsonl/save_jsonl`. Entry point `memorypatch-serve` in
+`pyproject.toml`. Deterministic smoke (8 curl calls) verified: route→remember,
+correction→verified update, answer→Pokhara, /memory shows archived Kathmandu
+(not deleted), reset clears, bad-body returns 400. Verifier still 10/10.
+
 ## Mthos-nano bridge (P1c)
 
 The Mthos-nano folder at `C:\Users\yagya\OneDrive\Desktop\Mthos-nano` exposes an

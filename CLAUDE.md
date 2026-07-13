@@ -2,6 +2,12 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+**If you are NEW to this project, read `HANDOFF.md` FIRST.** It contains the full
+project state, the Codex CLI execution playbook, ready-to-paste prompts for
+every remaining task (P1d STALE/DCR head-to-head, P2a router quality, P2b paper
+submission), and the evaluation-integrity rules. CLAUDE.md (this file) is the
+environment + architecture reference; `STATUS.md` is the evidence ledger.
+
 ## What this project is
 **MemoryPatch-LM**: open-world *verified* memory control for small LLM agents. A small frozen LLM (Qwen2.5-1.5B-Instruct) drives a memory-decision layer that decides, per user message, whether to remember / update / reject / archive / ask / answer — and applies changes only through **verified patches**.
 

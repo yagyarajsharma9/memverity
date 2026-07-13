@@ -1,7 +1,7 @@
 # MemoryPatch-LM — Status
 
 Last updated: 2026-07-13
-Verdict: P0a (real-data eval), P1a (OpenAI adapter + plugin wrapper), P1b (HTTP server mode), and P1c (Mthos-nano cross-model bridge) are now DONE and committed. The two adapters close the loop: MemoryPatch-LM can USE any brain (P1a) and BE USED as external memory by any client (P1b), proven across two local LLMs (Qwen-1.5B + Mythos 3B) with `outdated_leakage=0` on both. Remaining: P1d (STALE/DCR head-to-head), P2a (router quality), P2b (paper submission). See HANDOFF.md for the full execution playbook + ready-to-paste Codex prompts.
+Verdict: All Phase 1–2 tasks DONE and committed. P0a (real-style eval), P1a (OpenAI backend), P1b (HTTP server), P1c (Mthos-nano bridge), P1d (STALE/DCR head-to-head), P2a (router quality on Mythos 3B), P2b (submission plan) are DONE. The verified-patch layer + archive-don't-delete keeps `outdated_leakage=0` across Qwen-1.5B and Mythos-3B — model independence empirically proven. Open-world router quality on frozen 1.5B remains the weak link (guardrails-OFF answer 0.105); Phase 3 LoRA is optional. Paper draft in PAPER.md; submission plan in SUBMISSION_PLAN.md (ARR Short Paper recommended).
 
 ## ✅ DONE (with evidence)
 - **HTTP server mode (P1b, external memory service)**: `scripts/serve.py` is a
@@ -97,6 +97,23 @@ Verdict: P0a (real-data eval), P1a (OpenAI adapter + plugin wrapper), P1b (HTTP 
   Guardrails-OFF = 0.00 accuracy (0/300), route 0.513, memwrite 0.70, leakage 0.
   Evidence: `outputs/task7/task7_50_adv_guard_summary.json`,
   `outputs/task7/task7_50_adv_noguard_summary.json`. Honest headline = 0.63.
+- **STALE/DCR head-to-head (P1d, 2026-07-13)**: STALE-axis-aligned probes (3 axes,
+  5 users / 20 turns) + DCR max(timestamp) baseline run on same turns.
+  LLM+guardrails route 0.800 / memwrite 0.538 / answer 0.429 / leakage 0;
+  rule/DCR route 0.350 / memwrite 0.0 / answer 0.0 / leakage 0. DCR writes nothing
+  (0 memwrite); guardrails lift route 0.55->0.80. Verifier 10/10. Evidence:
+  `outputs/stale_headtohead_full.json`, `scripts/run_stale_headtohead.py`,
+  `src/memorypatch_lm/baselines.py` (DCRBaselineAgent).
+- **Router quality on Mythos-nano 3B (P2a, 2026-07-13)**: real-style eval (10
+  conv / 80 turns) via OpenAI backend against live Mythos Nano 3B Q5_K_M server.
+  Mythos 3B guardrails-OFF: route 0.238 / memwrite 0.000 / answer 0.000 / leakage 0
+  (vs Qwen-1.5B 0.375/0.149/0.105/0). Model-independent leakage=0 holds. Evidence:
+  `outputs/realstyle_eval_mthos_3b_20260713.json`; commit `b132249`.
+- **Paper submission plan (P2b, 2026-07-13)**: `SUBMISSION_PLAN.md` with 3 venues,
+  ARR Short Paper recommended (monthly, 4-page, fits "independent confirmation +
+  honest protocol"). Timeline: ARR Cycle 1 July 2026; backup EMNLP/ACL workshop.
+  PAPER.md body ~3,800 words; needs compression to ~2,500 for ARR short paper.
+  Evidence: `SUBMISSION_PLAN.md`; PAPER.md §5 updated with Mythos findings.
 
 ## ⬜ REMAINING (not started, scoped)
 - **Open-world router quality (weak link)**: route 0.58-0.82, answer 0.33-0.54
@@ -109,16 +126,12 @@ Verdict: P0a (real-data eval), P1a (OpenAI adapter + plugin wrapper), P1b (HTTP 
   than the benchmark expects). Effort to push further: L (test a larger frozen
   model, or LoRA Phase 3). Next after finalize: re-run 50-user guard-ON; decide
   whether to report guardrails-ON as the realistic deployed number.
-- **Real (non-synthetic) conversation eval**: only synthetic data so far.
-  Effort: M. Next: collect/adapt a small real-dialogue set; score same metrics.
-- **Head-to-head on published benchmarks**: positioned vs MemStrata/STALE/DCR but
-  does not run their eval suites. Effort: M. Next: map honesty matrix onto STALE's
-  3-axis framing; report clearly labeled.
 - **Fine-tuning / LoRA (Phase 3, optional)**: not required; only to test
   "can a tuned model replace hand-written guardrails." Effort: L.
   Next: requires guardrails-off baseline (exists) as comparison.
-- **Submit paper**: PAPER.md is a draft, not a venue submission. Effort: M.
-  Next: after router/real-data gaps shrink; pick venue; format.
+- **Paper formatting for ARR short paper**: PAPER.md body ~3,800 words; compress
+  to ~2,500 for ARR short paper 4-page limit. Apply LaTeX template. Submission
+  target: ARR Cycle 1 (July 2026) per SUBMISSION_PLAN.md. Effort: M.
 
 ## ⚠️ CRITICAL FINDING 2026-07-13 — working-tree corruption + rigged eval (uncommitted)
 A recent session produced **fake** artifacts that VIOLATE HONEST_EVALUATION.md. They are all

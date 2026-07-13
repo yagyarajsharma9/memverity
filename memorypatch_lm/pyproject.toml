@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "memorypatch-lm"
+version = "0.1.0"
+description = "Research prototype for verified memory patches in language-model agents"
+requires-python = ">=3.10"
+dependencies = [
+  "requests",
+  "torch",
+  "transformers",
+  "accelerate",
+]
+
+[project.scripts]
+memorypatch-benchmark = "scripts.run_benchmark:main"
+memorypatch-real-eval = "scripts.run_real_eval:main"
+memorypatch-canonicalization-tests = "scripts.run_canonicalization_tests:main"
+memorypatch-compaction-demo = "scripts.run_compaction_demo:main"
+memorypatch-consolidation-demo = "scripts.run_consolidation_demo:main"
+memorypatch-cross-source-benchmark = "scripts.run_cross_source_benchmark:main"
+memorypatch-ingestion = "scripts.run_ingestion_pipeline:main"
+memorypatch-source-verification-demo = "scripts.run_source_verification_demo:main"
+memorypatch-text-ingestion-demo = "scripts.run_text_ingestion_demo:main"
+memorypatch-verification-benchmark = "scripts.run_verification_benchmark:main"
+
+[tool.setuptools]
+packages = ["memorypatch_lm", "scripts"]
+package-dir = {memorypatch_lm = "src/memorypatch_lm", scripts = "scripts"}

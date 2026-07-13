@@ -17,6 +17,7 @@ from memorypatch_lm.agent import (
     VectorMemoryAgent,
 )
 from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
+from memorypatch_lm.openai_backend import OpenAIBackend
 from memorypatch_lm.schema import MemoryStatus
 
 
@@ -41,7 +42,16 @@ def build_llm_analyzer(args) -> LLMAnalyzer:
         local_files_only=args.local_files_only,
         use_guardrails=not args.no_guardrails,
     )
-    backend = TransformersBackend(config)
+    if getattr(args, "backend", "transformers") == "openai":
+        backend = OpenAIBackend(
+            base_url=args.base_url,
+            api_key=args.api_key,
+            model_name=args.model_name,
+            max_new_tokens=args.max_new_tokens,
+            temperature=args.temperature,
+        )
+    else:
+        backend = TransformersBackend(config)
     return LLMAnalyzer(backend, use_guardrails=config.use_guardrails)
 
 
@@ -245,6 +255,9 @@ def main() -> None:
     parser.add_argument("--run-name",
                         help="Optional output filename prefix, useful when running a benchmark matrix.")
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-1.5B-Instruct")
+    parser.add_argument("--backend", choices=("transformers", "openai"), default="transformers")
+    parser.add_argument("--base-url", default="http://127.0.0.1:8080")
+    parser.add_argument("--api-key", default="none")
     parser.add_argument("--load-in-4bit", action="store_true")
     parser.add_argument("--force-cpu", action="store_true",
                         help="Load model on CPU. Slower, but useful if GPU VRAM is insufficient.")

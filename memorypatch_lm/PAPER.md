@@ -1,6 +1,6 @@
 # MemoryPatch-LM: A Model-Independent Verified Permanent-Memory Controller for Small LLMs
 
-**Status:** Research prototype (2026-07-11). No fine-tuning required.
+**Status:** Research prototype (2026-07-13). No fine-tuning required.
 
 ## Abstract
 
@@ -226,6 +226,28 @@ Scaled 50/200-user matrix: see outputs/task7/.
 3. Compaction clustering is token-jaccard (simple); may under/over-cluster very
    short or near-duplicate facts.
 4. No LoRA/fine-tuning yet (not required - the contribution is model-independent).
+5. Evaluation is on synthetic levels and a small (10-conversation / 80-turn)
+   handcrafted-realistic set (`data/realstyle_10.jsonl`), run *through* the live
+   agent (`scripts/run_real_eval.py`). The real-style honest numbers on the frozen
+   1.5B are: guardrails-ON route 0.613 / memory-write 0.298 / answer 0.526 /
+   leakage 0; guardrails-OFF (the honest headline) route 0.375 / memory-write
+   0.149 / answer 0.105 / leakage 0. This is a substantial drop from the
+   synthetic 0.982, attributable to paraphrased facts, free-form preference
+   phrasings, and one-shot open-world routing (no per-turn retries). It is reported
+   openly because the verified-patch layer still keeps `outdated_leakage=0` even
+   when routing/extraction degrade - that is the actual contribution. Scale and
+   diversity of the real-style set is the main remaining gap.
+
+## 5.1 OpenAI-compatible adapter (model independence)
+
+`src/memorypatch_lm/openai_backend.py` exposes the same `LLMBackend` interface over
+any OpenAI-compatible chat-completions endpoint (OpenAI, llama.cpp `run-server.sh`,
+vLLM, Ollama, the Mythos Nano server). `scripts/run_*.py` accept `--backend openai
+--base-url <url>` so the honesty matrix can be re-run against a different brain
+without code changes. This is the concrete realization of the model-independence
+claim; no cloud dependency is required and `pip install -e .` (local, unpublished)
+applies. The plugin wrapper `src/memorypatch_lm/plugin.py::MemoryPatchPlugin`
+provides `.remember()/.answer()/.route()` for downstream callers.
 
 ## 6. Related Work
 

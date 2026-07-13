@@ -323,17 +323,106 @@ modest on a frozen 1.5B model; future work should test whether the behavioral
 verifier and honesty protocol transfer to larger models and to real (non-synthetic)
 conversations.
 
-## Reproduction
+## Reproducibility
 
-See RUN_COMMANDS.md (Sections 1-17). Key commands:
+**Hardware:** RTX 4050 Laptop GPU (6 GB VRAM), Windows 11, Conda environment `ad_research`.
 
-    $PY = "C:\Users\yagya\.conda\envs\ad_research\python.exe"
-    # Task 8 comparison (no LLM, fast)
-    bash scripts/run_task8_compare.sh
-    # Task 7 honest matrix (LLM, slow)
-    bash scripts/run_task7_matrix.sh
+**Model:** Qwen/Qwen2.5-1.5B-Instruct (cached locally, loaded via `--local-files-only`). Mythos Nano 3B Q5_K_M GGUF via llama.cpp server at `http://127.0.0.1:8080/v1` for cross-model evaluation.
 
-## References
+**Software:** Python 3.11, PyTorch 2.x, Transformers, Accelerate, llama.cpp b9940. Full dependency list in `pyproject.toml`.
+
+**Exact commands to reproduce every number in the paper:**
+
+*Fixed-key honesty matrix (Section 4.2, Table 2):*
+```powershell
+$PY = "C:\Users\yagya\.conda\envs\ad_research\python.exe"
+& $PY scripts\generate_benchmark.py --users 20 --levels 5 --variant templated   --output data\templated_users.jsonl
+& $PY scripts\generate_benchmark.py --users 20 --levels 5 --variant adversarial --output data\adversarial_users.jsonl
+
+# Rule baseline (no LLM)
+& $PY scripts\run_benchmark.py --dataset data\templated_users.jsonl   --system memorypatch --output-dir outputs\templated
+& $PY scripts\run_benchmark.py --dataset data\adversarial_users.jsonl --system memorypatch --output-dir outputs\adversarial
+
+# LLM system (llm_memorypatch, Qwen2.5-1.5B-Instruct)
+& $PY scripts\generate_benchmark.py --users 20 --levels 5 --variant templated   --output data\llm_templated.jsonl
+& $PY scripts\generate_benchmark.py --users 20 --levels 5 --variant adversarial --output data\llm_adversarial.jsonl
+
+& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_templated_guard
+& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_templated_noguard
+& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_adv_guard
+& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_adv_noguard
+```
+
+*Task 8 RAG/vector comparison (Section 4.1):*
+```powershell
+bash scripts/run_task8_compare.sh
+```
+
+*Scaled open-world honesty matrix (Section 4.3, Task 7):*
+```powershell
+bash scripts/run_task7_matrix.sh
+```
+Datasets pre-generated: `data/openworld_50_templated.jsonl`, `data/openworld_50_adversarial.jsonl`, `data/openworld_200_templated.jsonl`, `data/openworld_200_adversarial.jsonl`.
+
+*Real-style conversation eval (Section 5, Limitation 5):*
+```powershell
+& $PY scripts\run_real_eval.py --backend transformers --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output outputs\realstyle_eval.json
+```
+
+*Cross-model eval (Mythos Nano 3B, Section 4.3 footnote):*
+```powershell
+# Start Mythos Nano server (Git Bash from C:\Users\yagya\OneDrive\Desktop\Mthos-nano):
+./scripts/run-server.sh
+# Then:
+& $PY scripts\run_real_eval.py --backend openai --base-url http://127.0.0.1:8080 --api-key none --model-name "Mythos-nano-Q5_K_M.gguf" --max-new-tokens 128 --output outputs\realstyle_eval_mthos.json
+```
+
+*STALE/DCR head-to-head (Section 6 positioning):*
+```powershell
+& $PY scripts\run_stale_headtohead.py --dataset data\stale_axis_probes.jsonl --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output outputs\stale_headtohead_full.json
+```
+
+*Component verifiers (all deterministic, no LLM):*
+```powershell
+& $PY scripts\run_verification_benchmark.py       # Patch verifier 10/10
+& $PY scripts\run_canonicalization_tests.py       # Key canonicalization 12/12
+& $PY scripts\run_cross_source_benchmark.py       # Cross-source 6/6 metrics = 1.0
+& $PY scripts\run_compaction_demo.py              # Verified compaction demo
+```
+
+**Commit hashes for each result:**
+- Fixed-key honesty matrix (0.982): `edd4a7a`
+- Task 8 RAG comparison: `1d1c8f5`
+- Task 7 open-world matrix (50/200 users): `d8d8bf3`
+- Real-style eval (Qwen-1.5B): `b816add`
+- Mythos Nano 3B cross-model: `dc41db2`
+- STALE/DCR head-to-head: `10ab610`
+- Verifier regression check (10/10): always current HEAD
+
+**Artifact storage:** All evaluation outputs are written to `outputs/` with descriptive filenames. The directory is the canned evidence; a SHA-256 checksum of each result file can be recorded for tamper-proofing.
+
+## Ethics
+
+This system stores user-provided personal facts in an external verified-memory layer. Deployment must disclose this clearly to users: what is stored, who can access it, and for how long.
+
+Private/secret rejection is implemented (`private_reject` route) but is a *heuristic* (pattern-based detection of passwords, API keys, addresses), not a security boundary. It will miss novel secret formats and should not be relied upon as a safety guarantee.
+
+Adversarial evaluation is used on the system's OWN benchmarks (synthetic paraphrased facts) to measure generalization, not against real users or deployed systems.
+
+No human subjects were involved. The "real-style" dataset (`data/realstyle_10.jsonl`, 10 conversations / 80 turns) is handcrafted by the authors, not scraped from human interactions.
+
+## Limitations (refreshed)
+
+1. **LLM honest headline ceiling:** The 0.982 (adversarial + guardrails-off, 20 users) leaves a ~2% gap; implicit-update facts (L3) and some adversarial name phrasings (L1) are the remaining weak spots.
+2. **Free keyless internet ingestion** (DuckDuckGo/GitHub) is implemented but unbenchmarked end-to-end at scale.
+3. **Compaction clustering** uses token Jaccard overlap (simple); may under/over-cluster very short or near-duplicate facts.
+4. **No fine-tuning/LoRA** (not required — the contribution is model-independent), but Phase-3 LoRA would be the only way to test "can a tuned small model replace hand-written guardrails" once the guardrails-off baseline exists (P0a).
+5. **Real-style evaluation is small and handcrafted:** 10 conversations / 80 turns (`data/realstyle_10.jsonl`), run *through* the live agent (`scripts/run_real_eval.py`). The honest numbers on the frozen 1.5B are: guardrails-ON route 0.613 / memory-write 0.298 / answer 0.526 / leakage 0; guardrails-OFF (honest headline) route 0.375 / memory-write 0.149 / answer 0.105 / leakage 0. This is a substantial drop from the synthetic 0.982, attributable to paraphrased facts, free-form preference phrasings, and one-shot open-world routing. It is reported openly because the verified-patch layer *still keeps outdated_leakage=0* even when routing/extraction degrade — that is the actual contribution. Scale and diversity of the real-style set is the main remaining gap.
+6. **STALE/DCR comparison is probe-replication, not their data:** The head-to-head uses our replication of STALE's three axes and DCR's max(timestamp) aggregator inside our harness, clearly labeled as such in `outputs/stale_headtohead_full.json`. Their original probe sets are not publicly available; we replicate the *shape*, not their data.
+
+## Ethics (continued)
+
+No further ethics considerations beyond those stated above. The system has no autonomous agency, no tool-use capabilities that affect the external world, and no training or data-collection component that could leak private information beyond what the user explicitly provides.
 
 - Yadav, N. MemStrata: Temporal Validity in Retrieval Memory. arXiv:2606.26511.
 - Chao, H. et al. STALE: Can LLM Agents Know When Their Memories Are No Longer Valid? arXiv:2605.06527.

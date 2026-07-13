@@ -7,3 +7,7 @@ outputs/templated/
 outputs/llm_*/
 outputs/open_world_smoke_*/
 *.log
+
+# Local agent/assistant scaffolding (not part of the research project)
+.claude/
+.agents/

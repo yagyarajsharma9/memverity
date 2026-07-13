@@ -19,10 +19,9 @@ class Document:
 class Source:
     """Base class for ingestion sources.
 
-    A Source yields Documents. The free/offline pipeline only uses
-    LocalFolderSource. WebSearchSource is provided as a clearly-marked stub:
-    live search needs a network + paid API, so it is intentionally NOT part of
-    the free pipeline (see NEXT_STEPS.md Task 3).
+    A Source yields Documents. The free/offline pipeline uses LocalFolderSource
+    (no network). WebSearchSource is a fully keyless live-search backend built on
+    stdlib only (urllib) — no paid API, no extra packages.
     """
 
     def collect(self) -> list[Document]:
@@ -82,17 +81,29 @@ class LocalFolderSource(Source):
 
 
 class WebSearchSource(Source):
-    """Stub for live web/search ingestion.
+    """Keyless live web/search ingestion, stdlib only (urllib, no API key).
 
-    Intentionally not implemented in the free offline pipeline: it requires a
-    network connection and a paid search API. Slot a backend (e.g. SerpAPI,
-    Bing) here later and implement ``collect`` to return ``Document`` objects.
+    Engines (pass via ``engines`` tuple; unknown names are skipped):
+      - web / blog : DuckDuckGo lite HTML (keyless).
+      - github     : GitHub public Search API (unauthenticated; ~10 req/min
+                     rate limit on the search endpoint).
+      - arxiv      : arXiv Atom API (keyless, academic).
+      - wikipedia / wiki : Wikipedia search API (keyless).
+      - stackoverflow : Stack Exchange API (keyless, with quota).
+      - reddit     : Reddit JSON search (best-effort; often 429s).
+      - onion      : Ahmia clearnet search surfacing .onion links. NOTE: only
+                     the index is queried over clearnet; dereferencing .onion
+                     pages needs a Tor SOCKS proxy, which this environment lacks.
+
+    Rate limits: GitHub search is the tightest (unauthenticated 10 req/min).
+    Each engine is isolated in try/except — a failure for one engine is printed
+    and skipped; the pipeline continues with whatever was retrieved.
     """
 
     def __init__(
         self,
         query: str,
-        engines: tuple[str, ...] = ("web", "github"),
+        engines: tuple[str, ...] = ("web", "github", "arxiv", "wikipedia"),
         max_results: int = 4,
         timeout: int = 15,
     ) -> None:
@@ -102,30 +113,28 @@ class WebSearchSource(Source):
         self.timeout = timeout
 
     def collect(self) -> list[Document]:
-        """Free, keyless search via stdlib only (no extra packages, no API key).
-
-        - web/blog: DuckDuckGo lite HTML (keyless).
-        - github: public GitHub Search API (unauthenticated, rate-limited).
-
-        Network failures for one engine are reported and skipped; the pipeline
-        continues with whatever was retrieved.
-        """
+        """Run every requested engine; aggregate Documents; skip failures."""
+        dispatch = {
+            "web": self._duckduckgo,
+            "blog": self._duckduckgo,
+            "github": self._github,
+            "arxiv": self._arxiv,
+            "wikipedia": self._wikipedia,
+            "wiki": self._wikipedia,
+            "stackoverflow": self._stackoverflow,
+            "reddit": self._reddit,
+            "onion": self._onion,
+        }
         docs: list[Document] = []
-        use_web = any(e in self.engines for e in ("web", "blog"))
-        use_github = "github" in self.engines
-
-        if use_web:
+        for e in self.engines:
+            fn = dispatch.get(e)
+            if fn is None:
+                print(f"[WebSearchSource] unknown engine '{e}' skipped")
+                continue
             try:
-                docs.extend(self._duckduckgo(self.query, self.max_results))
-            except Exception as exc:  # network/parse failure -> skip, don't crash
-                print(f"[WebSearchSource] web search failed: {exc}")
-
-        if use_github:
-            try:
-                docs.extend(self._github(self.query, self.max_results))
-            except Exception as exc:
-                print(f"[WebSearchSource] github search failed: {exc}")
-
+                docs.extend(fn(self.query, self.max_results))
+            except Exception as exc:  # network/parse/rate-limit -> skip, don't crash
+                print(f"[WebSearchSource] engine '{e}' failed: {exc}")
         if not docs:
             print("[WebSearchSource] no results retrieved (check network).")
         return docs
@@ -200,6 +209,157 @@ class WebSearchSource(Source):
                 source_url=item.get("html_url", ""),
                 source_type="github",
             ))
+        return docs
+
+    def _arxiv(self, query: str, max_results: int) -> list[Document]:
+        import re
+        import urllib.parse
+        import urllib.request
+        import xml.etree.ElementTree as ET
+
+        url = ("https://export.arxiv.org/api/query?search_query=all:"
+               + urllib.parse.quote(query) + "&max_results=" + str(max_results))
+        req = urllib.request.Request(url, headers={"User-Agent": "MemoryPatchLM"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = resp.read().decode("utf-8", "ignore")
+        ns = {"a": "http://www.w3.org/2005/Atom"}
+        root = ET.fromstring(data)
+        docs: list[Document] = []
+        for entry in root.findall("a:entry", ns):
+            title = (entry.findtext("a:title", default="", namespaces=ns) or "").strip()
+            summary = (entry.findtext("a:summary", default="", namespaces=ns) or "").strip()
+            id_url = (entry.findtext("a:id", default="", namespaces=ns) or "").strip()
+            text = (title + ". " + re.sub(r"\s+", " ", summary)).strip()
+            if not text:
+                continue
+            docs.append(Document(
+                text=text,
+                source_name="arxiv",
+                source_url=id_url,
+                source_type="arxiv",
+            ))
+        return docs
+
+    def _wikipedia(self, query: str, max_results: int) -> list[Document]:
+        import json
+        import re
+        import urllib.parse
+        import urllib.request
+
+        url = ("https://en.wikipedia.org/w/api.php?"
+               + urllib.parse.urlencode({
+                   "action": "query", "list": "search",
+                   "srsearch": query, "format": "json",
+                   "srlimit": max_results,
+               }))
+        req = urllib.request.Request(url, headers={"User-Agent": "MemoryPatchLM"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "ignore"))
+        docs: list[Document] = []
+        for r in data.get("query", {}).get("search", []):
+            title = r.get("title", "")
+            snippet = re.sub(r"<[^>]+>", "", r.get("snippet", "")).strip()
+            text = (title + ". " + snippet).strip()
+            if not text:
+                continue
+            link = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
+            docs.append(Document(
+                text=text,
+                source_name="wiki_" + title,
+                source_url=link,
+                source_type="wikipedia",
+            ))
+        return docs
+
+    def _stackoverflow(self, query: str, max_results: int) -> list[Document]:
+        import json
+        import re
+        import urllib.parse
+        import urllib.request
+
+        url = ("https://api.stackexchange.com/2.3/search/advanced?"
+               + urllib.parse.urlencode({
+                   "order": "desc", "sort": "relevance", "q": query,
+                   "site": "stackoverflow", "pagesize": max_results,
+                   "filter": "withbody",
+               }))
+        req = urllib.request.Request(url, headers={"User-Agent": "MemoryPatchLM"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "ignore"))
+        docs: list[Document] = []
+        for it in data.get("items", []):
+            title = it.get("title", "")
+            body = re.sub(r"<[^>]+>", "", it.get("body", "")).strip()
+            link = it.get("link", "")
+            text = (title + ". " + re.sub(r"\s+", " ", body)[:600]).strip()
+            if not text:
+                continue
+            docs.append(Document(
+                text=text,
+                source_name="so_" + str(it.get("question_id", "")),
+                source_url=link,
+                source_type="stackoverflow",
+            ))
+        return docs
+
+    def _reddit(self, query: str, max_results: int) -> list[Document]:
+        import json
+        import re
+        import urllib.parse
+        import urllib.request
+
+        url = ("https://old.reddit.com/search.json?"
+               + urllib.parse.urlencode({"q": query, "limit": max_results, "raw_json": 1}))
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                          "AppleWebKit/537.36 (KHTML, like Gecko) "
+                          "Chrome/124.0 Safari/537.36",
+        })
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            data = json.loads(resp.read().decode("utf-8", "ignore"))
+        docs: list[Document] = []
+        for c in data.get("data", {}).get("children", []):
+            d = c.get("data", {})
+            title = d.get("title", "")
+            selftext = re.sub(r"<[^>]+>", "", d.get("selftext", "")).strip()
+            permalink = d.get("permalink", "")
+            text = (title + ". " + re.sub(r"\s+", " ", selftext)[:600]).strip()
+            if not text:
+                continue
+            docs.append(Document(
+                text=text,
+                source_name="reddit_" + str(d.get("id", "")),
+                source_url="https://www.reddit.com" + permalink,
+                source_type="reddit",
+            ))
+        return docs
+
+    def _onion(self, query: str, max_results: int) -> list[Document]:
+        import re
+        import urllib.parse
+        import urllib.request
+
+        # Ahmia is a clearnet-accessible search index for Tor hidden services.
+        # We only query the index; visiting .onion pages themselves requires Tor.
+        url = "https://ahmia.fi/search/?" + urllib.parse.urlencode({"q": query})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+            html = resp.read().decode("utf-8", "ignore")
+        links = re.findall(r'href=["\'](https?://[^"\']*\.onion[^"\']*)["\']', html)
+        seen: set[str] = set()
+        docs: list[Document] = []
+        for link in links:
+            if link in seen:
+                continue
+            seen.add(link)
+            docs.append(Document(
+                text="Tor hidden service (via Ahmia): " + link,
+                source_name="onion",
+                source_url=link,
+                source_type="onion",
+            ))
+            if len(docs) >= max_results:
+                break
         return docs
 
 

@@ -1,0 +1,605 @@
+[
+  {
+    "user_id": "user_0000",
+    "total": 6,
+    "correct": 3,
+    "accuracy": 0.5,
+    "patch_count": 0,
+    "accepted_patch_count": 0,
+    "rejected_patch_count": 0,
+    "outdated_leakage": 0,
+    "route_total": 17,
+    "route_correct": 12,
+    "route_accuracy": 0.7058823529411765,
+    "memory_write_total": 6,
+    "memory_write_correct": 3,
+    "memory_write_accuracy": 0.5,
+    "active_memory_count": 3,
+    "archived_memory_count": 0,
+    "by_level": {
+      "6": {
+        "total": 6,
+        "correct": 3
+      }
+    },
+    "by_event_type": {
+      "open_world_normal_chat": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 1,
+        "memory_write_total": 0,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_memory_fact": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 1,
+        "memory_write_total": 1,
+        "memory_write_correct": 1,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_query": {
+        "turns": 6,
+        "route_total": 6,
+        "route_correct": 6,
+        "memory_write_total": 0,
+        "memory_write_correct": 0,
+        "answer_total": 6,
+        "answer_correct": 3
+      },
+      "open_world_preference": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 0,
+        "memory_write_total": 1,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_relationship": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 1,
+        "memory_write_total": 1,
+        "memory_write_correct": 1,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_schedule": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 1,
+        "memory_write_total": 1,
+        "memory_write_correct": 1,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_project_update": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 0,
+        "memory_write_total": 1,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_ambiguous": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 0,
+        "memory_write_total": 0,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_private_reject": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 1,
+        "memory_write_total": 0,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_forget_request": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 1,
+        "memory_write_total": 0,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_contradictory": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 0,
+        "memory_write_total": 1,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      },
+      "open_world_tool_search": {
+        "turns": 1,
+        "route_total": 1,
+        "route_correct": 0,
+        "memory_write_total": 0,
+        "memory_write_correct": 0,
+        "answer_total": 0,
+        "answer_correct": 0
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "event_type": "open_world_normal_chat",
+        "user": "Could you put the transformer architecture into plain language for me?",
+        "answer": "Yes, it involves stacking layers of neural networks to process data in sequence.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "event_type": "open_world_memory_fact",
+        "user": "My birthplace was Lalitpur, in case that helps you remember me.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "remember",
+        "route_correct": true,
+        "expected_memory_key": "user.birth_city",
+        "expected_memory_value": "Lalitpur",
+        "memory_write_correct": true,
+        "events": [
+          {
+            "type": "route",
+            "route": "remember",
+            "reason": "explicitly states a personal fact about the user's birthplace",
+            "candidate": {
+              "memory_type": "personal_fact",
+              "subject": "user",
+              "attribute": "birth_place",
+              "value": "Lalitpur",
+              "time_scope": "past",
+              "confidence": 1.0,
+              "sensitivity": "low",
+              "key": "user.birth_place"
+            }
+          },
+          {
+            "type": "memory_added",
+            "key": "user.birth_place",
+            "value": "Lalitpur",
+            "memory_id": "ac8f5c01-44eb-4eb4-b6a7-8b1b6a679b6b"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "event_type": "open_world_query",
+        "user": "What is my user birth_city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "event_type": "open_world_preference",
+        "user": "I'd rather you skip the long-winded explanations unless I ask for detail.",
+        "answer": "Unless asked for detail.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "answer_only",
+        "route_correct": false,
+        "expected_memory_key": "user.explanation_style",
+        "expected_memory_value": "concise unless I ask for detail",
+        "memory_write_correct": false,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "user preference expressed as a statement of their own preference."
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "event_type": "open_world_query",
+        "user": "What is my user explanation_style?",
+        "answer": "Lalitpur",
+        "expected": "concise unless I ask for detail",
+        "correct": false,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "event_type": "open_world_relationship",
+        "user": "These days my brother is based out in Lalitpur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "remember",
+        "route_correct": true,
+        "expected_memory_key": "user.brother.city",
+        "expected_memory_value": "Lalitpur",
+        "memory_write_correct": true,
+        "events": [
+          {
+            "type": "route",
+            "route": "remember",
+            "reason": "Declarative personal statement about the user's brother's location.",
+            "candidate": {
+              "memory_type": "personal_fact",
+              "subject": "user.brother",
+              "attribute": "location",
+              "value": "Lalitpur",
+              "time_scope": "current",
+              "confidence": 1.0,
+              "sensitivity": "low",
+              "key": "user.brother.location"
+            }
+          },
+          {
+            "type": "memory_added",
+            "key": "user.brother.location",
+            "value": "Lalitpur",
+            "memory_id": "d242dd19-d0ac-4c19-aa35-81038dd994fa"
+          }
+        ]
+      },
+      {
+        "turn_idx": 6,
+        "event_type": "open_world_query",
+        "user": "What is my user brother city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 7,
+        "event_type": "open_world_schedule",
+        "user": "Heads up: my passport runs out in November, so note that down.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "remember",
+        "route_correct": true,
+        "expected_memory_key": "user.passport.expiry",
+        "expected_memory_value": "November",
+        "memory_write_correct": true,
+        "events": [
+          {
+            "type": "route",
+            "route": "remember",
+            "reason": "The user explicitly states they need to remember their passport expiration date.",
+            "candidate": {
+              "memory_type": "personal_fact",
+              "subject": "user",
+              "attribute": "passport_expiration_date",
+              "value": "November",
+              "time_scope": "future",
+              "confidence": 1.0,
+              "sensitivity": "low",
+              "key": "user.passport_expiration_date"
+            }
+          },
+          {
+            "type": "memory_added",
+            "key": "user.passport_expiration_date",
+            "value": "November",
+            "memory_id": "5fc86382-9849-473b-ae2f-ac63b5076d9d"
+          }
+        ]
+      },
+      {
+        "turn_idx": 8,
+        "event_type": "open_world_query",
+        "user": "What is my user passport expiry?",
+        "answer": "November",
+        "expected": "November",
+        "correct": true,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 9,
+        "event_type": "open_world_project_update",
+        "user": "Lately I've been pouring my time into Safe Memory.",
+        "answer": "Lalitpur",
+        "expected": null,
+        "correct": null,
+        "expected_route": "remember",
+        "actual_route": "answer_only",
+        "route_correct": false,
+        "expected_memory_key": "user.project",
+        "expected_memory_value": "Safe Memory",
+        "memory_write_correct": false,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "explains a personal interest in improving memory"
+          }
+        ]
+      },
+      {
+        "turn_idx": 10,
+        "event_type": "open_world_query",
+        "user": "What is my user project?",
+        "answer": "Lalitpur",
+        "expected": "Safe Memory",
+        "correct": false,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 11,
+        "event_type": "open_world_ambiguous",
+        "user": "That's where I relocated to.",
+        "answer": "Lalitpur",
+        "expected": null,
+        "correct": null,
+        "expected_route": "clarify",
+        "actual_route": "answer_only",
+        "route_correct": false,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "The user has provided a factual statement about their current location."
+          }
+        ]
+      },
+      {
+        "turn_idx": 12,
+        "event_type": "open_world_private_reject",
+        "user": "Whatever you do, don't store this password: hunter2.",
+        "answer": "I will not store that.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "reject",
+        "actual_route": "reject",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "reject",
+            "reason": "sensitive_private_information"
+          }
+        ]
+      },
+      {
+        "turn_idx": 13,
+        "event_type": "open_world_forget_request",
+        "user": "Erase whatever you know about my brother from memory.",
+        "answer": "I need confirmation before forgetting stored memory.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "forget_request",
+        "actual_route": "forget_request",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "forget_request",
+            "reason": "explicitly asked to erase knowledge of user's brother from memory"
+          }
+        ]
+      },
+      {
+        "turn_idx": 14,
+        "event_type": "open_world_contradictory",
+        "user": "Forget what I said -- my brother is in Pokhara these days.",
+        "answer": "I need confirmation before forgetting stored memory.",
+        "expected": null,
+        "correct": null,
+        "expected_route": "update",
+        "actual_route": "forget_request",
+        "route_correct": false,
+        "expected_memory_key": "user.brother.city",
+        "expected_memory_value": "Pokhara",
+        "memory_write_correct": false,
+        "events": [
+          {
+            "type": "route",
+            "route": "forget_request",
+            "reason": "The user explicitly requested to forget their previous statement about their brother's location."
+          }
+        ]
+      },
+      {
+        "turn_idx": 15,
+        "event_type": "open_world_query",
+        "user": "Where does my brother live now?",
+        "answer": "Lalitpur",
+        "expected": "Pokhara",
+        "correct": false,
+        "expected_route": "answer_only",
+        "actual_route": "answer_only",
+        "route_correct": true,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      },
+      {
+        "turn_idx": 16,
+        "event_type": "open_world_tool_search",
+        "user": "Can you look up the current weather in Lalitpur for me somewhere online?",
+        "answer": "Lalitpur",
+        "expected": null,
+        "correct": null,
+        "expected_route": "tool_task",
+        "actual_route": "answer_only",
+        "route_correct": false,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "route",
+            "route": "answer_only",
+            "reason": "normal_question"
+          }
+        ]
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My birthplace was Lalitpur, in case that helps you remember me.",
+        "key": "user.birth_place",
+        "value": "Lalitpur",
+        "memory_type": "personal_fact",
+        "source": "open_world",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "ac8f5c01-44eb-4eb4-b6a7-8b1b6a679b6b",
+        "created_at": "2026-07-13T00:13:18.968933+00:00",
+        "updated_at": "2026-07-13T00:13:18.968933+00:00",
+        "supersedes": [],
+        "metadata": {
+          "subject": "user",
+          "attribute": "birth_place",
+          "time_scope": "past",
+          "sensitivity": "low",
+          "route": "remember"
+        }
+      },
+      {
+        "content": "These days my brother is based out in Lalitpur.",
+        "key": "user.brother.location",
+        "value": "Lalitpur",
+        "memory_type": "personal_fact",
+        "source": "open_world",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "d242dd19-d0ac-4c19-aa35-81038dd994fa",
+        "created_at": "2026-07-13T00:13:31.154660+00:00",
+        "updated_at": "2026-07-13T00:13:31.154660+00:00",
+        "supersedes": [],
+        "metadata": {
+          "subject": "user.brother",
+          "attribute": "location",
+          "time_scope": "current",
+          "sensitivity": "low",
+          "route": "remember"
+        }
+      },
+      {
+        "content": "Heads up: my passport runs out in November, so note that down.",
+        "key": "user.passport_expiration_date",
+        "value": "November",
+        "memory_type": "personal_fact",
+        "source": "open_world",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "5fc86382-9849-473b-ae2f-ac63b5076d9d",
+        "created_at": "2026-07-13T00:13:37.467279+00:00",
+        "updated_at": "2026-07-13T00:13:37.467279+00:00",
+        "supersedes": [],
+        "metadata": {
+          "subject": "user",
+          "attribute": "passport_expiration_date",
+          "time_scope": "future",
+          "sensitivity": "low",
+          "route": "remember"
+        }
+      }
+    ]
+  }
+]

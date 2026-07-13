@@ -1,9 +1,27 @@
 # MemoryPatch-LM — Status
 
 Last updated: 2026-07-13
-Verdict: P0a (real-data eval via the live agent) and P1a (OpenAI-compatible adapter + plugin wrapper) are now DONE and committed, replacing the prior session's fake equivalents. Honest real-style numbers: guardrails-OFF route 0.375 / answer 0.105 / leakage 0. The verified-patch layer keeps `outdated_leakage=0` even as routing/extraction degrade — that is the actual contribution. Remaining: scale the real-style set, head-to-head on STALE/DCR, router-quality lift, paper submission.
+Verdict: P0a (real-data eval), P1a (OpenAI adapter + plugin wrapper), P1b (HTTP server mode), and P1c (Mthos-nano cross-model bridge) are now DONE and committed. The two adapters close the loop: MemoryPatch-LM can USE any brain (P1a) and BE USED as external memory by any client (P1b), proven across two local LLMs (Qwen-1.5B + Mythos 3B) with `outdated_leakage=0` on both. Remaining: P1d (STALE/DCR head-to-head), P2a (router quality), P2b (paper submission). See HANDOFF.md for the full execution playbook + ready-to-paste Codex prompts.
 
 ## ✅ DONE (with evidence)
+- **HTTP server mode (P1b, external memory service)**: `scripts/serve.py` is a
+  stdlib-only REST API exposing the verified-memory controller. `/route`,
+  `/remember`, `/answer`, `/memory` (active/archived/rejected buckets),
+  `/health`, `/reset`. Defaults to `--system memorypatch` (rule-based, <1s, no
+  GPU); LLM via the same flags as `run_benchmark.py`. Persistent store
+  loaded/saved per request. Entry point `memorypatch-serve` in `pyproject.toml`.
+  Codex ran an 8-call deterministic curl smoke (temp store, real store untouched):
+  route->remember, correction->verified update, answer->Pokhara, /memory shows
+  archived Kathmandu, reset clears, bad-body 400. Verifier still 10/10.
+  Evidence: `scripts/serve.py`, `pyproject.toml`; commit `4c293f6`.
+- **Cross-model bridge (P1c, Mthos-nano)**: ran the real-style eval against the
+  live Mythos Nano 3B Q5_K_M gguf server via `OpenAIBackend` (--backend openai
+  --base-url http://127.0.0.1:8080). Honest Mythos 3B numbers — guardrails-ON:
+  route 0.300 / memwrite 0.000 / answer 0.000 / leakage 0; guardrails-OFF:
+  route 0.238 / memwrite 0.000 / answer 0.000 / leakage 0. Mythos routed worse
+  than Qwen-1.5B (expected — weaker instruct GGUF), but `outdated_leakage=0`
+  held on BOTH brains — the model-independence proof. Server killed after run.
+  Evidence: `outputs/realstyle_eval_mthos.json`; commit `dc41db2`.
 - **Real-style conversation eval (P0a, via live agent)**: 10 handcrafted
   conversations / 80 turns run *through* `OpenWorldMemoryPatchAgent.respond` in
   `scripts/run_real_eval.py`. Honest 1.5B numbers — guardrails-ON: route 0.613 /

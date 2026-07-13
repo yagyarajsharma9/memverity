@@ -9,9 +9,6 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 
 INCLUDE = (
-    "PAPER.md",
-    "submission/acl-style/memorypatch_lm.tex",
-    "submission/acl-style/references.bib",
     "data/realstyle_10.jsonl",
     "data/stale_axis_probes.jsonl",
     "data/openworld_50_templated.jsonl",
@@ -51,7 +48,7 @@ def digest(path: Path) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate SHA-256 manifest for paper evidence")
+    parser = argparse.ArgumentParser(description="Generate SHA-256 manifest for benchmark evidence")
     parser.add_argument("--output", type=Path, default=ROOT / "ARTIFACTS.sha256")
     parser.add_argument("--check", action="store_true", help="Verify an existing manifest")
     args = parser.parse_args()

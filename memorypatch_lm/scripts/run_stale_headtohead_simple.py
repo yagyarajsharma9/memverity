@@ -10,10 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.agent import MemoryPatchAgent, OpenWorldMemoryPatchAgent
-from memorypatch_lm.baselines import DCRBaselineAgent
-from memorypatch_lm.llm_backend import LLMAnalyzer
-from memorypatch_lm.llm_backend import LLMConfig, TransformersBackend
+from memverity.agent import MemVerityAgent, OpenWorldMemVerityAgent
+from memverity.baselines import DCRBaselineAgent
+from memverity.llm_backend import LLMAnalyzer
+from memverity.llm_backend import LLMConfig, TransformersBackend
 def load_dataset(path):
     """Load STALE probe dataset."""
     with open(path, "r") as f:
@@ -78,7 +78,7 @@ def build_llm_analyzer(args):
     return LLMAnalyzer(backend, use_guardrails=config.use_guardrails)
 def main():
     parser = argparse.ArgumentParser(
-        description="STALE/DCR Head-to-Head Evaluation for MemoryPatch-LM"
+        description="STALE/DCR Head-to-Head Evaluation for MemVerity"
     )
     parser.add_argument(
         "--dataset",
@@ -124,9 +124,9 @@ def main():
 
     # Define systems to evaluate
     systems = [
-        ("memorypatch", MemoryPatchAgent()),
+        ("memverity", MemVerityAgent()),
         ("dcr_baseline", DCRBaselineAgent()),
-        ("open_world_llm_guardrails_on", OpenWorldMemoryPatchAgent(analyzer)),
+        ("open_world_llm_guardrails_on", OpenWorldMemVerityAgent(analyzer)),
     ]
 
     # Run evaluation

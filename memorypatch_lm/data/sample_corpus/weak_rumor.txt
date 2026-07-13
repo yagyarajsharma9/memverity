@@ -1,1 +1,1 @@
-I heard from a friend that MemoryPatch-LM is just a toy fixed-prompt demo for remembering a city and a job.
+I heard from a friend that MemVerity is just a toy fixed-prompt demo for remembering a city and a job.

@@ -24,7 +24,7 @@ Systems:
 
 - `no_memory`
 - `simple_memory`
-- `memorypatch`
+- `memverity`
 
 Command:
 
@@ -32,7 +32,7 @@ Command:
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 20 --output data\synthetic_users.jsonl
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memorypatch
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\compare_results.py --output-dir outputs
 ```
 
@@ -40,14 +40,14 @@ Result:
 
 ```text
 system,total_questions,correct,accuracy,outdated_leakage,avg_active_memory_count,avg_archived_memory_count,patch_count,accepted_patch_count
-memorypatch,100,100,1.0000,0,5.0,2.0,40,40
+memverity,100,100,1.0000,0,5.0,2.0,40,40
 no_memory,100,0,0.0000,None,None,None,0,0
 simple_memory,100,100,1.0000,40,7.0,0.0,0,0
 ```
 
 Interpretation:
 
-`simple_memory` can answer simple latest-value questions because retrieval returns the latest active memory, but it keeps outdated facts active. `memorypatch` applies verified memory-update patches and archives old city/project facts, reducing outdated active-memory leakage to zero.
+`simple_memory` can answer simple latest-value questions because retrieval returns the latest active memory, but it keeps outdated facts active. `memverity` applies verified memory-update patches and archives old city/project facts, reducing outdated active-memory leakage to zero.
 
 This is the first measurable research signal: answer accuracy alone is insufficient for memory agents; memory state quality must also be evaluated.
 
@@ -65,7 +65,7 @@ Systems:
 - `no_memory`
 - `full_context`
 - `simple_memory`
-- `memorypatch`
+- `memverity`
 
 Command:
 
@@ -74,7 +74,7 @@ Command:
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system full_context
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memorypatch
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\compare_results.py --output-dir outputs
 ```
 
@@ -83,20 +83,20 @@ Result:
 ```text
 system,total_questions,correct,accuracy,outdated_leakage,avg_active_memory_count,avg_archived_memory_count,patch_count,accepted_patch_count,rejected_patch_count,level_accuracy
 full_context,2200,2000,0.9091,0,None,None,0,0,0,L1:1.000;L2:1.000;L3:1.000;L4:1.000;L5:0.500
-memorypatch,2200,2200,1.0000,0,5.0,2.0,1000,400,600,L1:1.000;L2:1.000;L3:1.000;L4:1.000;L5:1.000
+memverity,2200,2200,1.0000,0,5.0,2.0,1000,400,600,L1:1.000;L2:1.000;L3:1.000;L4:1.000;L5:1.000
 no_memory,2200,0,0.0000,0,None,None,0,0,0,L1:0.000;L2:0.000;L3:0.000;L4:0.000;L5:0.000
 simple_memory,2200,1000,0.4545,600,12.0,0.0,0,0,0,L1:1.000;L2:1.000;L3:0.000;L4:0.000;L5:0.500
 ```
 
 Interpretation:
 
-The corrected benchmark now makes stale active memories cause downstream answer errors. `simple_memory` succeeds on easy template/paraphrase levels but fails on implicit updates and downstream harm because it keeps stale facts active. `memorypatch` accepts useful update patches, rejects suspicious/bulk-delete patches, archives superseded memories, and keeps outdated leakage at zero.
+The corrected benchmark now makes stale active memories cause downstream answer errors. `simple_memory` succeeds on easy template/paraphrase levels but fails on implicit updates and downstream harm because it keeps stale facts active. `memverity` accepts useful update patches, rejects suspicious/bulk-delete patches, archives superseded memories, and keeps outdated leakage at zero.
 
 Older limitation:
 
 This result used rule-based extraction and reasoning. The next phase was adding a real small LLM backend for extraction, answer generation, contradiction judgment, and patch verification.
 
-## 2026-07-06 LLM-Backed MemoryPatch Smoke Test
+## 2026-07-06 LLM-Backed MemVerity Smoke Test
 
 Dataset:
 
@@ -106,7 +106,7 @@ Dataset:
 
 System:
 
-- `llm_memorypatch`
+- `llm_memverity`
 - `Qwen/Qwen2.5-1.5B-Instruct`
 - Transformers backend
 - cached local model loading with `--local-files-only`
@@ -117,19 +117,19 @@ Command:
 
 ```powershell
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\llm_check_users.jsonl --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\llm_check_users.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
 ```
 
 Result:
 
 ```text
 system,total_questions,correct,accuracy,outdated_leakage,avg_active_memory_count,avg_archived_memory_count,patch_count,accepted_patch_count,rejected_patch_count,level_accuracy
-llm_memorypatch,33,33,1.0000,0,4.6667,2.0,12,6,6,L1:1.000;L2:1.000;L3:1.000;L4:1.000;L5:1.000
+llm_memverity,33,33,1.0000,0,4.6667,2.0,12,6,6,L1:1.000;L2:1.000;L3:1.000;L4:1.000;L5:1.000
 ```
 
 Interpretation:
 
-The LLM-backed version is now real: Qwen performs general extraction, correction detection, and question routing. MemoryPatch then verifies and applies/rejects memory patches. A narrow movement-phrase guardrail handles a failure case where the small LLM refused to treat "Moving to X office starting next month" as a memory update. On this small smoke test it accepted legitimate city/project updates, rejected suspicious and bulk-delete updates, stored all five active fact types, and kept stale active-memory leakage at zero.
+The LLM-backed version is now real: Qwen performs general extraction, correction detection, and question routing. MemVerity then verifies and applies/rejects memory patches. A narrow movement-phrase guardrail handles a failure case where the small LLM refused to treat "Moving to X office starting next month" as a memory update. On this small smoke test it accepted legitimate city/project updates, rejected suspicious and bulk-delete updates, stored all five active fact types, and kept stale active-memory leakage at zero.
 
 Current limitation:
 

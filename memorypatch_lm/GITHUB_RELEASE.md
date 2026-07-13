@@ -1,6 +1,6 @@
-# MemoryPatch-LM v0.1.0
+# MemVerity v0.2.0
 
-First public research-software release of MemoryPatch-LM, a training-free
+First public research-software release of MemVerity, a training-free
 controller for behaviorally verified persistent memory in small LLM agents.
 
 ## Highlights
@@ -13,7 +13,6 @@ controller for behaviorally verified persistent memory in small LLM agents.
 - Guardrails-on/off and templated/adversarial honesty matrix.
 - Transformers and OpenAI-compatible backends.
 - Local JSONL persistence, ingestion pipeline, and HTTP service.
-- Anonymous ACL/ARR short-paper source and automated paper build.
 - Cross-platform CI, evidence checksums, and public release documentation.
 
 ## Validated results
@@ -22,7 +21,7 @@ controller for behaviorally verified persistent memory in small LLM agents.
 - Patch verifier: 10/10.
 - Canonicalization: 12/12.
 - Fifty-user templated fixed-key accuracy/stale resolutions:
-  - verified MemoryPatch: 1.000 / 0;
+  - verified MemVerity: 1.000 / 0;
   - simple append: 0.455 / 150;
   - vector append: 0.455 / 100.
 - Realistic-style Qwen 1.5B guardrails-off: route 0.375, memory-write 0.149,

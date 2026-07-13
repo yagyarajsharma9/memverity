@@ -561,7 +561,7 @@
       },
       {
         "turn_idx": 4,
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -569,7 +569,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -708,7 +708,7 @@
       {
         "turn_idx": 17,
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "Safe Memory",
         "correct": false,
         "events": []
@@ -826,9 +826,9 @@
         "metadata": {}
       },
       {
-        "content": "My project is MemoryPatch-LM.",
+        "content": "My project is MemVerity.",
         "key": "project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "fact",
         "source": "conversation",
         "confidence": 1.0,

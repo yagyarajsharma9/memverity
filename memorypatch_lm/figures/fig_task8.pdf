@@ -15,9 +15,9 @@ endobj
 <</Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold>>
 endobj
 6 0 obj
-<</Length 4044>>
+<</Length 4038>>
 stream
-BT /F2 15.0 Tf 1 0 0 1 135.0 358.0 Tm (Figure 1. Verified memorypatch vs naive memory \(50-user, Levels 1-5\)) Tj ET
+BT /F2 15.0 Tf 1 0 0 1 142.5 358.0 Tm (Figure 1. Verified memverity vs naive memory \(50-user, Levels 1-5\)) Tj ET
 BT /F2 13.0 Tf 1 0 0 1 107.2 332.0 Tm (Answer accuracy \(templated\)) Tj ET
 0.8784313725490196 0.8784313725490196 0.8784313725490196 RG
 0.5 w
@@ -52,7 +52,7 @@ BT /F1 10.0 Tf 1 0 0 1 29.0 301.0 Tm (1.00) Tj ET
 0.13333333333333333 0.13333333333333333 0.13333333333333333 rg
 BT /F1 11.0 Tf 1 0 0 1 93.8 310.0 Tm (1.000) Tj ET
 0.2 0.2 0.2 rg
-BT /F1 9.0 Tf 1 0 0 1 82.8 31.0 Tm (memorypatch) Tj ET
+BT /F1 9.0 Tf 1 0 0 1 87.2 31.0 Tm (memverity) Tj ET
 0.7764705882352941 0.1568627450980392 0.1568627450980392 rg
 181.0 45.0 63.0 118.3 re f
 0.13333333333333333 0.13333333333333333 0.13333333333333333 rg
@@ -99,7 +99,7 @@ BT /F1 10.0 Tf 1 0 0 1 409.0 301.0 Tm (150.00) Tj ET
 0.13333333333333333 0.13333333333333333 0.13333333333333333 rg
 BT /F1 11.0 Tf 1 0 0 1 494.8 50.0 Tm (0) Tj ET
 0.2 0.2 0.2 rg
-BT /F1 9.0 Tf 1 0 0 1 472.8 31.0 Tm (memorypatch) Tj ET
+BT /F1 9.0 Tf 1 0 0 1 477.2 31.0 Tm (memverity) Tj ET
 0.7764705882352941 0.1568627450980392 0.1568627450980392 rg
 571.0 45.0 63.0 260.0 re f
 0.13333333333333333 0.13333333333333333 0.13333333333333333 rg
@@ -126,5 +126,5 @@ xref
 trailer
 <</Size 7/Root 1 0 R>>
 startxref
-4476
+4470
 %%EOF

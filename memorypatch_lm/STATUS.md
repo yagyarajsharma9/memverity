@@ -1,4 +1,4 @@
-# MemoryPatch-LM — Authoritative Status
+# MemVerity — Authoritative Status
 
 Last updated: 2026-07-13
 
@@ -34,9 +34,9 @@ from routing and answer quality.
 
 ### Fixed-key benchmark
 
-- Rule `memorypatch`: templated accuracy 1.000, adversarial accuracy 0.000,
+- Rule `memverity`: templated accuracy 1.000, adversarial accuracy 0.000,
   leakage 0. This demonstrates that regex extraction does not generalize.
-- Qwen2.5-1.5B `llm_memorypatch`, 20-user adversarial guardrails-off: accuracy
+- Qwen2.5-1.5B `llm_memverity`, 20-user adversarial guardrails-off: accuracy
   0.982, leakage 0. This is the fixed-key synthetic headline, not the
   open-world headline.
 - Task 8 templated, 50 users: verified memory 1.000/0 leakage; simple append
@@ -65,7 +65,7 @@ system. Those results are historical artifacts and are not headline numbers.
 ### Real-style evaluation
 
 Ten handcrafted realistic conversations / 80 turns were run through the live
-`OpenWorldMemoryPatchAgent`:
+`OpenWorldMemVerityAgent`:
 
 | Model | Guardrails | Route | Memory write | Answer | Leakage |
 |---|---|---:|---:|---:|---:|
@@ -87,14 +87,13 @@ extraction are the main bottleneck.
 - Ingestion: a small local corpus and four live web sources were evaluated.
 - HTTP service: `/health`, `/route`, `/remember`, `/answer`, `/memory`, `/reset`.
 
-## Remaining work before submission
+## Remaining engineering work
 
-1. Format and compress `PAPER.md` into the selected venue's LaTeX template.
-2. Optionally rerun the expensive Qwen matrices from the final commit. Existing
+1. Optionally rerun the expensive Qwen matrices from the final commit. Existing
    LLM outputs remain valid for router prompts unchanged by the stabilization
    pass, but a final artifact checksum/reproduction run is preferable.
-3. Treat LoRA or a larger router as future work, not a blocker for the verified
-   memory-controller paper.
+2. Treat LoRA or a larger router as future work, not a blocker for the verified
+   memory controller.
 
 ## Evaluation rules
 

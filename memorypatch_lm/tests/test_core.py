@@ -10,11 +10,11 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.agent import MemoryPatchAgent, VectorMemoryAgent
-from memorypatch_lm.compaction import Compactor
-from memorypatch_lm.memory import MemoryStore
-from memorypatch_lm.patches import PatchManager
-from memorypatch_lm.schema import MemoryStatus, PatchStatus
+from memverity.agent import MemVerityAgent, VectorMemoryAgent
+from memverity.compaction import Compactor
+from memverity.memory import MemoryStore
+from memverity.patches import PatchManager
+from memverity.schema import MemoryStatus, PatchStatus
 from scripts.run_benchmark import run_scenario
 
 
@@ -30,7 +30,7 @@ class BenchmarkRegressionTests(unittest.TestCase):
                 "expected_memory_value": "Ada",
             }],
         }
-        result = run_scenario(MemoryPatchAgent(), scenario)
+        result = run_scenario(MemVerityAgent(), scenario)
         self.assertEqual(result["memory_write_accuracy"], 1.0)
 
     def test_vector_baseline_reports_stale_retrieval(self) -> None:

@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.memory import MemoryStore
-from memorypatch_lm.patches import PatchManager
-from memorypatch_lm.schema import Memory, MemoryStatus, Patch, PatchStatus
+from memverity.memory import MemoryStore
+from memverity.patches import PatchManager
+from memverity.schema import Memory, MemoryStatus, Patch, PatchStatus
 
 
 # ---------------------------------------------------------------------------

@@ -1,6 +1,6 @@
 # Architecture
 
-MemoryPatch-LM separates language understanding from memory-state mutation.
+MemVerity separates language understanding from memory-state mutation.
 The package has four cooperating layers.
 
 ## 1. Routing and extraction
@@ -91,9 +91,9 @@ must be preserved in research claims.
 - `SimpleMemoryAgent`: append-only and first-value retrieval.
 - `VectorMemoryAgent`: append-only bag-of-words cosine retrieval.
 - `DCRBaselineAgent`: timestamp-oriented deterministic baseline.
-- `MemoryPatchAgent`: rule extraction with verified corrections.
-- `LLMMemoryPatchAgent`: fixed-schema LLM extraction with verified corrections.
-- `OpenWorldMemoryPatchAgent`: open-world routing and verified corrections.
+- `MemVerityAgent`: rule extraction with verified corrections.
+- `LLMMemVerityAgent`: fixed-schema LLM extraction with verified corrections.
+- `OpenWorldMemVerityAgent`: open-world routing and verified corrections.
 
 ## Trust boundaries
 

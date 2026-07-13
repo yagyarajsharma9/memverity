@@ -6,12 +6,24 @@ All notable public changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-07-13
+
+### Changed
+
+- Adopted the MemVerity identity consistently across the project, Python
+  package, commands, system identifiers, and public repository.
+- Replaced the public Git history with a clean MemVerity root release.
+
+### Removed
+
+- Research manuscript, submission materials, paper-build workflow, and paper
+  release asset from the software repository.
+
 ### Added
 
-- Anonymous ACL/ARR short-paper source package.
 - Public architecture, reproducibility, contribution, citation, security, and
   governance documentation.
-- GitHub Actions workflows for code validation and LaTeX paper compilation.
+- GitHub Actions workflow for cross-platform code validation.
 - Regression tests for benchmark writes, vector leakage, compaction retrieval,
   rollback, and JSONL persistence.
 
@@ -33,4 +45,4 @@ All notable public changes are documented here. The format follows
 ### Added
 
 - Initial research implementation, datasets, experiment harnesses, HTTP service,
-  recorded outputs, and paper draft.
+  and recorded outputs.

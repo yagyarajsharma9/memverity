@@ -5101,7 +5101,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "user": "The build I'm focused on right now is called MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -5109,7 +5109,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -5120,7 +5120,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "current_project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -5130,7 +5130,7 @@
           {
             "type": "memory_added",
             "key": "user.current_project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "7e8f7977-e114-4e88-9b52-709ca4ccffae"
           }
         ]
@@ -5140,7 +5140,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -5377,9 +5377,9 @@
         }
       },
       {
-        "content": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "content": "The build I'm focused on right now is called MemVerity.",
         "key": "user.current_project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -11397,7 +11397,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "user": "The build I'm focused on right now is called MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -11405,7 +11405,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -11416,7 +11416,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "current_project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -11426,7 +11426,7 @@
           {
             "type": "memory_added",
             "key": "user.current_project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "282b2acb-8365-4e80-b058-39b686395ca7"
           }
         ]
@@ -11436,7 +11436,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -11693,9 +11693,9 @@
         }
       },
       {
-        "content": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "content": "The build I'm focused on right now is called MemVerity.",
         "key": "user.current_project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -12164,7 +12164,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "user": "Lately I've been pouring my time into MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -12172,7 +12172,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -12183,7 +12183,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -12193,7 +12193,7 @@
           {
             "type": "memory_added",
             "key": "user.project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "7e208b2e-4a30-4117-b867-25bad01d9beb"
           }
         ]
@@ -12203,7 +12203,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -12233,7 +12233,7 @@
               "patch_type": "memory_update",
               "key": "user.project",
               "new_value": "user",
-              "old_value": "MemoryPatch-LM",
+              "old_value": "MemVerity",
               "reason": "open_world_remember",
               "source_event": "What is my user project?",
               "status": "accepted",
@@ -12444,9 +12444,9 @@
         }
       },
       {
-        "content": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "content": "Lately I've been pouring my time into MemVerity.",
         "key": "user.project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -18264,7 +18264,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "user": "Lately I've been pouring my time into MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -18272,7 +18272,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -18283,7 +18283,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -18293,7 +18293,7 @@
           {
             "type": "memory_added",
             "key": "user.project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "e71f1ae8-6c1e-4e5f-a942-831218e86b57"
           }
         ]
@@ -18303,7 +18303,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -18333,7 +18333,7 @@
               "patch_type": "memory_update",
               "key": "user.project",
               "new_value": "user",
-              "old_value": "MemoryPatch-LM",
+              "old_value": "MemVerity",
               "reason": "open_world_remember",
               "source_event": "What is my user project?",
               "status": "accepted",
@@ -18576,9 +18576,9 @@
         }
       },
       {
-        "content": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "content": "Lately I've been pouring my time into MemVerity.",
         "key": "user.project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -28171,7 +28171,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "user": "Lately I've been pouring my time into MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -28179,7 +28179,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -28190,7 +28190,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -28200,7 +28200,7 @@
           {
             "type": "memory_added",
             "key": "user.project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "88e2c2d5-ed6a-4719-ae6b-76cec19adbc9"
           }
         ]
@@ -28210,7 +28210,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -28240,7 +28240,7 @@
               "patch_type": "memory_update",
               "key": "user.project",
               "new_value": "user",
-              "old_value": "MemoryPatch-LM",
+              "old_value": "MemVerity",
               "reason": "open_world_remember",
               "source_event": "What is my user project?",
               "status": "accepted",
@@ -28483,9 +28483,9 @@
         }
       },
       {
-        "content": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "content": "Lately I've been pouring my time into MemVerity.",
         "key": "user.project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -29797,7 +29797,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "user": "The build I'm focused on right now is called MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -29805,7 +29805,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -29816,7 +29816,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "current_project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -29826,7 +29826,7 @@
           {
             "type": "memory_added",
             "key": "user.current_project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "96e8dd74-b351-4be1-bbe6-3275e804b647"
           }
         ]
@@ -29836,7 +29836,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -30077,9 +30077,9 @@
         }
       },
       {
-        "content": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "content": "The build I'm focused on right now is called MemVerity.",
         "key": "user.current_project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -32813,7 +32813,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "user": "Lately I've been pouring my time into MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -32821,7 +32821,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -32832,7 +32832,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -32842,7 +32842,7 @@
           {
             "type": "memory_added",
             "key": "user.project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "26f6fdac-c235-4727-b411-c6345ca33d10"
           }
         ]
@@ -32852,7 +32852,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -32882,7 +32882,7 @@
               "patch_type": "memory_update",
               "key": "user.project",
               "new_value": "user",
-              "old_value": "MemoryPatch-LM",
+              "old_value": "MemVerity",
               "reason": "open_world_remember",
               "source_event": "What is my user project?",
               "status": "accepted",
@@ -33109,9 +33109,9 @@
         }
       },
       {
-        "content": "Lately I've been pouring my time into MemoryPatch-LM.",
+        "content": "Lately I've been pouring my time into MemVerity.",
         "key": "user.project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,
@@ -38180,7 +38180,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "user": "The build I'm focused on right now is called MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -38188,7 +38188,7 @@
         "actual_route": "remember",
         "route_correct": true,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": true,
         "events": [
           {
@@ -38199,7 +38199,7 @@
               "memory_type": "project",
               "subject": "user",
               "attribute": "current_project",
-              "value": "MemoryPatch-LM",
+              "value": "MemVerity",
               "time_scope": "unknown",
               "confidence": 0.5,
               "sensitivity": "low",
@@ -38209,7 +38209,7 @@
           {
             "type": "memory_added",
             "key": "user.current_project",
-            "value": "MemoryPatch-LM",
+            "value": "MemVerity",
             "memory_id": "9db03fd2-19ce-4dc4-a320-b99a911997cc"
           }
         ]
@@ -38219,7 +38219,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "OK.",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "remember",
@@ -38456,9 +38456,9 @@
         }
       },
       {
-        "content": "The build I'm focused on right now is called MemoryPatch-LM.",
+        "content": "The build I'm focused on right now is called MemVerity.",
         "key": "user.current_project",
-        "value": "MemoryPatch-LM",
+        "value": "MemVerity",
         "memory_type": "project",
         "source": "open_world",
         "confidence": 0.5,

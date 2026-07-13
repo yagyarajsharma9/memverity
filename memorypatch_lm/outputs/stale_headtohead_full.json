@@ -1,12 +1,12 @@
 {
   "systems": [
-    "memorypatch",
+    "memverity",
     "dcr_baseline",
     "open_world_llm_guardrails_on",
     "open_world_llm_guardrails_off"
   ],
   "aggregate": {
-    "memorypatch": {
+    "memverity": {
       "route_accuracy": 0.35,
       "answer_accuracy": 0.0,
       "memory_write_accuracy": 0.15384615384615385,
@@ -32,7 +32,7 @@
     }
   },
   "per_scenario": {
-    "memorypatch": [
+    "memverity": [
       {
         "route_correct": 4,
         "route_total": 8,

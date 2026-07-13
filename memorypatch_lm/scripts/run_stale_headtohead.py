@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""STALE/DCR Head-to-Head Evaluation for MemoryPatch-LM
+"""STALE/DCR Head-to-Head Evaluation for MemVerity
 
 Runs 3 systems on the SAME turns with the SAME metrics:
-1. memorypatch (rule-based verified)
+1. memverity (rule-based verified)
 2. dcr_baseline (DCR max-timestamp aggregator)
 3. open_world_llm (LLM-backed, guardrails-ON and guardrails-OFF reported separately)
 
@@ -20,9 +20,9 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.agent import MemoryPatchAgent, OpenWorldMemoryPatchAgent
-from memorypatch_lm.baselines import DCRBaselineAgent
-from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
+from memverity.agent import MemVerityAgent, OpenWorldMemVerityAgent
+from memverity.baselines import DCRBaselineAgent
+from memverity.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
 
 
 def load_dataset(path: Path) -> list[dict]:
@@ -91,7 +91,7 @@ def run_scenario(agent, scenario: dict) -> dict:
             # Check if the expected value is in active memory
             store = getattr(agent, "store", None)
             if store is not None:
-                from memorypatch_lm.schema import MemoryStatus
+                from memverity.schema import MemoryStatus
                 target = " ".join(expected_value.strip().lower().split())
                 present = any(
                     memory.status == MemoryStatus.ACTIVE and
@@ -104,7 +104,7 @@ def run_scenario(agent, scenario: dict) -> dict:
         if expected_key is not None:
             store = getattr(agent, "store", None)
             if store is not None:
-                from memorypatch_lm.schema import MemoryStatus
+                from memverity.schema import MemoryStatus
                 stale_values = [
                     memory.value for memory in store.memories
                     if memory.status == MemoryStatus.ARCHIVED and
@@ -135,7 +135,7 @@ def run_scenario(agent, scenario: dict) -> dict:
                 by_axis[stale_axis]["memory_write_total"] += 1
                 store = getattr(agent, "store", None)
                 if store is not None:
-                    from memorypatch_lm.schema import MemoryStatus
+                    from memverity.schema import MemoryStatus
                     target = " ".join(expected_value.strip().lower().split())
                     present = any(
                         memory.status == MemoryStatus.ACTIVE and
@@ -177,7 +177,7 @@ def build_llm_analyzer(args) -> LLMAnalyzer:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="STALE/DCR Head-to-Head Evaluation for MemoryPatch-LM"
+        description="STALE/DCR Head-to-Head Evaluation for MemVerity"
     )
     parser.add_argument(
         "--dataset",
@@ -243,10 +243,10 @@ def main():
 
     # Define systems to evaluate
     systems = [
-        ("memorypatch", MemoryPatchAgent()),
+        ("memverity", MemVerityAgent()),
         ("dcr_baseline", DCRBaselineAgent()),
-        ("open_world_llm_guardrails_on", OpenWorldMemoryPatchAgent(analyzer_guard)),
-        ("open_world_llm_guardrails_off", OpenWorldMemoryPatchAgent(analyzer_no_guard)),
+        ("open_world_llm_guardrails_on", OpenWorldMemVerityAgent(analyzer_guard)),
+        ("open_world_llm_guardrails_off", OpenWorldMemVerityAgent(analyzer_no_guard)),
     ]
 
     # Run evaluation

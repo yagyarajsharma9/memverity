@@ -1,1 +1,1 @@
-The corrected project specification states the MemoryPatch-LM release version is 1.0 and it is model-independent.
+The corrected project specification states the MemVerity release version is 1.0 and it is model-independent.

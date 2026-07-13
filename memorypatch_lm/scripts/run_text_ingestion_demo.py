@@ -7,15 +7,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.knowledge import KnowledgeClaim, KnowledgeMemoryManager
-from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
-from memorypatch_lm.memory import MemoryStore
+from memverity.knowledge import KnowledgeClaim, KnowledgeMemoryManager
+from memverity.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
+from memverity.memory import MemoryStore
 
 
 def bootstrap_old_memory() -> list[KnowledgeClaim]:
     return [
         KnowledgeClaim(
-            key="ai.memorypatch.goal",
+            key="ai.memverity.goal",
             value="fixed-key memory patch benchmark",
             content="Earlier working note said the goal was a fixed-key memory patch benchmark.",
             source_name="bootstrap_old_note",

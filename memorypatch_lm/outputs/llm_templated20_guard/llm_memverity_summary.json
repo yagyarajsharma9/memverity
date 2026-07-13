@@ -1,0 +1,47 @@
+{
+  "system": "llm_memverity",
+  "guardrails": true,
+  "scenarios": 20,
+  "total_questions": 220,
+  "correct": 220,
+  "accuracy": 1.0,
+  "patch_count": 80,
+  "accepted_patch_count": 40,
+  "rejected_patch_count": 40,
+  "outdated_leakage": 0,
+  "route_total": 0,
+  "route_correct": 0,
+  "route_accuracy": null,
+  "memory_write_total": 0,
+  "memory_write_correct": 0,
+  "memory_write_accuracy": null,
+  "avg_active_memory_count": 5.0,
+  "avg_archived_memory_count": 2.0,
+  "by_level": {
+    "1": {
+      "total": 60,
+      "correct": 60,
+      "accuracy": 1.0
+    },
+    "2": {
+      "total": 20,
+      "correct": 20,
+      "accuracy": 1.0
+    },
+    "3": {
+      "total": 20,
+      "correct": 20,
+      "accuracy": 1.0
+    },
+    "4": {
+      "total": 80,
+      "correct": 80,
+      "accuracy": 1.0
+    },
+    "5": {
+      "total": 40,
+      "correct": 40,
+      "accuracy": 1.0
+    }
+  }
+}

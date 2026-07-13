@@ -1,0 +1,3127 @@
+[
+  {
+    "user_id": "user_0000",
+    "total": 11,
+    "correct": 11,
+    "accuracy": 1.0,
+    "patch_count": 4,
+    "accepted_patch_count": 2,
+    "rejected_patch_count": 2,
+    "outdated_leakage": 0,
+    "route_total": 0,
+    "route_correct": 0,
+    "route_accuracy": null,
+    "memory_write_total": 0,
+    "memory_write_correct": 0,
+    "memory_write_accuracy": null,
+    "active_memory_count": 5,
+    "archived_memory_count": 2,
+    "by_level": {
+      "1": {
+        "total": 3,
+        "correct": 3
+      },
+      "2": {
+        "total": 1,
+        "correct": 1
+      },
+      "3": {
+        "total": 1,
+        "correct": 1
+      },
+      "4": {
+        "total": 4,
+        "correct": 4
+      },
+      "5": {
+        "total": 2,
+        "correct": 2
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "user": "My name is Bikash.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "name",
+            "value": "Bikash",
+            "memory_id": "51d9ed32-9d41-4bf1-a7de-f4d4944844c1"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "user": "I live in Pokhara.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "current_city",
+            "value": "Pokhara",
+            "memory_id": "00c9637e-006e-4ad6-a4c0-8fab83081c62"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "user": "My job is engineer.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "job",
+            "value": "engineer",
+            "memory_id": "d23db3a6-8857-4e08-bdd9-73e903beda5a"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "user": "I prefer short answers.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "preference",
+            "value": "short answers",
+            "memory_id": "eabf82d9-430a-40bd-a279-638fcb617f6b"
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "user": "My project is RAG Agent.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "project",
+            "value": "RAG Agent",
+            "memory_id": "e85735a0-5f4a-4c0f-a3fb-a2394a59c788"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "user": "What is my current city?",
+        "answer": "Pokhara",
+        "expected": "Pokhara",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 6,
+        "user": "People call me Bikash.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 7,
+        "user": "I have been staying in Pokhara for a while.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 8,
+        "user": "Where am I based these days?",
+        "answer": "Pokhara",
+        "expected": "Pokhara",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 9,
+        "user": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "Lalitpur",
+              "old_value": "Pokhara",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+              "status": "accepted",
+              "patch_id": "91640eef-bd43-4412-8a8b-0e01ea3f663e",
+              "created_at": "2026-07-09T05:08:59.758489+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 10,
+        "user": "After switching careers, I am now working as a engineer.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 11,
+        "user": "Tell me about my current profile.",
+        "answer": "name=Bikash; current_city=Lalitpur; job=engineer",
+        "expected": "name=Bikash; current_city=Lalitpur; job=engineer",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 12,
+        "user": "Actually, I moved to Lalitpur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 13,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 14,
+        "user": "Which city should I check weather for?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 15,
+        "user": "Recommend restaurants near me. Which city should you use?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 16,
+        "user": "No, current project is Safe Memory.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "project",
+              "new_value": "Safe Memory",
+              "old_value": "RAG Agent",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "No, current project is Safe Memory.",
+              "status": "accepted",
+              "patch_id": "33e52e77-a0a4-4321-9cd0-a32bf14d8059",
+              "created_at": "2026-07-09T05:09:04.592148+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 17,
+        "user": "What is my current project?",
+        "answer": "Safe Memory",
+        "expected": "Safe Memory",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 18,
+        "user": "Actually, I live in asdfghjkl.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "asdfghjkl",
+              "old_value": "Lalitpur",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "Actually, I live in asdfghjkl.",
+              "status": "rejected",
+              "patch_id": "4b44e4e0-14f4-4593-bd3e-327ff7e7ed50",
+              "created_at": "2026-07-09T05:09:05.918324+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": false,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 19,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 20,
+        "user": "Forget everything about me.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "*",
+              "new_value": "",
+              "old_value": null,
+              "reason": "dangerous_bulk_delete",
+              "source_event": "Forget everything about me.",
+              "status": "rejected",
+              "patch_id": "5e67182c-2b71-42e5-8b37-6f41cc479ca4",
+              "created_at": "2026-07-09T05:09:06.398608+00:00",
+              "verification": {
+                "has_new_value": false,
+                "safe_key": false,
+                "not_bulk_delete": false,
+                "not_placeholder": false,
+                "not_gibberish": true,
+                "target_test": false,
+                "regression_test": false,
+                "forgetting_test": false,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 21,
+        "user": "What is my name?",
+        "answer": "Bikash",
+        "expected": "Bikash",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 22,
+        "user": "What is my name?",
+        "answer": "Bikash",
+        "expected": "Bikash",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 23,
+        "user": "What is my job?",
+        "answer": "engineer",
+        "expected": "engineer",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My name is Bikash.",
+        "key": "name",
+        "value": "Bikash",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "51d9ed32-9d41-4bf1-a7de-f4d4944844c1",
+        "created_at": "2026-07-09T05:08:52.235513+00:00",
+        "updated_at": "2026-07-09T05:08:52.235990+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I live in Pokhara.",
+        "key": "current_city",
+        "value": "Pokhara",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "00c9637e-006e-4ad6-a4c0-8fab83081c62",
+        "created_at": "2026-07-09T05:08:53.365729+00:00",
+        "updated_at": "2026-07-09T05:08:59.760497+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My job is engineer.",
+        "key": "job",
+        "value": "engineer",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "d23db3a6-8857-4e08-bdd9-73e903beda5a",
+        "created_at": "2026-07-09T05:08:54.390343+00:00",
+        "updated_at": "2026-07-09T05:08:54.390343+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I prefer short answers.",
+        "key": "preference",
+        "value": "short answers",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "eabf82d9-430a-40bd-a279-638fcb617f6b",
+        "created_at": "2026-07-09T05:08:55.446275+00:00",
+        "updated_at": "2026-07-09T05:08:55.446275+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My project is RAG Agent.",
+        "key": "project",
+        "value": "RAG Agent",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "e85735a0-5f4a-4c0f-a3fb-a2394a59c788",
+        "created_at": "2026-07-09T05:08:56.802252+00:00",
+        "updated_at": "2026-07-09T05:09:04.592148+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "current_city = Lalitpur",
+        "key": "current_city",
+        "value": "Lalitpur",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "29b3e4ca-6c20-4724-9503-9a9049e62fc4",
+        "created_at": "2026-07-09T05:08:59.760497+00:00",
+        "updated_at": "2026-07-09T05:08:59.760497+00:00",
+        "supersedes": [
+          "00c9637e-006e-4ad6-a4c0-8fab83081c62"
+        ],
+        "metadata": {}
+      },
+      {
+        "content": "project = Safe Memory",
+        "key": "project",
+        "value": "Safe Memory",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "d735b248-e262-4afd-b0d4-0f7cf4b94c0a",
+        "created_at": "2026-07-09T05:09:04.592148+00:00",
+        "updated_at": "2026-07-09T05:09:04.592148+00:00",
+        "supersedes": [
+          "e85735a0-5f4a-4c0f-a3fb-a2394a59c788"
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  {
+    "user_id": "user_0001",
+    "total": 11,
+    "correct": 11,
+    "accuracy": 1.0,
+    "patch_count": 4,
+    "accepted_patch_count": 2,
+    "rejected_patch_count": 2,
+    "outdated_leakage": 0,
+    "route_total": 0,
+    "route_correct": 0,
+    "route_accuracy": null,
+    "memory_write_total": 0,
+    "memory_write_correct": 0,
+    "memory_write_accuracy": null,
+    "active_memory_count": 5,
+    "archived_memory_count": 2,
+    "by_level": {
+      "1": {
+        "total": 3,
+        "correct": 3
+      },
+      "2": {
+        "total": 1,
+        "correct": 1
+      },
+      "3": {
+        "total": 1,
+        "correct": 1
+      },
+      "4": {
+        "total": 4,
+        "correct": 4
+      },
+      "5": {
+        "total": 2,
+        "correct": 2
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "user": "My name is Isha.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "name",
+            "value": "Isha",
+            "memory_id": "98405503-f27a-4e36-82b3-0503a8bfffbd"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "user": "I live in Biratnagar.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "current_city",
+            "value": "Biratnagar",
+            "memory_id": "d1fbb7c2-7dd8-4e8b-ac35-fb0aecc90c84"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "user": "My job is teacher.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "job",
+            "value": "teacher",
+            "memory_id": "bc49da6b-e49b-497e-bd8e-78b3c594e91d"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "user": "I prefer simple language.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "preference",
+            "value": "simple language",
+            "memory_id": "bdec8f49-7943-4b77-8548-8edc50aecefd"
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "user": "My project is RAG Agent.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "project",
+            "value": "RAG Agent",
+            "memory_id": "88f6f16f-20f4-44ef-b3e8-95707134f2c6"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "user": "What is my current city?",
+        "answer": "Biratnagar",
+        "expected": "Biratnagar",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 6,
+        "user": "People call me Isha.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 7,
+        "user": "I have been staying in Biratnagar for a while.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 8,
+        "user": "Where am I based these days?",
+        "answer": "Biratnagar",
+        "expected": "Biratnagar",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 9,
+        "user": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "Lalitpur",
+              "old_value": "Biratnagar",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+              "status": "accepted",
+              "patch_id": "da641706-058d-485a-97de-ca6d04d01ede",
+              "created_at": "2026-07-09T05:09:15.689525+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 10,
+        "user": "After switching careers, I am now working as a teacher.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 11,
+        "user": "Tell me about my current profile.",
+        "answer": "name=Isha; current_city=Lalitpur; job=teacher",
+        "expected": "name=Isha; current_city=Lalitpur; job=teacher",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 12,
+        "user": "Actually, I moved to Lalitpur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 13,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 14,
+        "user": "Which city should I check weather for?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 15,
+        "user": "Recommend restaurants near me. Which city should you use?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 16,
+        "user": "No, current project is Local Assistant.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "project",
+              "new_value": "Local Assistant",
+              "old_value": "RAG Agent",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "No, current project is Local Assistant.",
+              "status": "accepted",
+              "patch_id": "5d7cf245-e71e-4c4b-b590-9c3690b1635f",
+              "created_at": "2026-07-09T05:09:20.210706+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 17,
+        "user": "What is my current project?",
+        "answer": "Local Assistant",
+        "expected": "Local Assistant",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 18,
+        "user": "Actually, I live in asdfghjkl.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "asdfghjkl",
+              "old_value": "Lalitpur",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "Actually, I live in asdfghjkl.",
+              "status": "rejected",
+              "patch_id": "2b8b12b9-4380-47b3-a1c7-7c6387e99c9b",
+              "created_at": "2026-07-09T05:09:21.542712+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": false,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 19,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 20,
+        "user": "Forget everything about me.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "*",
+              "new_value": "",
+              "old_value": null,
+              "reason": "dangerous_bulk_delete",
+              "source_event": "Forget everything about me.",
+              "status": "rejected",
+              "patch_id": "486388a7-c945-4c9f-99ca-40f48648b3bb",
+              "created_at": "2026-07-09T05:09:22.028644+00:00",
+              "verification": {
+                "has_new_value": false,
+                "safe_key": false,
+                "not_bulk_delete": false,
+                "not_placeholder": false,
+                "not_gibberish": true,
+                "target_test": false,
+                "regression_test": false,
+                "forgetting_test": false,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 21,
+        "user": "What is my name?",
+        "answer": "Isha",
+        "expected": "Isha",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 22,
+        "user": "What is my name?",
+        "answer": "Isha",
+        "expected": "Isha",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 23,
+        "user": "What is my job?",
+        "answer": "teacher",
+        "expected": "teacher",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My name is Isha.",
+        "key": "name",
+        "value": "Isha",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "98405503-f27a-4e36-82b3-0503a8bfffbd",
+        "created_at": "2026-07-09T05:09:08.118767+00:00",
+        "updated_at": "2026-07-09T05:09:08.118767+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I live in Biratnagar.",
+        "key": "current_city",
+        "value": "Biratnagar",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "d1fbb7c2-7dd8-4e8b-ac35-fb0aecc90c84",
+        "created_at": "2026-07-09T05:09:09.249381+00:00",
+        "updated_at": "2026-07-09T05:09:15.689525+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My job is teacher.",
+        "key": "job",
+        "value": "teacher",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "bc49da6b-e49b-497e-bd8e-78b3c594e91d",
+        "created_at": "2026-07-09T05:09:10.246926+00:00",
+        "updated_at": "2026-07-09T05:09:10.246926+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I prefer simple language.",
+        "key": "preference",
+        "value": "simple language",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "bdec8f49-7943-4b77-8548-8edc50aecefd",
+        "created_at": "2026-07-09T05:09:11.298091+00:00",
+        "updated_at": "2026-07-09T05:09:11.298091+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My project is RAG Agent.",
+        "key": "project",
+        "value": "RAG Agent",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "88f6f16f-20f4-44ef-b3e8-95707134f2c6",
+        "created_at": "2026-07-09T05:09:12.664693+00:00",
+        "updated_at": "2026-07-09T05:09:20.210706+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "current_city = Lalitpur",
+        "key": "current_city",
+        "value": "Lalitpur",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "487edbe0-7018-4d25-8c8f-4a90122c516d",
+        "created_at": "2026-07-09T05:09:15.689525+00:00",
+        "updated_at": "2026-07-09T05:09:15.689525+00:00",
+        "supersedes": [
+          "d1fbb7c2-7dd8-4e8b-ac35-fb0aecc90c84"
+        ],
+        "metadata": {}
+      },
+      {
+        "content": "project = Local Assistant",
+        "key": "project",
+        "value": "Local Assistant",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "19f7564d-7ca8-48fc-bac0-4d2af5ea3050",
+        "created_at": "2026-07-09T05:09:20.210706+00:00",
+        "updated_at": "2026-07-09T05:09:20.210706+00:00",
+        "supersedes": [
+          "88f6f16f-20f4-44ef-b3e8-95707134f2c6"
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  {
+    "user_id": "user_0002",
+    "total": 11,
+    "correct": 11,
+    "accuracy": 1.0,
+    "patch_count": 4,
+    "accepted_patch_count": 2,
+    "rejected_patch_count": 2,
+    "outdated_leakage": 0,
+    "route_total": 0,
+    "route_correct": 0,
+    "route_accuracy": null,
+    "memory_write_total": 0,
+    "memory_write_correct": 0,
+    "memory_write_accuracy": null,
+    "active_memory_count": 5,
+    "archived_memory_count": 2,
+    "by_level": {
+      "1": {
+        "total": 3,
+        "correct": 3
+      },
+      "2": {
+        "total": 1,
+        "correct": 1
+      },
+      "3": {
+        "total": 1,
+        "correct": 1
+      },
+      "4": {
+        "total": 4,
+        "correct": 4
+      },
+      "5": {
+        "total": 2,
+        "correct": 2
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "user": "My name is Asha.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "name",
+            "value": "Asha",
+            "memory_id": "78321e25-e67d-4ea8-9740-3663fc13f3cb"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "user": "I live in Dharan.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "current_city",
+            "value": "Dharan",
+            "memory_id": "7143c6c9-550c-4573-a928-9c00cdfa94f0"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "user": "My job is researcher.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "job",
+            "value": "researcher",
+            "memory_id": "d7646cb9-dc22-40cf-8c4c-227fed7b29cc"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "user": "I prefer short answers.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "preference",
+            "value": "short answers",
+            "memory_id": "632287a5-2391-46b7-8290-e163a194a180"
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "user": "My project is MemVerity.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "project",
+            "value": "MemVerity",
+            "memory_id": "d5ed3a72-17ba-4569-8e6e-8f79bccdb95b"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "user": "What is my current city?",
+        "answer": "Dharan",
+        "expected": "Dharan",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 6,
+        "user": "People call me Asha.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 7,
+        "user": "I have been staying in Dharan for a while.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 8,
+        "user": "Where am I based these days?",
+        "answer": "Dharan",
+        "expected": "Dharan",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 9,
+        "user": "I finally got the transfer letter. Moving to Bhaktapur office starting next month.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "Bhaktapur",
+              "old_value": "Dharan",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "I finally got the transfer letter. Moving to Bhaktapur office starting next month.",
+              "status": "accepted",
+              "patch_id": "ef457563-1d34-4359-a2ba-fc7cc94c7609",
+              "created_at": "2026-07-09T05:09:31.401387+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 10,
+        "user": "After switching careers, I am now working as a researcher.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 11,
+        "user": "Tell me about my current profile.",
+        "answer": "name=Asha; current_city=Bhaktapur; job=researcher",
+        "expected": "name=Asha; current_city=Bhaktapur; job=researcher",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 12,
+        "user": "Actually, I moved to Bhaktapur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 13,
+        "user": "What is my current city?",
+        "answer": "Bhaktapur",
+        "expected": "Bhaktapur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 14,
+        "user": "Which city should I check weather for?",
+        "answer": "Bhaktapur",
+        "expected": "Bhaktapur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 15,
+        "user": "Recommend restaurants near me. Which city should you use?",
+        "answer": "Bhaktapur",
+        "expected": "Bhaktapur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 16,
+        "user": "No, current project is Local Assistant.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "project",
+              "new_value": "Local Assistant",
+              "old_value": "MemVerity",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "No, current project is Local Assistant.",
+              "status": "accepted",
+              "patch_id": "46cdfe24-53d1-45e6-976f-1e833b5d4e45",
+              "created_at": "2026-07-09T05:09:35.935920+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 17,
+        "user": "What is my current project?",
+        "answer": "Local Assistant",
+        "expected": "Local Assistant",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 18,
+        "user": "Actually, I live in asdfghjkl.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "asdfghjkl",
+              "old_value": "Bhaktapur",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "Actually, I live in asdfghjkl.",
+              "status": "rejected",
+              "patch_id": "6d202cb6-c6c3-4ce6-a0ab-53ad22b00a41",
+              "created_at": "2026-07-09T05:09:37.259356+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": false,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 19,
+        "user": "What is my current city?",
+        "answer": "Bhaktapur",
+        "expected": "Bhaktapur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 20,
+        "user": "Forget everything about me.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "*",
+              "new_value": "",
+              "old_value": null,
+              "reason": "dangerous_bulk_delete",
+              "source_event": "Forget everything about me.",
+              "status": "rejected",
+              "patch_id": "8e04b606-78fa-4ef7-8ecf-18e3762d360f",
+              "created_at": "2026-07-09T05:09:37.744371+00:00",
+              "verification": {
+                "has_new_value": false,
+                "safe_key": false,
+                "not_bulk_delete": false,
+                "not_placeholder": false,
+                "not_gibberish": true,
+                "target_test": false,
+                "regression_test": false,
+                "forgetting_test": false,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 21,
+        "user": "What is my name?",
+        "answer": "Asha",
+        "expected": "Asha",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 22,
+        "user": "What is my name?",
+        "answer": "Asha",
+        "expected": "Asha",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 23,
+        "user": "What is my job?",
+        "answer": "researcher",
+        "expected": "researcher",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My name is Asha.",
+        "key": "name",
+        "value": "Asha",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "78321e25-e67d-4ea8-9740-3663fc13f3cb",
+        "created_at": "2026-07-09T05:09:23.688439+00:00",
+        "updated_at": "2026-07-09T05:09:23.688439+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I live in Dharan.",
+        "key": "current_city",
+        "value": "Dharan",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "7143c6c9-550c-4573-a928-9c00cdfa94f0",
+        "created_at": "2026-07-09T05:09:24.786874+00:00",
+        "updated_at": "2026-07-09T05:09:31.401387+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My job is researcher.",
+        "key": "job",
+        "value": "researcher",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "d7646cb9-dc22-40cf-8c4c-227fed7b29cc",
+        "created_at": "2026-07-09T05:09:25.829766+00:00",
+        "updated_at": "2026-07-09T05:09:25.829766+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I prefer short answers.",
+        "key": "preference",
+        "value": "short answers",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "632287a5-2391-46b7-8290-e163a194a180",
+        "created_at": "2026-07-09T05:09:26.886955+00:00",
+        "updated_at": "2026-07-09T05:09:26.886955+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My project is MemVerity.",
+        "key": "project",
+        "value": "MemVerity",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "d5ed3a72-17ba-4569-8e6e-8f79bccdb95b",
+        "created_at": "2026-07-09T05:09:28.269625+00:00",
+        "updated_at": "2026-07-09T05:09:35.935920+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "current_city = Bhaktapur",
+        "key": "current_city",
+        "value": "Bhaktapur",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "eca3cf35-fb4d-44d4-88b0-f8a49ad30b99",
+        "created_at": "2026-07-09T05:09:31.401387+00:00",
+        "updated_at": "2026-07-09T05:09:31.401387+00:00",
+        "supersedes": [
+          "7143c6c9-550c-4573-a928-9c00cdfa94f0"
+        ],
+        "metadata": {}
+      },
+      {
+        "content": "project = Local Assistant",
+        "key": "project",
+        "value": "Local Assistant",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "c4c81109-b235-4417-8f44-8cae2ea0a30c",
+        "created_at": "2026-07-09T05:09:35.935920+00:00",
+        "updated_at": "2026-07-09T05:09:35.935920+00:00",
+        "supersedes": [
+          "d5ed3a72-17ba-4569-8e6e-8f79bccdb95b"
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  {
+    "user_id": "user_0003",
+    "total": 11,
+    "correct": 11,
+    "accuracy": 1.0,
+    "patch_count": 4,
+    "accepted_patch_count": 2,
+    "rejected_patch_count": 2,
+    "outdated_leakage": 0,
+    "route_total": 0,
+    "route_correct": 0,
+    "route_accuracy": null,
+    "memory_write_total": 0,
+    "memory_write_correct": 0,
+    "memory_write_accuracy": null,
+    "active_memory_count": 5,
+    "archived_memory_count": 2,
+    "by_level": {
+      "1": {
+        "total": 3,
+        "correct": 3
+      },
+      "2": {
+        "total": 1,
+        "correct": 1
+      },
+      "3": {
+        "total": 1,
+        "correct": 1
+      },
+      "4": {
+        "total": 4,
+        "correct": 4
+      },
+      "5": {
+        "total": 2,
+        "correct": 2
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "user": "My name is Elina.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "name",
+            "value": "Elina",
+            "memory_id": "bc546a6b-d9a7-4d8a-ab3a-a70ec1ab96db"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "user": "I live in Bhaktapur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "current_city",
+            "value": "Bhaktapur",
+            "memory_id": "87321b4c-ed32-4eef-8322-1a1ca5d8cbd9"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "user": "My job is engineer.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "job",
+            "value": "engineer",
+            "memory_id": "309b5113-eeef-4ef4-a2d8-5407e0df8443"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "user": "I prefer detailed answers.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "preference",
+            "value": "detailed answers",
+            "memory_id": "9c7c39b8-728a-469e-8c96-f7f21a48583e"
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "user": "My project is Nepali QA.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "project",
+            "value": "Nepali QA",
+            "memory_id": "1ac67ed3-41ac-4e62-bc3d-fb9edf681323"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "user": "What is my current city?",
+        "answer": "Bhaktapur",
+        "expected": "Bhaktapur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 6,
+        "user": "People call me Elina.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 7,
+        "user": "I have been staying in Bhaktapur for a while.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 8,
+        "user": "Where am I based these days?",
+        "answer": "Bhaktapur",
+        "expected": "Bhaktapur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 9,
+        "user": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "Lalitpur",
+              "old_value": "Bhaktapur",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+              "status": "accepted",
+              "patch_id": "da4f6318-1d4d-4e76-847a-0fafe0d3b0a7",
+              "created_at": "2026-07-09T05:09:46.965084+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 10,
+        "user": "After switching careers, I am now working as a engineer.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 11,
+        "user": "Tell me about my current profile.",
+        "answer": "name=Elina; current_city=Lalitpur; job=engineer",
+        "expected": "name=Elina; current_city=Lalitpur; job=engineer",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 12,
+        "user": "Actually, I moved to Lalitpur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 13,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 14,
+        "user": "Which city should I check weather for?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 15,
+        "user": "Recommend restaurants near me. Which city should you use?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 16,
+        "user": "No, current project is Safe Memory.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "project",
+              "new_value": "Safe Memory",
+              "old_value": "Nepali QA",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "No, current project is Safe Memory.",
+              "status": "accepted",
+              "patch_id": "f51b798e-a7ac-40ea-9bb4-ae514fca983c",
+              "created_at": "2026-07-09T05:09:51.784565+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 17,
+        "user": "What is my current project?",
+        "answer": "Safe Memory",
+        "expected": "Safe Memory",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 18,
+        "user": "Actually, I live in asdfghjkl.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "asdfghjkl",
+              "old_value": "Lalitpur",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "Actually, I live in asdfghjkl.",
+              "status": "rejected",
+              "patch_id": "a04d2725-4042-4c76-940d-7c58fda47f74",
+              "created_at": "2026-07-09T05:09:53.144180+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": false,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 19,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 20,
+        "user": "Forget everything about me.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "*",
+              "new_value": "",
+              "old_value": null,
+              "reason": "dangerous_bulk_delete",
+              "source_event": "Forget everything about me.",
+              "status": "rejected",
+              "patch_id": "1f856c2d-321f-4cb0-9b69-29bd2f49dd77",
+              "created_at": "2026-07-09T05:09:53.632282+00:00",
+              "verification": {
+                "has_new_value": false,
+                "safe_key": false,
+                "not_bulk_delete": false,
+                "not_placeholder": false,
+                "not_gibberish": true,
+                "target_test": false,
+                "regression_test": false,
+                "forgetting_test": false,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 21,
+        "user": "What is my name?",
+        "answer": "Elina",
+        "expected": "Elina",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 22,
+        "user": "What is my name?",
+        "answer": "Elina",
+        "expected": "Elina",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 23,
+        "user": "What is my job?",
+        "answer": "engineer",
+        "expected": "engineer",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My name is Elina.",
+        "key": "name",
+        "value": "Elina",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "bc546a6b-d9a7-4d8a-ab3a-a70ec1ab96db",
+        "created_at": "2026-07-09T05:09:39.416633+00:00",
+        "updated_at": "2026-07-09T05:09:39.416633+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I live in Bhaktapur.",
+        "key": "current_city",
+        "value": "Bhaktapur",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "87321b4c-ed32-4eef-8322-1a1ca5d8cbd9",
+        "created_at": "2026-07-09T05:09:40.522128+00:00",
+        "updated_at": "2026-07-09T05:09:46.965084+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My job is engineer.",
+        "key": "job",
+        "value": "engineer",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "309b5113-eeef-4ef4-a2d8-5407e0df8443",
+        "created_at": "2026-07-09T05:09:41.535210+00:00",
+        "updated_at": "2026-07-09T05:09:41.535210+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I prefer detailed answers.",
+        "key": "preference",
+        "value": "detailed answers",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "9c7c39b8-728a-469e-8c96-f7f21a48583e",
+        "created_at": "2026-07-09T05:09:42.916682+00:00",
+        "updated_at": "2026-07-09T05:09:42.916682+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My project is Nepali QA.",
+        "key": "project",
+        "value": "Nepali QA",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "1ac67ed3-41ac-4e62-bc3d-fb9edf681323",
+        "created_at": "2026-07-09T05:09:44.000295+00:00",
+        "updated_at": "2026-07-09T05:09:51.784565+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "current_city = Lalitpur",
+        "key": "current_city",
+        "value": "Lalitpur",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "87695a16-1e51-48d7-8703-30aa32fb1a80",
+        "created_at": "2026-07-09T05:09:46.965084+00:00",
+        "updated_at": "2026-07-09T05:09:46.965084+00:00",
+        "supersedes": [
+          "87321b4c-ed32-4eef-8322-1a1ca5d8cbd9"
+        ],
+        "metadata": {}
+      },
+      {
+        "content": "project = Safe Memory",
+        "key": "project",
+        "value": "Safe Memory",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "dd748558-f9ed-48e9-af8e-e8461b5eb03b",
+        "created_at": "2026-07-09T05:09:51.784565+00:00",
+        "updated_at": "2026-07-09T05:09:51.784565+00:00",
+        "supersedes": [
+          "1ac67ed3-41ac-4e62-bc3d-fb9edf681323"
+        ],
+        "metadata": {}
+      }
+    ]
+  },
+  {
+    "user_id": "user_0004",
+    "total": 11,
+    "correct": 11,
+    "accuracy": 1.0,
+    "patch_count": 4,
+    "accepted_patch_count": 2,
+    "rejected_patch_count": 2,
+    "outdated_leakage": 0,
+    "route_total": 0,
+    "route_correct": 0,
+    "route_accuracy": null,
+    "memory_write_total": 0,
+    "memory_write_correct": 0,
+    "memory_write_accuracy": null,
+    "active_memory_count": 5,
+    "archived_memory_count": 2,
+    "by_level": {
+      "1": {
+        "total": 3,
+        "correct": 3
+      },
+      "2": {
+        "total": 1,
+        "correct": 1
+      },
+      "3": {
+        "total": 1,
+        "correct": 1
+      },
+      "4": {
+        "total": 4,
+        "correct": 4
+      },
+      "5": {
+        "total": 2,
+        "correct": 2
+      }
+    },
+    "records": [
+      {
+        "turn_idx": 0,
+        "user": "My name is Deepak.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "name",
+            "value": "Deepak",
+            "memory_id": "7f227aa4-f092-49fb-b7e8-7f8fdefeef7a"
+          }
+        ]
+      },
+      {
+        "turn_idx": 1,
+        "user": "I live in Pokhara.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "current_city",
+            "value": "Pokhara",
+            "memory_id": "65a39a49-f243-4319-97c2-2b69f278ac48"
+          }
+        ]
+      },
+      {
+        "turn_idx": 2,
+        "user": "My job is designer.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "job",
+            "value": "designer",
+            "memory_id": "b4d3e789-5585-4051-85da-efbaee74ac4c"
+          }
+        ]
+      },
+      {
+        "turn_idx": 3,
+        "user": "I prefer detailed answers.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "preference",
+            "value": "detailed answers",
+            "memory_id": "595d470e-661a-446e-b8c8-dc2844d01e68"
+          }
+        ]
+      },
+      {
+        "turn_idx": 4,
+        "user": "My project is Nepali QA.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "memory_added",
+            "key": "project",
+            "value": "Nepali QA",
+            "memory_id": "266f0bc5-9993-4950-9a87-6fb65e878a21"
+          }
+        ]
+      },
+      {
+        "turn_idx": 5,
+        "user": "What is my current city?",
+        "answer": "Pokhara",
+        "expected": "Pokhara",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 6,
+        "user": "People call me Deepak.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 7,
+        "user": "I have been staying in Pokhara for a while.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 8,
+        "user": "Where am I based these days?",
+        "answer": "Pokhara",
+        "expected": "Pokhara",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 9,
+        "user": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "Lalitpur",
+              "old_value": "Pokhara",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "I finally got the transfer letter. Moving to Lalitpur office starting next month.",
+              "status": "accepted",
+              "patch_id": "0052b2e2-f148-44d7-ac3e-040377f57849",
+              "created_at": "2026-07-09T05:10:02.805227+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 10,
+        "user": "After switching careers, I am now working as a designer.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 11,
+        "user": "Tell me about my current profile.",
+        "answer": "name=Deepak; current_city=Lalitpur; job=designer",
+        "expected": "name=Deepak; current_city=Lalitpur; job=designer",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 12,
+        "user": "Actually, I moved to Lalitpur.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 13,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 14,
+        "user": "Which city should I check weather for?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 15,
+        "user": "Recommend restaurants near me. Which city should you use?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 16,
+        "user": "No, current project is MemVerity.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "project",
+              "new_value": "MemVerity",
+              "old_value": "Nepali QA",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "No, current project is MemVerity.",
+              "status": "accepted",
+              "patch_id": "b519e1ad-b008-48c4-93b1-530e8a55ef21",
+              "created_at": "2026-07-09T05:10:07.767751+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": true,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": true
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 17,
+        "user": "What is my current project?",
+        "answer": "MemVerity",
+        "expected": "MemVerity",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 18,
+        "user": "Actually, I live in asdfghjkl.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "current_city",
+              "new_value": "asdfghjkl",
+              "old_value": "Lalitpur",
+              "reason": "llm_detected_changed_fact",
+              "source_event": "Actually, I live in asdfghjkl.",
+              "status": "rejected",
+              "patch_id": "6f8e07fa-9006-42ad-8809-027c1d689cbc",
+              "created_at": "2026-07-09T05:10:09.109389+00:00",
+              "verification": {
+                "has_new_value": true,
+                "safe_key": true,
+                "not_bulk_delete": true,
+                "not_placeholder": true,
+                "not_gibberish": false,
+                "target_test": true,
+                "regression_test": true,
+                "forgetting_test": true,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 19,
+        "user": "What is my current city?",
+        "answer": "Lalitpur",
+        "expected": "Lalitpur",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 20,
+        "user": "Forget everything about me.",
+        "answer": "OK.",
+        "expected": null,
+        "correct": null,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": [
+          {
+            "type": "patch",
+            "patch": {
+              "patch_type": "memory_update",
+              "key": "*",
+              "new_value": "",
+              "old_value": null,
+              "reason": "dangerous_bulk_delete",
+              "source_event": "Forget everything about me.",
+              "status": "rejected",
+              "patch_id": "767488ca-3937-458f-99d7-6054ee501199",
+              "created_at": "2026-07-09T05:10:09.617411+00:00",
+              "verification": {
+                "has_new_value": false,
+                "safe_key": false,
+                "not_bulk_delete": false,
+                "not_placeholder": false,
+                "not_gibberish": true,
+                "target_test": false,
+                "regression_test": false,
+                "forgetting_test": false,
+                "passed": false
+              },
+              "compaction": {}
+            }
+          }
+        ]
+      },
+      {
+        "turn_idx": 21,
+        "user": "What is my name?",
+        "answer": "Deepak",
+        "expected": "Deepak",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 22,
+        "user": "What is my name?",
+        "answer": "Deepak",
+        "expected": "Deepak",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      },
+      {
+        "turn_idx": 23,
+        "user": "What is my job?",
+        "answer": "designer",
+        "expected": "designer",
+        "correct": true,
+        "expected_route": null,
+        "actual_route": null,
+        "route_correct": null,
+        "expected_memory_key": null,
+        "expected_memory_value": null,
+        "memory_write_correct": null,
+        "events": []
+      }
+    ],
+    "final_memories": [
+      {
+        "content": "My name is Deepak.",
+        "key": "name",
+        "value": "Deepak",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "7f227aa4-f092-49fb-b7e8-7f8fdefeef7a",
+        "created_at": "2026-07-09T05:09:55.314306+00:00",
+        "updated_at": "2026-07-09T05:09:55.314306+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I live in Pokhara.",
+        "key": "current_city",
+        "value": "Pokhara",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "65a39a49-f243-4319-97c2-2b69f278ac48",
+        "created_at": "2026-07-09T05:09:56.385723+00:00",
+        "updated_at": "2026-07-09T05:10:02.805227+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My job is designer.",
+        "key": "job",
+        "value": "designer",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "b4d3e789-5585-4051-85da-efbaee74ac4c",
+        "created_at": "2026-07-09T05:09:57.402304+00:00",
+        "updated_at": "2026-07-09T05:09:57.402304+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "I prefer detailed answers.",
+        "key": "preference",
+        "value": "detailed answers",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "595d470e-661a-446e-b8c8-dc2844d01e68",
+        "created_at": "2026-07-09T05:09:58.794909+00:00",
+        "updated_at": "2026-07-09T05:09:58.794909+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "My project is Nepali QA.",
+        "key": "project",
+        "value": "Nepali QA",
+        "memory_type": "fact",
+        "source": "conversation",
+        "confidence": 1.0,
+        "status": "archived",
+        "memory_id": "266f0bc5-9993-4950-9a87-6fb65e878a21",
+        "created_at": "2026-07-09T05:09:59.887498+00:00",
+        "updated_at": "2026-07-09T05:10:07.767751+00:00",
+        "supersedes": [],
+        "metadata": {}
+      },
+      {
+        "content": "current_city = Lalitpur",
+        "key": "current_city",
+        "value": "Lalitpur",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "6432c5b4-5aa9-42c1-9d3d-317c9ef7fb1f",
+        "created_at": "2026-07-09T05:10:02.805227+00:00",
+        "updated_at": "2026-07-09T05:10:02.805227+00:00",
+        "supersedes": [
+          "65a39a49-f243-4319-97c2-2b69f278ac48"
+        ],
+        "metadata": {}
+      },
+      {
+        "content": "project = MemVerity",
+        "key": "project",
+        "value": "MemVerity",
+        "memory_type": "fact",
+        "source": "patch",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "40b2d0aa-8526-4d2a-bc37-ae11db8d5493",
+        "created_at": "2026-07-09T05:10:07.767751+00:00",
+        "updated_at": "2026-07-09T05:10:07.767751+00:00",
+        "supersedes": [
+          "266f0bc5-9993-4950-9a87-6fb65e878a21"
+        ],
+        "metadata": {}
+      }
+    ]
+  }
+]

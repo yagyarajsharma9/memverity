@@ -10,8 +10,8 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.llm_backend import LLMAnalyzer
-from memorypatch_lm.schema import MemoryStatus
+from memverity.llm_backend import LLMAnalyzer
+from memverity.schema import MemoryStatus
 from scripts.run_benchmark import build_agent, build_llm_analyzer
 
 

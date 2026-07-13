@@ -7,28 +7,28 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.agent import (
+from memverity.agent import (
     FullContextAgent,
-    LLMMemoryPatchAgent,
-    MemoryPatchAgent,
+    LLMMemVerityAgent,
+    MemVerityAgent,
     NoMemoryAgent,
-    OpenWorldMemoryPatchAgent,
+    OpenWorldMemVerityAgent,
     SimpleMemoryAgent,
     VectorMemoryAgent,
 )
-from memorypatch_lm.baselines import DCRBaselineAgent
-from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
-from memorypatch_lm.openai_backend import OpenAIBackend
-from memorypatch_lm.schema import MemoryStatus
+from memverity.baselines import DCRBaselineAgent
+from memverity.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
+from memverity.openai_backend import OpenAIBackend
+from memverity.schema import MemoryStatus
 
 
 AGENTS = {
     "no_memory": NoMemoryAgent,
     "full_context": FullContextAgent,
     "simple_memory": SimpleMemoryAgent,
-    "memorypatch": MemoryPatchAgent,
-    "llm_memorypatch": LLMMemoryPatchAgent,
-    "open_world_llm": OpenWorldMemoryPatchAgent,
+    "memverity": MemVerityAgent,
+    "llm_memverity": LLMMemVerityAgent,
+    "open_world_llm": OpenWorldMemVerityAgent,
     "vector_memory": VectorMemoryAgent,
     "dcr_baseline": DCRBaselineAgent,
 }
@@ -58,12 +58,12 @@ def build_llm_analyzer(args) -> LLMAnalyzer:
 
 
 def build_agent(system: str, args, analyzer: LLMAnalyzer | None = None):
-    if system in {"llm_memorypatch", "open_world_llm"}:
+    if system in {"llm_memverity", "open_world_llm"}:
         if analyzer is None:
             analyzer = build_llm_analyzer(args)
-        if system == "llm_memorypatch":
-            return LLMMemoryPatchAgent(analyzer)
-        return OpenWorldMemoryPatchAgent(analyzer)
+        if system == "llm_memverity":
+            return LLMMemVerityAgent(analyzer)
+        return OpenWorldMemVerityAgent(analyzer)
     if system == "dcr_baseline":
         return DCRBaselineAgent()
     return AGENTS[system]()
@@ -276,9 +276,9 @@ def run_scenario(agent, scenario: dict) -> dict:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Run MemoryPatch-LM benchmark")
+    parser = argparse.ArgumentParser(description="Run MemVerity benchmark")
     parser.add_argument("--dataset", type=Path, default=Path("data/synthetic_users.jsonl"))
-    parser.add_argument("--system", choices=AGENTS.keys(), default="memorypatch")
+    parser.add_argument("--system", choices=AGENTS.keys(), default="memverity")
     parser.add_argument("--output-dir", type=Path, default=Path("outputs"))
     parser.add_argument("--run-name",
                         help="Optional output filename prefix, useful when running a benchmark matrix.")
@@ -300,7 +300,7 @@ def main() -> None:
     args = parser.parse_args()
 
     scenarios = load_dataset(args.dataset)
-    shared_analyzer = build_llm_analyzer(args) if args.system in {"llm_memorypatch", "open_world_llm"} else None
+    shared_analyzer = build_llm_analyzer(args) if args.system in {"llm_memverity", "open_world_llm"} else None
     results = []
     for scenario in scenarios:
         agent = build_agent(args.system, args, shared_analyzer)

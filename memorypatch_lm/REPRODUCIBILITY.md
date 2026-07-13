@@ -49,7 +49,7 @@ bash scripts/run_task8_compare.sh
 Or run the systems individually with `scripts/run_benchmark.py`. The authoritative
 templated summaries are:
 
-- `outputs/task8/task8_templated_memorypatch_summary.json`;
+- `outputs/task8/task8_templated_memverity_summary.json`;
 - `outputs/task8/task8_templated_simple_memory_summary.json`;
 - `outputs/task8/task8_templated_vector_memory_summary.json`.
 
@@ -61,7 +61,7 @@ Expected answer accuracy/leakage pairs are `1.000/0`, `0.455/150`, and
 ```bash
 python scripts/run_benchmark.py \
   --dataset data/llm_adversarial20.jsonl \
-  --system llm_memorypatch \
+  --system llm_memverity \
   --model-name Qwen/Qwen2.5-1.5B-Instruct \
   --max-new-tokens 128 \
   --local-files-only \
@@ -107,13 +107,6 @@ on and off separately.
 - `outdated_leakage=0` does not imply high answer accuracy.
 - Exact normalized answer scoring may reject semantically equivalent responses.
 
-## Paper
-
-The extended narrative is `PAPER.md`. The anonymous ACL review source is in
-`submission/acl-style/`. GitHub Actions compiles the LaTeX package and uploads
-the generated PDF as a workflow artifact. Before submission, verify four content
-pages, A4 paper size, embedded fonts, anonymity, and the responsible-NLP form.
-
 ## Provenance and integrity
 
 `STATUS.md` is the authoritative result ledger. `HONEST_EVALUATION.md` records
@@ -122,7 +115,7 @@ Historical handoff/specification files are retained for auditability but are not
 the source of current claims.
 
 `ARTIFACTS.sha256` records checksums for the datasets, aggregate result files,
-figures, and paper sources used in the release. Regenerate it after an intentional
+figures, and benchmark evidence used in the release. Regenerate it after an intentional
 artifact change:
 
 ```bash

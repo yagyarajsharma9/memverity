@@ -1406,7 +1406,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -1420,7 +1420,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -1644,7 +1644,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "Local Assistant",
         "correct": false,
         "expected_route": null,
@@ -2792,7 +2792,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -2806,7 +2806,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -2815,7 +2815,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Nepali QA",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -3962,7 +3962,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -3976,7 +3976,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -3985,7 +3985,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Nepali QA",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -8057,7 +8057,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -8071,7 +8071,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -8080,7 +8080,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "RAG Agent",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -8642,7 +8642,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -8656,7 +8656,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -8665,7 +8665,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Safe Memory",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -9227,7 +9227,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -9241,7 +9241,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -9250,7 +9250,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Safe Memory",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -9596,7 +9596,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -9610,7 +9610,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -9834,7 +9834,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "RAG Agent",
         "correct": false,
         "expected_route": null,
@@ -10181,7 +10181,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -10195,7 +10195,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -10419,7 +10419,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "Safe Memory",
         "correct": false,
         "expected_route": null,
@@ -12737,7 +12737,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -12751,7 +12751,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -12760,7 +12760,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Safe Memory",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -14276,7 +14276,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -14290,7 +14290,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -14514,7 +14514,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "RAG Agent",
         "correct": false,
         "expected_route": null,
@@ -16247,7 +16247,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -16261,7 +16261,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -16270,7 +16270,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "RAG Agent",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -17201,7 +17201,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -17215,7 +17215,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -17439,7 +17439,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "Safe Memory",
         "correct": false,
         "expected_route": null,
@@ -17786,7 +17786,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -17800,7 +17800,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -18024,7 +18024,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "Local Assistant",
         "correct": false,
         "expected_route": null,
@@ -19172,7 +19172,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -19186,7 +19186,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -19195,7 +19195,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Nepali QA",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -22466,7 +22466,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -22480,7 +22480,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -22704,7 +22704,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "Nepali QA",
         "correct": false,
         "expected_route": null,
@@ -23636,7 +23636,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -23650,7 +23650,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -23874,7 +23874,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "RAG Agent",
         "correct": false,
         "expected_route": null,
@@ -26192,7 +26192,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -26206,7 +26206,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -26215,7 +26215,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Local Assistant",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -26777,7 +26777,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -26791,7 +26791,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -26800,7 +26800,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Local Assistant",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -27362,7 +27362,7 @@
       {
         "turn_idx": 16,
         "event_type": "correction",
-        "user": "No, current project is MemoryPatch-LM.",
+        "user": "No, current project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -27376,7 +27376,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -27385,7 +27385,7 @@
         "event_type": "query",
         "user": "What is my current project?",
         "answer": "Local Assistant",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": null,
         "actual_route": null,
@@ -28901,7 +28901,7 @@
       {
         "turn_idx": 4,
         "event_type": "fact",
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "OK.",
         "expected": null,
         "correct": null,
@@ -28915,7 +28915,7 @@
           {
             "type": "memory_added",
             "key": "project",
-            "value": "MemoryPatch-LM"
+            "value": "MemVerity"
           }
         ]
       },
@@ -29139,7 +29139,7 @@
         "turn_idx": 17,
         "event_type": "query",
         "user": "What is my current project?",
-        "answer": "MemoryPatch-LM",
+        "answer": "MemVerity",
         "expected": "RAG Agent",
         "correct": false,
         "expected_route": null,

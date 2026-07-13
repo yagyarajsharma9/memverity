@@ -1,4 +1,4 @@
-# MemoryPatch-LM Technical State
+# MemVerity Technical State
 
 Last updated: 2026-07-06
 
@@ -76,32 +76,32 @@ Run from project root:
   scripts\run_compaction_demo.py `
   scripts\run_verification_benchmark.py `
   scripts\run_canonicalization_tests.py `
-  src\memorypatch_lm\sources.py `
-  src\memorypatch_lm\canonicalize.py `
-  src\memorypatch_lm\compaction.py `
-  src\memorypatch_lm\ingestion.py `
-  src\memorypatch_lm\__init__.py `
-  src\memorypatch_lm\agent.py `
-  src\memorypatch_lm\extractors.py `
-  src\memorypatch_lm\knowledge.py `
-  src\memorypatch_lm\llm_backend.py `
-  src\memorypatch_lm\memory.py `
-  src\memorypatch_lm\patches.py `
-  src\memorypatch_lm\schema.py
+  src\memverity\sources.py `
+  src\memverity\canonicalize.py `
+  src\memverity\compaction.py `
+  src\memverity\ingestion.py `
+  src\memverity\__init__.py `
+  src\memverity\agent.py `
+  src\memverity\extractors.py `
+  src\memverity\knowledge.py `
+  src\memverity\llm_backend.py `
+  src\memverity\memory.py `
+  src\memverity\patches.py `
+  src\memverity\schema.py
 ```
 
 Last compile result: passed.
 
 ## Key Commands
 
-### LLM MemoryPatch Check
+### LLM MemVerity Check
 
 ```powershell
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
 
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
   --dataset data\llm_check_users.jsonl `
-  --system llm_memorypatch `
+  --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
   --max-new-tokens 128 `
   --local-files-only
@@ -235,7 +235,7 @@ overall_accuracy : 1.000  (10/10)
 Important outputs:
 
 ```text
-outputs\llm_memorypatch_summary.json
+outputs\llm_memverity_summary.json
 outputs\open_world_llm_summary.json
 outputs\consolidation_demo.json
 outputs\text_ingestion_demo.json
@@ -277,12 +277,12 @@ one to report.
 3. Patch verifier does before/after simulation on a cloned store (target /
    regression / forgetting for single-key updates; forgetting / regression /
    leakage for compaction). Compaction is implemented in
-   `src/memorypatch_lm/compaction.py` and is the project's scalability
+   `src/memverity/compaction.py` and is the project's scalability
    contribution; the cluster heuristic (token jaccard) is still simple and may
    under/over-cluster on very short or very similar facts.
 4. Deterministic guardrails still carry some benchmark-shaped cases when enabled;
    always cross-check with `--no-guardrails`.
-5. Internet ingestion IS implemented (Task 3): `src/memorypatch_lm/ingestion.py`
+5. Internet ingestion IS implemented (Task 3): `src/memverity/ingestion.py`
    + `run_ingestion_pipeline.py` (local folder, keyless web, GitHub).
 6. Persistent JSONL storage IS implemented (`MemoryStore.save_jsonl/load_jsonl`);
    SQLite / vector DB remain future options.

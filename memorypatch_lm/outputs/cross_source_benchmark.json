@@ -14,14 +14,14 @@
       "scenario": "high_trust_vs_weak_rumor",
       "results": [
         {
-          "key": "ai.memorypatch.goal",
+          "key": "ai.memverity.goal",
           "value": "open-world verified permanent memory",
           "expected": "active",
           "got": "active",
           "ok": true
         },
         {
-          "key": "ai.memorypatch.goal",
+          "key": "ai.memverity.goal",
           "value": "toy fixed-prompt demo only",
           "expected": "rejected",
           "got": "rejected",
@@ -29,7 +29,7 @@
         }
       ],
       "active_values": {
-        "ai.memorypatch.goal": "open-world verified permanent memory"
+        "ai.memverity.goal": "open-world verified permanent memory"
       },
       "report_summary": {
         "added": 1,

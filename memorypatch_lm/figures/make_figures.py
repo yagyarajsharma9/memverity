@@ -1,4 +1,4 @@
-"""Generate report figures for MemoryPatch-LM as standalone SVG (no deps).
+"""Generate report figures for MemVerity as standalone SVG (no deps).
 
 Numbers come from PAPER.md reported results:
   - Fig 1: Task 8 (50-user, Levels 1-5) -- verified vs naive memory.
@@ -81,14 +81,14 @@ def panel_grouped(x, y, pw, ph, ptitle, labels, v1, v2, ymax, colors, fmt="{:.3f
 
 # ---- Figure 1: Task 8 ----
 body1 = panel(10, 30, 370, 330, "Answer accuracy (templated)",
-              ["memorypatch", "simple_memory", "vector_memory"],
+              ["memverity", "simple_memory", "vector_memory"],
               [1.000, 0.455, 0.455], 1.0,
               ["#2e7d32", "#c62828", "#ef6c00"])
 body1 += panel(400, 30, 370, 330, "Outdated leakage (stale key resolutions)",
-              ["memorypatch", "simple_memory", "vector_memory"],
+              ["memverity", "simple_memory", "vector_memory"],
               [0, 150, 100], 150,
               ["#2e7d32", "#c62828", "#ef6c00"], fmt="{:.0f}")
-svg1 = make_svg(780, 380, body1, "Figure 1. Verified memorypatch vs naive memory (50-user, Levels 1-5)")
+svg1 = make_svg(780, 380, body1, "Figure 1. Verified memverity vs naive memory (50-user, Levels 1-5)")
 with open(os.path.join(HERE, "fig_task8.svg"), "w") as f:
     f.write(svg1)
 

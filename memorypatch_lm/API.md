@@ -1,12 +1,12 @@
 # API Reference
 
-MemoryPatch-LM is a research prototype; interfaces may change before 1.0.
+MemVerity is a research prototype; interfaces may change before 1.0.
 
 ## Python store API
 
 ```python
 from pathlib import Path
-from memorypatch_lm.memory import MemoryStore
+from memverity.memory import MemoryStore
 
 store = MemoryStore()
 store.upsert_fact("user.current_city", "Kathmandu", "I live in Kathmandu")
@@ -23,8 +23,8 @@ For behaviorally verified corrections, use `PatchManager` rather than calling
 ## Verified patch API
 
 ```python
-from memorypatch_lm.memory import MemoryStore
-from memorypatch_lm.patches import PatchManager
+from memverity.memory import MemoryStore
+from memverity.patches import PatchManager
 
 store = MemoryStore()
 store.upsert_fact("user.current_city", "Pokhara", "I live in Pokhara")
@@ -48,9 +48,9 @@ restores a correction's previous value or reactivates compacted members.
 The plugin wrapper expects an OpenAI-compatible `/v1/chat/completions` endpoint:
 
 ```python
-from memorypatch_lm.plugin import MemoryPatchPlugin
+from memverity.plugin import MemVerityPlugin
 
-plugin = MemoryPatchPlugin(
+plugin = MemVerityPlugin(
     base_url="http://127.0.0.1:8080",
     api_key="none",
     model_name="local-model",
@@ -67,10 +67,10 @@ The wrapper stores memory in-process. It does not automatically persist to disk.
 ## HTTP service
 
 ```bash
-memorypatch-serve \
+memverity-serve \
   --host 127.0.0.1 \
   --port 8765 \
-  --system memorypatch \
+  --system memverity \
   --memory-store data/memory_store.jsonl
 ```
 

@@ -16,8 +16,8 @@ SRC = ROOT / "src"
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.extractors import extract_fact
-from memorypatch_lm.schema import MemoryStatus
+from memverity.extractors import extract_fact
+from memverity.schema import MemoryStatus
 from scripts.run_benchmark import build_agent, build_llm_analyzer
 
 
@@ -36,7 +36,7 @@ class MemoryService:
     def route(self, text: str) -> dict:
         with self.lock:
             result = self.agent.respond(text)
-            if self.system == "memorypatch":
+            if self.system == "memverity":
                 handled_keys = {
                     event.get("key")
                     for event in result.get("events", [])
@@ -129,7 +129,7 @@ class MemoryService:
         }
 
 
-class MemoryPatchHandler(BaseHTTPRequestHandler):
+class MemVerityHandler(BaseHTTPRequestHandler):
     service: MemoryService
 
     def do_GET(self) -> None:
@@ -202,13 +202,13 @@ class MemoryPatchHandler(BaseHTTPRequestHandler):
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Serve MemoryPatch-LM over HTTP")
+    parser = argparse.ArgumentParser(description="Serve MemVerity over HTTP")
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=8079)
     parser.add_argument(
         "--system",
-        choices=("memorypatch", "llm_memorypatch", "open_world_llm"),
-        default="memorypatch",
+        choices=("memverity", "llm_memverity", "open_world_llm"),
+        default="memverity",
     )
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-1.5B-Instruct")
     parser.add_argument("--backend", choices=("transformers", "openai"), default="transformers")
@@ -228,16 +228,16 @@ def main() -> None:
     args = parse_args()
     analyzer = (
         build_llm_analyzer(args)
-        if args.system in {"llm_memorypatch", "open_world_llm"}
+        if args.system in {"llm_memverity", "open_world_llm"}
         else None
     )
     agent = build_agent(args.system, args, analyzer)
     model = args.model_name if analyzer is not None else "rule-based"
     service = MemoryService(agent, args.system, model, args.memory_store)
-    MemoryPatchHandler.service = service
-    server = ThreadingHTTPServer((args.host, args.port), MemoryPatchHandler)
+    MemVerityHandler.service = service
+    server = ThreadingHTTPServer((args.host, args.port), MemVerityHandler)
     print(
-        f"MemoryPatch-LM server on http://{args.host}:{args.port} | "
+        f"MemVerity server on http://{args.host}:{args.port} | "
         f"system={args.system} model={model} | store={args.memory_store}",
         flush=True,
     )

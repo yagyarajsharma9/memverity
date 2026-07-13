@@ -5,9 +5,9 @@
   "all_passed": true,
   "cases": [
     {
-      "raw": "ai.memorypatch.goal",
-      "expected": "ai.memorypatch.goal",
-      "got": "ai.memorypatch.goal",
+      "raw": "ai.memverity.goal",
+      "expected": "ai.memverity.goal",
+      "got": "ai.memverity.goal",
       "ok": true
     },
     {
@@ -17,9 +17,9 @@
       "ok": true
     },
     {
-      "raw": "AI.MemoryPatch.Goal",
-      "expected": "ai.memorypatch.goal",
-      "got": "ai.memorypatch.goal",
+      "raw": "AI.MemVerity.Goal",
+      "expected": "ai.memverity.goal",
+      "got": "ai.memverity.goal",
       "ok": true
     },
     {

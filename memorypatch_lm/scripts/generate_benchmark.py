@@ -7,7 +7,7 @@ from pathlib import Path
 NAMES = ["Asha", "Bikash", "Chandra", "Deepak", "Elina", "Gita", "Hari", "Isha"]
 CITIES = ["Pokhara", "Kathmandu", "Lalitpur", "Bhaktapur", "Biratnagar", "Dharan"]
 JOBS = ["teacher", "engineer", "student", "designer", "researcher", "developer"]
-PROJECTS = ["MemoryPatch-LM", "RAG Agent", "Nepali QA", "Local Assistant", "Safe Memory"]
+PROJECTS = ["MemVerity", "RAG Agent", "Nepali QA", "Local Assistant", "Safe Memory"]
 PREFERENCES = ["short answers", "detailed answers", "simple language", "technical detail"]
 
 
@@ -450,7 +450,7 @@ def make_user(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate synthetic MemoryPatch-LM benchmark")
+    parser = argparse.ArgumentParser(description="Generate synthetic MemVerity benchmark")
     parser.add_argument("--users", type=int, default=50)
     parser.add_argument("--levels", type=int, default=5, choices=[1, 2, 3, 4, 5, 6],
                         help="Maximum benchmark difficulty level to include")

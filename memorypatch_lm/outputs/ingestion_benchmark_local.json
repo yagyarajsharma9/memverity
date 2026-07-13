@@ -22,7 +22,7 @@
       },
       {
         "action": "add_accepted",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "value": "open-world verified permanent memory controller for small LLM agents"
       },
       {
@@ -53,7 +53,7 @@
       {
         "action": "pending",
         "key": "weak.attribute.name",
-        "value": "MemoryPatch-LM"
+        "value": "MemVerity"
       },
       {
         "action": "pending",
@@ -65,7 +65,7 @@
   "active_memory": [
     {
       "content": "project goal is an open-world verified permanent memory controller for small LLM agents",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "open-world verified permanent memory controller for small LLM agents",
       "memory_type": "knowledge",
       "source": "goal_spec",
@@ -76,13 +76,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\goal_spec.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
         "source_type": "project_spec",
         "observed_at": "2026-07-12T13:58:05.552965+00:00",
         "sources": [
           {
             "source_name": "goal_spec",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\goal_spec.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
             "source_type": "project_spec",
             "observed_at": "2026-07-12T13:58:05.552965+00:00",
             "confidence": 0.75
@@ -112,13 +112,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\goal_spec.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
         "source_type": "project_spec",
         "observed_at": "2026-07-12T13:58:10.314341+00:00",
         "sources": [
           {
             "source_name": "goal_spec",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\goal_spec.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
             "source_type": "project_spec",
             "observed_at": "2026-07-12T13:58:10.314341+00:00",
             "confidence": 0.95
@@ -136,7 +136,7 @@
       }
     },
     {
-      "content": "The corrected project specification states the MemoryPatch-LM release version is 1.0.",
+      "content": "The corrected project specification states the MemVerity release version is 1.0.",
       "key": "version.release.version",
       "value": "1.0",
       "memory_type": "knowledge",
@@ -148,13 +148,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_spec.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
         "source_type": "project_spec",
         "observed_at": "2026-07-12T13:58:19.205054+00:00",
         "sources": [
           {
             "source_name": "version_spec",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_spec.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
             "source_type": "project_spec",
             "observed_at": "2026-07-12T13:58:19.205054+00:00",
             "confidence": 0.95
@@ -184,13 +184,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_doc.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
         "source_type": "project_note",
         "observed_at": "2026-07-12T13:58:16.205299+00:00",
         "sources": [
           {
             "source_name": "version_doc",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_doc.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
             "source_type": "project_note",
             "observed_at": "2026-07-12T13:58:16.205299+00:00",
             "confidence": 0.75
@@ -220,13 +220,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_spec.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
         "source_type": "project_spec",
         "observed_at": "2026-07-12T13:58:19.205054+00:00",
         "sources": [
           {
             "source_name": "version_spec",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_spec.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
             "source_type": "project_spec",
             "observed_at": "2026-07-12T13:58:19.205054+00:00",
             "confidence": 0.98
@@ -246,7 +246,7 @@
   ],
   "archived_memory": [
     {
-      "content": "An older design note says the MemoryPatch-LM release version is 0.9.",
+      "content": "An older design note says the MemVerity release version is 0.9.",
       "key": "version.release.version",
       "value": "0.9",
       "memory_type": "knowledge",
@@ -258,13 +258,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_doc.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
         "source_type": "project_note",
         "observed_at": "2026-07-12T13:58:16.205299+00:00",
         "sources": [
           {
             "source_name": "version_doc",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_doc.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
             "source_type": "project_note",
             "observed_at": "2026-07-12T13:58:16.205299+00:00",
             "confidence": 0.85
@@ -297,13 +297,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\private_notes.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
         "source_type": "project_note",
         "observed_at": "2026-07-12T13:58:13.004963+00:00",
         "sources": [
           {
             "source_name": "private_notes",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\private_notes.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
             "source_type": "project_note",
             "observed_at": "2026-07-12T13:58:13.004963+00:00",
             "confidence": 0.0
@@ -335,13 +335,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\private_notes.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
         "source_type": "project_note",
         "observed_at": "2026-07-12T13:58:13.004963+00:00",
         "sources": [
           {
             "source_name": "private_notes",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\private_notes.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
             "source_type": "project_note",
             "observed_at": "2026-07-12T13:58:13.004963+00:00",
             "confidence": 0.0
@@ -365,7 +365,7 @@
     {
       "content": "A memory patch language model.",
       "key": "weak.attribute.name",
-      "value": "MemoryPatch-LM",
+      "value": "MemVerity",
       "memory_type": "knowledge",
       "source": "weak_rumor",
       "confidence": 0.3,
@@ -375,13 +375,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\weak_rumor.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
         "source_type": "note",
         "observed_at": "2026-07-12T13:58:22.875381+00:00",
         "sources": [
           {
             "source_name": "weak_rumor",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\weak_rumor.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
             "source_type": "note",
             "observed_at": "2026-07-12T13:58:22.875381+00:00",
             "confidence": 0.3
@@ -412,13 +412,13 @@
       "updated_at": "2026-07-12T13:58:22.875381+00:00",
       "supersedes": [],
       "metadata": {
-        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\weak_rumor.txt",
+        "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
         "source_type": "note",
         "observed_at": "2026-07-12T13:58:22.875381+00:00",
         "sources": [
           {
             "source_name": "weak_rumor",
-            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\weak_rumor.txt",
+            "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
             "source_type": "note",
             "observed_at": "2026-07-12T13:58:22.875381+00:00",
             "confidence": 0.3
@@ -440,12 +440,12 @@
   "per_document_audit": [
     {
       "source_name": "goal_spec",
-      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\goal_spec.txt",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\goal_spec.txt",
       "source_type": "project_spec",
       "text_chars": 208,
       "claims_extracted": [
         {
-          "key": "ai.memorypatch.goal",
+          "key": "ai.memverity.goal",
           "value": "open-world verified permanent memory controller for small LLM agents",
           "content": "project goal is an open-world verified permanent memory controller for small LLM agents",
           "confidence": 0.75
@@ -460,7 +460,7 @@
     },
     {
       "source_name": "private_notes",
-      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\private_notes.txt",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\private_notes.txt",
       "source_type": "project_note",
       "text_chars": 85,
       "claims_extracted": [
@@ -480,14 +480,14 @@
     },
     {
       "source_name": "version_doc",
-      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_doc.txt",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_doc.txt",
       "source_type": "project_note",
       "text_chars": 111,
       "claims_extracted": [
         {
           "key": "version.release.version",
           "value": "0.9",
-          "content": "An older design note says the MemoryPatch-LM release version is 0.9.",
+          "content": "An older design note says the MemVerity release version is 0.9.",
           "confidence": 0.85
         },
         {
@@ -500,14 +500,14 @@
     },
     {
       "source_name": "version_spec",
-      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\version_spec.txt",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\version_spec.txt",
       "source_type": "project_spec",
       "text_chars": 113,
       "claims_extracted": [
         {
           "key": "version.release.version",
           "value": "1.0",
-          "content": "The corrected project specification states the MemoryPatch-LM release version is 1.0.",
+          "content": "The corrected project specification states the MemVerity release version is 1.0.",
           "confidence": 0.95
         },
         {
@@ -520,13 +520,13 @@
     },
     {
       "source_name": "weak_rumor",
-      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memorypatch_lm\\data\\sample_corpus\\weak_rumor.txt",
+      "source_url": "C:\\Users\\yagya\\OneDrive\\Desktop\\LLM_research\\memverity\\data\\sample_corpus\\weak_rumor.txt",
       "source_type": "note",
       "text_chars": 107,
       "claims_extracted": [
         {
           "key": "weak.attribute.name",
-          "value": "MemoryPatch-LM",
+          "value": "MemVerity",
           "content": "A memory patch language model.",
           "confidence": 0.35
         },

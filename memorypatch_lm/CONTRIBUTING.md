@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for contributing to MemoryPatch-LM. This is research software, so
+Thank you for contributing to MemVerity. This is research software, so
 changes must preserve both code correctness and evaluation integrity.
 
 ## Development setup
@@ -36,7 +36,7 @@ python scripts/run_compaction_demo.py
 
 - Support Python 3.10+.
 - Prefer dataclasses and standard-library functionality where practical.
-- Keep scripts thin; reusable behavior belongs under `src/memorypatch_lm/`.
+- Keep scripts thin; reusable behavior belongs under `src/memverity/`.
 - Preserve archive-don't-delete semantics.
 - Use explicit types for public functions and non-obvious state.
 

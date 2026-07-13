@@ -1,9 +1,9 @@
-# MemoryPatch-LM Run Commands
+# MemVerity Run Commands
 
 Use these commands from:
 
 ```powershell
-C:\Users\yagya\OneDrive\Desktop\LLM_research\memorypatch_lm
+C:\Users\yagya\OneDrive\Desktop\LLM_research\memverity
 ```
 
 The project now has both lightweight rule baselines and a real LLM-backed mode using cached `Qwen/Qwen2.5-1.5B-Instruct`.
@@ -11,7 +11,7 @@ The project now has both lightweight rule baselines and a real LLM-backed mode u
 ## 1. Enter Project Folder
 
 ```powershell
-cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memorypatch_lm
+cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memverity
 ```
 
 ## 2. Compile Check
@@ -21,13 +21,13 @@ cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memorypatch_lm
   scripts\generate_benchmark.py `
   scripts\run_benchmark.py `
   scripts\compare_results.py `
-  src\memorypatch_lm\__init__.py `
-  src\memorypatch_lm\agent.py `
-  src\memorypatch_lm\extractors.py `
-  src\memorypatch_lm\llm_backend.py `
-  src\memorypatch_lm\memory.py `
-  src\memorypatch_lm\patches.py `
-  src\memorypatch_lm\schema.py
+  src\memverity\__init__.py `
+  src\memverity\agent.py `
+  src\memverity\extractors.py `
+  src\memverity\llm_backend.py `
+  src\memverity\memory.py `
+  src\memverity\patches.py `
+  src\memverity\schema.py
 ```
 
 ## 3. Generate Benchmark Dataset
@@ -59,7 +59,7 @@ Research-sized run:
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memorypatch
+& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
 ```
 
 ## 5. Compare Results
@@ -74,7 +74,7 @@ Expected pattern:
 no_memory       low accuracy
 full_context    strong on facts extractable by rules
 simple_memory   high answer accuracy but high outdated_leakage
-memorypatch     high answer accuracy and low/zero outdated_leakage
+memverity     high answer accuracy and low/zero outdated_leakage
 ```
 
 ## 6. Files To Check
@@ -82,8 +82,8 @@ memorypatch     high answer accuracy and low/zero outdated_leakage
 ```text
 outputs\no_memory_summary.json
 outputs\simple_memory_summary.json
-outputs\memorypatch_summary.json
-outputs\memorypatch_details.json
+outputs\memverity_summary.json
+outputs\memverity_details.json
 EXPERIMENT_NOTES.md
 PROJECT_SPEC.txt
 ```
@@ -94,7 +94,7 @@ After running, send:
 
 1. Screenshot or copied output from `compare_results.py`
 2. Any error message if a command fails
-3. The contents of `outputs\memorypatch_summary.json` if possible
+3. The contents of `outputs\memverity_summary.json` if possible
 
 ## 8. LLM Mode
 
@@ -106,7 +106,7 @@ Check packages:
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" -c "import torch, transformers, accelerate; print(torch.__version__, transformers.__version__, accelerate.__version__, torch.cuda.is_available())"
 ```
 
-Run LLM-based MemoryPatch on a very small dataset:
+Run LLM-based MemVerity on a very small dataset:
 
 ```powershell
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
@@ -115,7 +115,7 @@ Run LLM-based MemoryPatch on a very small dataset:
 ```powershell
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
   --dataset data\llm_check_users.jsonl `
-  --system llm_memorypatch `
+  --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
   --max-new-tokens 128 `
   --local-files-only
@@ -138,7 +138,7 @@ If memory is too high, 4-bit mode would be the next option, but it needs `bitsan
 ```powershell
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
   --dataset data\llm_check_users.jsonl `
-  --system llm_memorypatch `
+  --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
   --load-in-4bit `
   --max-new-tokens 128 `
@@ -154,7 +154,7 @@ After that succeeds, increase users slowly:
 ```powershell
 & "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
   --dataset data\llm_users.jsonl `
-  --system llm_memorypatch `
+  --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
   --max-new-tokens 128 `
   --local-files-only
@@ -350,7 +350,7 @@ Expected (free web, query "memory augmented small language model"): documents~6
 
 Add `--memory-store data\memory_store.jsonl` to load prior memory at start and
 persist it at end (JSONL; re-ingesting known facts is idempotent via cross-source
-merge). `MemoryStore.load_jsonl/save_jsonl` are in `src/memorypatch_lm/memory.py`.
+merge). `MemoryStore.load_jsonl/save_jsonl` are in `src/memverity/memory.py`.
 
 Output files:
 
@@ -452,7 +452,7 @@ outputs\canonicalization_tests.json
 
 ## 18. RAG / Vector-Memory Comparison (Task 8)
 
-Compares the verified `memorypatch` agent against naive memory (no verification):
+Compares the verified `memverity` agent against naive memory (no verification):
 `vector_memory` (TF-IDF cosine retrieval, append-only) and `simple_memory`
 (append-only). Runs on the fixed-key 50-user benchmark, templated and adversarial.
 
@@ -464,7 +464,7 @@ Expected (measured 2026-07-11, 50 users, Levels 1-5):
 
 ```text
 system                templated  adversarial  outdated_leakage
-memorypatch          1.000       0.000        0
+memverity          1.000       0.000        0
 simple_memory        0.455       0.000        150
   vector_memory        0.455       0.000        100 (stale key resolutions)
 ```
@@ -479,7 +479,7 @@ is verification + archive, not retrieval architecture.
 Output files:
 
 ```text
-outputs/task8/task8_templated_memorypatch_summary.json
+outputs/task8/task8_templated_memverity_summary.json
 outputs/task8/task8_templated_simple_memory_summary.json
 outputs/task8/task8_templated_vector_memory_summary.json
 outputs/task8/task8_adversarial_*.json

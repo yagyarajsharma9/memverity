@@ -1,6 +1,6 @@
-# MemoryPatch-LM
+# MemVerity
 
-MemoryPatch-LM is a research prototype for verified persistent memory in small
+MemVerity is a research prototype for verified persistent memory in small
 language-model agents. It separates memory-state control from the language
 model: the model proposes what a message means, while deterministic code decides
 whether a correction or compaction is safe to apply.
@@ -43,7 +43,7 @@ On the 50-user templated fixed-key benchmark:
 
 | System | Answer accuracy | Stale key resolutions |
 |---|---:|---:|
-| Verified MemoryPatch | 1.000 | 0 |
+| Verified MemVerity | 1.000 | 0 |
 | Simple append memory | 0.455 | 150 |
 | Vector append memory | 0.455 | 100 |
 
@@ -57,8 +57,8 @@ for the evaluation-integrity rules.
 Python 3.10 or newer is required.
 
 ```bash
-git clone https://github.com/yagyarajsharma9/memorypatch-lm.git
-cd memorypatch-lm
+git clone https://github.com/yagyarajsharma9/memverity.git
+cd memverity
 python -m venv .venv
 ```
 
@@ -84,7 +84,7 @@ Generate a deterministic dataset and run the rule controller:
 
 ```bash
 python scripts/generate_benchmark.py --users 50 --levels 5 --output data/synthetic_users.jsonl
-python scripts/run_benchmark.py --dataset data/synthetic_users.jsonl --system memorypatch
+python scripts/run_benchmark.py --dataset data/synthetic_users.jsonl --system memverity
 ```
 
 Run the cached Transformers model:
@@ -92,7 +92,7 @@ Run the cached Transformers model:
 ```bash
 python scripts/run_benchmark.py \
   --dataset data/llm_check_users.jsonl \
-  --system llm_memorypatch \
+  --system llm_memverity \
   --model-name Qwen/Qwen2.5-1.5B-Instruct \
   --max-new-tokens 128 \
   --local-files-only
@@ -105,7 +105,7 @@ Add `--no-guardrails` to measure the model without deterministic routing aids.
 Start the rule-based local service:
 
 ```bash
-memorypatch-serve --host 127.0.0.1 --port 8765 --system memorypatch
+memverity-serve --host 127.0.0.1 --port 8765 --system memverity
 ```
 
 Endpoints:
@@ -146,18 +146,17 @@ for complete commands and artifact provenance.
 ## Repository map
 
 ```text
-src/memorypatch_lm/   package implementation
+src/memverity/   package implementation
 scripts/              benchmark, demo, ingestion, evaluation, and server entry points
 tests/                fast stdlib regression tests
 data/                 synthetic and handcrafted evaluation datasets
 outputs/              recorded JSON evidence
-figures/              paper figures and generators
-submission/acl-style/ anonymous ACL/ARR short-paper source
+figures/              benchmark figures and generators
 ```
 
 Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md). The concise
-paper source is [submission/acl-style/memorypatch_lm.tex](submission/acl-style/memorypatch_lm.tex),
-and the extended research narrative is [PAPER.md](PAPER.md).
+evaluation record is in [STATUS.md](STATUS.md), with exact reproduction commands
+in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
 
 ## Scope and limitations
 
@@ -172,8 +171,8 @@ and the extended research narrative is [PAPER.md](PAPER.md).
 
 ## Citing and contributing
 
-Citation metadata is in [CITATION.cff](CITATION.cff). Until an archival paper
-identifier is available, cite the software release and repository URL.
+Citation metadata is in [CITATION.cff](CITATION.cff). Cite the software release
+and repository URL.
 
 Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md). Please also
 read [SECURITY.md](SECURITY.md) before reporting security-sensitive issues.

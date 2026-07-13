@@ -48,7 +48,7 @@ wrote for them," which is close to a tautology.
   adversarial` keeps the same facts but paraphrases them so they do NOT match
   the regexes/guardrails. This is the real generalization test.
 
-- **Generic open-world retrieval.** `OpenWorldMemoryPatchAgent._answer` no longer
+- **Generic open-world retrieval.** `OpenWorldMemVerityAgent._answer` no longer
   hardcodes `brother`/`explanation_style`/`expires`. It uses token-overlap
   retrieval over active memory, which generalizes to unseen keys.
 
@@ -64,9 +64,9 @@ guardrails ON   | easy baseline (~1.0)  | guardrail-assisted
 guardrails OFF  | LLM on easy phrasing  | LLM true generalization  <-- the honest headline
 ```
 
-Rule-based systems (`memorypatch`) do not use the LLM, so `--no-guardrails` does
+Rule-based systems (`memverity`) do not use the LLM, so `--no-guardrails` does
 not change them; run the adversarial variant to see them drop. The LLM systems
-(`llm_memorypatch`, `open_world_llm`) are where the four cells differ.
+(`llm_memverity`, `open_world_llm`) are where the four cells differ.
 
 ### Commands (run on the Windows machine with the cached model)
 
@@ -78,17 +78,17 @@ $PY = "C:\Users\yagya\.conda\envs\ad_research\python.exe"
 & $PY scripts\generate_benchmark.py --users 50 --levels 5 --variant adversarial --output data\adversarial_users.jsonl
 
 # Rule baseline on both (no LLM, so guardrail flag is irrelevant)
-& $PY scripts\run_benchmark.py --dataset data\templated_users.jsonl   --system memorypatch --output-dir outputs\templated
-& $PY scripts\run_benchmark.py --dataset data\adversarial_users.jsonl --system memorypatch --output-dir outputs\adversarial
+& $PY scripts\run_benchmark.py --dataset data\templated_users.jsonl   --system memverity --output-dir outputs\templated
+& $PY scripts\run_benchmark.py --dataset data\adversarial_users.jsonl --system memverity --output-dir outputs\adversarial
 
 # LLM system, honesty matrix (small user count because inference is slow)
 & $PY scripts\generate_benchmark.py --users 5 --levels 5 --variant templated   --output data\llm_templated.jsonl
 & $PY scripts\generate_benchmark.py --users 5 --levels 5 --variant adversarial --output data\llm_adversarial.jsonl
 
-& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_templated_guard
-& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_templated_noguard
-& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_adv_guard
-& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_adv_noguard
+& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_templated_guard
+& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_templated_noguard
+& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_adv_guard
+& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_adv_noguard
 ```
 
 ## How to read the outcome
@@ -100,7 +100,7 @@ $PY = "C:\Users\yagya\.conda\envs\ad_research\python.exe"
   "a frozen 1.5B model is not reliable enough alone; the verified-patch layer and
   targeted guardrails are what make it safe." That honest story is stronger than
   a rigged 1.0.
-- Either way, `outdated_leakage` should stay near 0 for `memorypatch`. That
+- Either way, `outdated_leakage` should stay near 0 for `memverity`. That
   metric is the actual contribution and does not depend on the phrasing tricks.
 
 ## Measured Results (run 2026-07-09, Qwen2.5-1.5B-Instruct, RTX 4050)
@@ -109,16 +109,16 @@ Four-cell honesty matrix actually executed. Outputs in `outputs/templated`,
 `outputs/adversarial`, `outputs/llm_templated_guard`, `outputs/llm_templated_noguard`,
 `outputs/llm_adv_guard`, `outputs/llm_adv_noguard`.
 
-Rule baseline (`memorypatch`, no LLM; guardrail flag irrelevant):
+Rule baseline (`memverity`, no LLM; guardrail flag irrelevant):
 
 ```
                  | templated | adversarial
 -----------------+-----------+------------
-memorypatch      | 1.0       | 0.0
+memverity      | 1.0       | 0.0
 outdated_leakage | 0         | 0
 ```
 
-LLM system (`llm_memorypatch`, Qwen2.5-1.5B-Instruct) — 5-user smoke (55 q):
+LLM system (`llm_memverity`, Qwen2.5-1.5B-Instruct) — 5-user smoke (55 q):
 
 ```
                  | templated | adversarial

@@ -6,9 +6,9 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.knowledge import KnowledgeClaim, KnowledgeMemoryManager
-from memorypatch_lm.memory import MemoryStore
-from memorypatch_lm.schema import MemoryStatus
+from memverity.knowledge import KnowledgeClaim, KnowledgeMemoryManager
+from memverity.memory import MemoryStore
+from memverity.schema import MemoryStatus
 
 
 def status_of(store: MemoryStore, key: str, value: str) -> str:
@@ -66,16 +66,16 @@ def main() -> None:
     scenarios.append(run_scenario(
         "high_trust_vs_weak_rumor",
         [
-            KnowledgeClaim(key="ai.memorypatch.goal", value="open-world verified permanent memory",
+            KnowledgeClaim(key="ai.memverity.goal", value="open-world verified permanent memory",
                            content="Corrected spec.", source_name="PROJECT_SPEC_CORRECTED",
                            source_type="project_spec", confidence=0.9),
-            KnowledgeClaim(key="ai.memorypatch.goal", value="toy fixed-prompt demo only",
+            KnowledgeClaim(key="ai.memverity.goal", value="toy fixed-prompt demo only",
                            content="Weak rumor.", source_name="weak_rumor_note",
                            source_type="note", confidence=0.9),
         ],
         [
-            {"key": "ai.memorypatch.goal", "value": "open-world verified permanent memory", "expect": "active"},
-            {"key": "ai.memorypatch.goal", "value": "toy fixed-prompt demo only", "expect": "rejected"},
+            {"key": "ai.memverity.goal", "value": "open-world verified permanent memory", "expect": "active"},
+            {"key": "ai.memverity.goal", "value": "toy fixed-prompt demo only", "expect": "rejected"},
         ],
     ))
 
@@ -159,7 +159,7 @@ def main() -> None:
     agreement_correct = 0
 
     active_expectations = {
-        "high_trust_vs_weak_rumor": {"ai.memorypatch.goal": "open-world verified permanent memory"},
+        "high_trust_vs_weak_rumor": {"ai.memverity.goal": "open-world verified permanent memory"},
         "two_web_sources_agree": {"modelx.version": "2.0"},
         "old_vs_newer_version": {"framework.version": "1.2"},
     }

@@ -17,17 +17,17 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.canonicalize import KEY_STOPWORDS, canonicalize_key, is_canonical
+from memverity.canonicalize import KEY_STOPWORDS, canonicalize_key, is_canonical
 
 SEGMENT_RE = re.compile(r"^[a-z0-9]+$")
 
 # (raw_key, expected_canonical)
 CASES = [
     # Already canonical -> unchanged.
-    ("ai.memorypatch.goal", "ai.memorypatch.goal"),
+    ("ai.memverity.goal", "ai.memverity.goal"),
     ("framework.pytorch.version", "framework.pytorch.version"),
     # Case normalization.
-    ("AI.MemoryPatch.Goal", "ai.memorypatch.goal"),
+    ("AI.MemVerity.Goal", "ai.memverity.goal"),
     # snake_case phrase -> dotted + capped (first + last two).
     ("memory_controller_for_small_llm_agents", "memory.llm.agents"),
     ("keep_old_memories_archived", "keep.memories.archived"),

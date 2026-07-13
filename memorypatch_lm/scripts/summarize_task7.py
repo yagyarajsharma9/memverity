@@ -49,18 +49,7 @@ L.append("| memory_write | 0.67 | 0.67 |")
 L.append("| answer | 0.75 | 0.50 |")
 block = "\n".join(L)
 
-START = "<!-- TASK7_START -->"
-END = "<!-- TASK7_END -->"
-paper = open("PAPER.md", encoding="utf-8").read()
-if START in paper and END in paper:
-    pre = paper.split(START)[0]
-    post = paper.split(END)[1]
-    paper = pre + START + "\n" + block + "\n" + END + post
-    open("PAPER.md", "w", encoding="utf-8").write(paper)
-    print(f"Regenerated Task7 table ({len(rows)} configs) in PAPER.md")
-else:
-    print("Markers not found; printing table:\n")
-    print(block)
+print(block)
 
 print("\nConsole summary:")
 for r in rows:

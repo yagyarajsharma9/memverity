@@ -3991,7 +3991,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Bhaktapur",
         "expected": null,
         "correct": null,
@@ -3999,7 +3999,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -4014,7 +4014,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Bhaktapur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -8815,7 +8815,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Lalitpur",
         "expected": null,
         "correct": null,
@@ -8823,7 +8823,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -8838,7 +8838,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Lalitpur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -9418,7 +9418,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Lalitpur",
         "expected": null,
         "correct": null,
@@ -9426,7 +9426,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -9441,7 +9441,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Lalitpur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -14242,7 +14242,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -14250,7 +14250,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -14265,7 +14265,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -22081,7 +22081,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -22089,7 +22089,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -22104,7 +22104,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -23287,7 +23287,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Biratnagar",
         "expected": null,
         "correct": null,
@@ -23295,7 +23295,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -23310,7 +23310,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Biratnagar",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -25699,7 +25699,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -25707,7 +25707,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -25722,7 +25722,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -29920,7 +29920,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Lalitpur",
         "expected": null,
         "correct": null,
@@ -29928,7 +29928,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -29943,7 +29943,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Lalitpur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -31126,7 +31126,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Lalitpur",
         "expected": null,
         "correct": null,
@@ -31134,7 +31134,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -31149,7 +31149,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Lalitpur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -36553,7 +36553,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Bhaktapur",
         "expected": null,
         "correct": null,
@@ -36561,7 +36561,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -36576,7 +36576,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Bhaktapur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -42583,7 +42583,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -42591,7 +42591,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -42606,7 +42606,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -43186,7 +43186,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -43194,7 +43194,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -43209,7 +43209,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -44995,7 +44995,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -45003,7 +45003,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -45018,7 +45018,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -46201,7 +46201,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Bhaktapur",
         "expected": null,
         "correct": null,
@@ -46209,7 +46209,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -46224,7 +46224,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Bhaktapur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -47407,7 +47407,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Bhaktapur",
         "expected": null,
         "correct": null,
@@ -47415,7 +47415,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -47430,7 +47430,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Bhaktapur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -48613,7 +48613,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Biratnagar",
         "expected": null,
         "correct": null,
@@ -48621,7 +48621,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -48636,7 +48636,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Biratnagar",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -57055,7 +57055,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -57063,7 +57063,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -57078,7 +57078,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -66100,7 +66100,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -66108,7 +66108,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -66123,7 +66123,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -67909,7 +67909,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Biratnagar",
         "expected": null,
         "correct": null,
@@ -67917,7 +67917,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -67932,7 +67932,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Biratnagar",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -69718,7 +69718,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -69726,7 +69726,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -69741,7 +69741,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -72130,7 +72130,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Bhaktapur",
         "expected": null,
         "correct": null,
@@ -72138,7 +72138,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -72153,7 +72153,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Bhaktapur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -76351,7 +76351,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -76359,7 +76359,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -76374,7 +76374,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -77557,7 +77557,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -77565,7 +77565,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -77580,7 +77580,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -78763,7 +78763,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Kathmandu",
         "expected": null,
         "correct": null,
@@ -78771,7 +78771,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -78786,7 +78786,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Kathmandu",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -79366,7 +79366,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -79374,7 +79374,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -79389,7 +79389,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -84793,7 +84793,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -84801,7 +84801,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -84816,7 +84816,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -85396,7 +85396,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Biratnagar",
         "expected": null,
         "correct": null,
@@ -85404,7 +85404,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -85419,7 +85419,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Biratnagar",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -85999,7 +85999,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Bhaktapur",
         "expected": null,
         "correct": null,
@@ -86007,7 +86007,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -86022,7 +86022,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Bhaktapur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -89014,7 +89014,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -89022,7 +89022,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -89037,7 +89037,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -90220,7 +90220,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -90228,7 +90228,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -90243,7 +90243,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -92029,7 +92029,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -92037,7 +92037,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -92052,7 +92052,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -93235,7 +93235,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -93243,7 +93243,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -93258,7 +93258,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -94441,7 +94441,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Kathmandu",
         "expected": null,
         "correct": null,
@@ -94449,7 +94449,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -94464,7 +94464,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Kathmandu",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -99265,7 +99265,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -99273,7 +99273,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -99288,7 +99288,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -99868,7 +99868,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Lalitpur",
         "expected": null,
         "correct": null,
@@ -99876,7 +99876,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -99891,7 +99891,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Lalitpur",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -100471,7 +100471,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Kathmandu",
         "expected": null,
         "correct": null,
@@ -100479,7 +100479,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -100494,7 +100494,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Kathmandu",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -102280,7 +102280,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -102288,7 +102288,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -102303,7 +102303,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -104692,7 +104692,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -104700,7 +104700,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -104715,7 +104715,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -108310,7 +108310,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -108318,7 +108318,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -108333,7 +108333,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -112531,7 +112531,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Pokhara",
         "expected": null,
         "correct": null,
@@ -112539,7 +112539,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -112554,7 +112554,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Pokhara",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -113737,7 +113737,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -113745,7 +113745,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -113760,7 +113760,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -116149,7 +116149,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -116157,7 +116157,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -116172,7 +116172,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -118561,7 +118561,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Biratnagar",
         "expected": null,
         "correct": null,
@@ -118569,7 +118569,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -118584,7 +118584,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Biratnagar",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",
@@ -120370,7 +120370,7 @@
       {
         "turn_idx": 9,
         "event_type": "open_world_project_update",
-        "user": "My current project is MemoryPatch-LM.",
+        "user": "My current project is MemVerity.",
         "answer": "Dharan",
         "expected": null,
         "correct": null,
@@ -120378,7 +120378,7 @@
         "actual_route": "answer_only",
         "route_correct": false,
         "expected_memory_key": "user.project",
-        "expected_memory_value": "MemoryPatch-LM",
+        "expected_memory_value": "MemVerity",
         "memory_write_correct": false,
         "events": [
           {
@@ -120393,7 +120393,7 @@
         "event_type": "open_world_query",
         "user": "What is my user project?",
         "answer": "Dharan",
-        "expected": "MemoryPatch-LM",
+        "expected": "MemVerity",
         "correct": false,
         "expected_route": "answer_only",
         "actual_route": "answer_only",

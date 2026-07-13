@@ -15,17 +15,17 @@
       },
       {
         "action": "add_accepted",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "value": "open-world verified permanent memory controller"
       },
       {
         "action": "archive_conflict",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "value": "fixed-key memory patch benchmark"
       },
       {
         "action": "reject",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "value": "toy fixed-prompt demo only"
       }
     ]
@@ -33,7 +33,7 @@
   "active_memory": [
     {
       "content": "Corrected project spec says the goal is open-world verified permanent memory control.",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "open-world verified permanent memory controller",
       "memory_type": "knowledge",
       "source": "PROJECT_SPEC_CORRECTED",
@@ -71,7 +71,7 @@
   "archived_memory": [
     {
       "content": "Old project note says the goal is a fixed-key memory patch benchmark.",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "fixed-key memory patch benchmark",
       "memory_type": "knowledge",
       "source": "old_project_note",
@@ -148,7 +148,7 @@
     },
     {
       "content": "Weak rumor says this is only a toy fixed-prompt demo.",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "toy fixed-prompt demo only",
       "memory_type": "knowledge",
       "source": "weak_rumor_note",

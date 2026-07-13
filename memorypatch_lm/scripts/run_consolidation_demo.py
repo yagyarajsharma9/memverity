@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.knowledge import KnowledgeClaim, KnowledgeMemoryManager
-from memorypatch_lm.memory import MemoryStore
+from memverity.knowledge import KnowledgeClaim, KnowledgeMemoryManager
+from memverity.memory import MemoryStore
 
 
 def main() -> None:
@@ -16,7 +16,7 @@ def main() -> None:
 
     claims = [
         KnowledgeClaim(
-            key="ai.memorypatch.goal",
+            key="ai.memverity.goal",
             value="fixed-key memory patch benchmark",
             content="Earlier project goal was a fixed-key memory patch benchmark.",
             source_name="old_project_note",
@@ -24,7 +24,7 @@ def main() -> None:
             confidence=0.55,
         ),
         KnowledgeClaim(
-            key="ai.memorypatch.goal",
+            key="ai.memverity.goal",
             value="open-world verified permanent memory controller",
             content="Updated goal is an open-world verified permanent memory controller for small LLM agents.",
             source_name="updated_goal",
@@ -32,7 +32,7 @@ def main() -> None:
             confidence=0.9,
         ),
         KnowledgeClaim(
-            key="ai.memorypatch.goal",
+            key="ai.memverity.goal",
             value="open-world verified permanent memory controller",
             content="Second source confirms the updated goal.",
             source_name="project_spec_corrected",
@@ -40,7 +40,7 @@ def main() -> None:
             confidence=0.85,
         ),
         KnowledgeClaim(
-            key="ai.memorypatch.goal",
+            key="ai.memverity.goal",
             value="delete all old memory and only trust newest text",
             content="Weak conflicting claim.",
             source_name="untrusted_note",

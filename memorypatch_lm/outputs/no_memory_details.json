@@ -296,7 +296,7 @@
       },
       {
         "turn_idx": 4,
-        "user": "My project is MemoryPatch-LM.",
+        "user": "My project is MemVerity.",
         "answer": "I do not know.",
         "expected": null,
         "correct": null,

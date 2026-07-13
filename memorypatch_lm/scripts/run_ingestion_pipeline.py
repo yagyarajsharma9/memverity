@@ -7,8 +7,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.ingestion import IngestionPipeline, build_pipeline_from_args
-from memorypatch_lm.sources import LocalFolderSource, WebSearchSource
+from memverity.ingestion import IngestionPipeline, build_pipeline_from_args
+from memverity.sources import LocalFolderSource, WebSearchSource
 
 
 def main() -> None:
@@ -53,7 +53,7 @@ def main() -> None:
 
     store = None
     if args.memory_store:
-        from memorypatch_lm.memory import MemoryStore
+        from memverity.memory import MemoryStore
         store = MemoryStore.from_jsonl(Path(args.memory_store))
 
     pipeline = build_pipeline_from_args(args, store=store)

@@ -24,12 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "src"
 sys.path.insert(0, str(SRC))
 
-from memorypatch_lm.compaction import Compactor
-from memorypatch_lm.memory import MemoryStore
-from memorypatch_lm.patches import PatchManager
-from memorypatch_lm.schema import Memory, MemoryStatus, Patch
+from memverity.compaction import Compactor
+from memverity.memory import MemoryStore
+from memverity.patches import PatchManager
+from memverity.schema import Memory, MemoryStatus, Patch
 
-from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
+from memverity.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
 
 
 def outdated_leakage(store: MemoryStore) -> int:
@@ -62,7 +62,7 @@ def build_store() -> MemoryStore:
     singleton fact that should be left untouched.
 
     Clustering is token-overlap based, so each cluster shares a distinctive
-    entity token ("brother" / "memorypatch") with few other distinctive tokens.
+    entity token ("brother" / "memverity") with few other distinctive tokens.
     """
     store = MemoryStore()
     facts = [
@@ -70,10 +70,10 @@ def build_store() -> MemoryStore:
         ("user.brother.city", "Pokhara", "My brother's city is Pokhara."),
         ("user.brother.country", "Nepal", "My brother's country is Nepal."),
         ("user.brother.name", "Aarav", "My brother's name is Aarav."),
-        # Cluster B: facts about the MemoryPatch-LM project.
-        ("project.goal", "verified memory", "MemoryPatch-LM builds verified memory."),
-        ("project.type", "controller", "MemoryPatch-LM is a memory controller."),
-        ("project.phase", "prototype", "MemoryPatch-LM is a prototype."),
+        # Cluster B: facts about the MemVerity project.
+        ("project.goal", "verified memory", "MemVerity builds verified memory."),
+        ("project.type", "controller", "MemVerity is a memory controller."),
+        ("project.phase", "prototype", "MemVerity is a prototype."),
         # Singleton: should be left untouched (no cluster to join).
         ("preference", "detailed answers", "I prefer detailed answers."),
     ]

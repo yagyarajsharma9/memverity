@@ -1,4 +1,4 @@
-"""Dependency-free SVG -> PDF converter for the MemoryPatch-LM figures.
+"""Dependency-free SVG -> PDF converter for the MemVerity figures.
 
 Only the small SVG subset used by make_figures.py is supported:
   <svg viewBox>, <rect>, <line>, <text> (with x/y/font-size/fill/text-anchor).

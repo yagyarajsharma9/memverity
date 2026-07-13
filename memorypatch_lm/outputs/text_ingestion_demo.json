@@ -9,7 +9,7 @@
     "actions": [
       {
         "action": "add",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "value": "fixed-key memory patch benchmark"
       }
     ]
@@ -24,7 +24,7 @@
     "actions": [
       {
         "action": "replace",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "old_value": "fixed-key memory patch benchmark",
         "new_value": "open-world verified permanent memory controller for small LLM agents",
         "reason": "higher_confidence_or_newer_source"
@@ -51,7 +51,7 @@
       },
       {
         "action": "reject_conflict",
-        "key": "ai.memorypatch.goal",
+        "key": "ai.memverity.goal",
         "value": "fixed prompt city/job memory demo",
         "active_value": "open-world verified permanent memory controller for small LLM agents"
       }
@@ -59,7 +59,7 @@
   },
   "extracted_claims": [
     {
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "open-world verified permanent memory controller for small LLM agents",
       "content": "updated goal is an open-world verified permanent memory controller for small LLM agents",
       "source_name": "updated_goal_note",
@@ -94,7 +94,7 @@
       "confidence": 1.0
     },
     {
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "fixed prompt city/job memory demo",
       "content": "project goal is only a fixed prompt city/job memory demo",
       "source_name": "weak_conflict_note",
@@ -104,7 +104,7 @@
   "active_memory": [
     {
       "content": "updated goal is an open-world verified permanent memory controller for small LLM agents",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "open-world verified permanent memory controller for small LLM agents",
       "memory_type": "knowledge",
       "source": "updated_goal_note",
@@ -243,7 +243,7 @@
   "archived_memory": [
     {
       "content": "Earlier working note said the goal was a fixed-key memory patch benchmark.",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "fixed-key memory patch benchmark",
       "memory_type": "knowledge",
       "source": "bootstrap_old_note",
@@ -272,7 +272,7 @@
   "rejected_memory": [
     {
       "content": "project goal is only a fixed prompt city/job memory demo",
-      "key": "ai.memorypatch.goal",
+      "key": "ai.memverity.goal",
       "value": "fixed prompt city/job memory demo",
       "memory_type": "knowledge",
       "source": "weak_conflict_note",

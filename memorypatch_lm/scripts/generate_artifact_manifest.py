@@ -39,12 +39,15 @@ def selected_files() -> list[Path]:
     return sorted({path.resolve() for path in files if path.is_file()})
 
 
+TEXT_SUFFIXES = {".bib", ".json", ".jsonl", ".md", ".svg", ".tex"}
+
+
 def digest(path: Path) -> str:
-    value = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            value.update(chunk)
-    return value.hexdigest()
+    """Hash canonical bytes so text artifacts verify across Git checkouts."""
+    content = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        content = content.replace(b"\r\n", b"\n").replace(b"\r", b"\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def main() -> None:

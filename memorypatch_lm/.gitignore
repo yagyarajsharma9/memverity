@@ -2,6 +2,11 @@ __pycache__/
 *.pyc
 data/*.jsonl
 data/memory_store.jsonl
+!data/stale_axis_probes.jsonl
+!data/openworld_50_templated.jsonl
+!data/openworld_50_adversarial.jsonl
+!data/openworld_200_templated.jsonl
+!data/openworld_200_adversarial.jsonl
 outputs/adversarial/
 outputs/templated/
 outputs/llm_*/

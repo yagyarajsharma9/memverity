@@ -38,14 +38,14 @@
 
 ## GitHub publication
 
-- [ ] Create the public GitHub repository.
+- [x] Create the public GitHub repository.
 - [ ] Replace generic citation authorship with the final author list.
 - [x] Add `repository-code` to `CITATION.cff` after the URL is known.
-- [ ] Configure the Git remote and push the default branch.
+- [x] Configure the Git remote and push the default branch.
 - [ ] Confirm both GitHub Actions workflows pass.
-- [ ] Enable private vulnerability reporting.
-- [ ] Add repository topics and a concise description.
-- [ ] Create GitHub release `v0.1.0` with release notes.
+- [x] Enable private vulnerability reporting.
+- [x] Add repository topics and a concise description.
+- [x] Create GitHub release `v0.1.0` with release notes.
 - [ ] Archive the release in Zenodo and add the DOI to `CITATION.cff` if desired.
 
 ## ARR submission

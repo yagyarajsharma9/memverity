@@ -21,7 +21,9 @@ def main() -> None:
     parser.add_argument("--query", type=str, default="",
                         help="Search query (required for --source-type web).")
     parser.add_argument("--engines", type=str, default="web,github",
-                        help="Comma list of free search engines: web, blog, github.")
+                        help="Comma list of free keyless search engines: "
+                             "web, blog, github, arxiv, wikipedia, wiki, "
+                             "stackoverflow, reddit, onion.")
     parser.add_argument("--max-results", type=int, default=4,
                         help="Max search results per engine.")
     parser.add_argument("--model-name", default="Qwen/Qwen2.5-1.5B-Instruct")

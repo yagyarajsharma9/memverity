@@ -180,3 +180,7 @@ OpenAI-compatible server at `http://127.0.0.1:8080/v1` via
 `scripts/run-server.sh`; with `OpenAIBackend`, point `--base-url` there to use
 Mythos Nano 3B as the brain with MemoryPatch-LM as verified memory. Expect worse
 routing than Qwen-1.5B, and report that degradation honestly.
+
+## Mthos-nano bridge (P1c) — results
+
+The live Mythos Nano 3B Q5_K_M server completed the 10-conversation/80-turn real-style evaluation through `OpenAIBackend`: guardrails-ON scored route 0.300, memory-write 0.000, answer 0.000, and outdated leakage 0; guardrails-OFF, the honest headline, scored route 0.2375, memory-write 0.000, answer 0.000, and outdated leakage 0. This is clearly worse routing than the committed Qwen-1.5B baseline (ON 0.613/0.298/0.526/0 and OFF 0.375/0.149/0.105/0 for route/memory-write/answer/leakage), and Mythos also failed every scored memory write and answer; there is no router-quality gain to claim. The model-independent verified-memory contribution still held: outdated leakage remained 0 in both modes despite the weak router.

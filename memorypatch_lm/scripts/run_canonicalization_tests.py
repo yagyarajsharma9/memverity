@@ -6,7 +6,7 @@ already-canonical pass-through). Plain asserts; no LLM, no pytest dependency.
 
 Run:
 
-    & "C:/Users/yagya/.conda/envs/ad_research/python.exe" scripts/run_canonicalization_tests.py
+    python scripts/run_canonicalization_tests.py
 """
 import json
 import re

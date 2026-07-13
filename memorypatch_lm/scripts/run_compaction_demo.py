@@ -8,11 +8,11 @@ or resurrect a stale value is rejected and the memory is left untouched.
 
 Run with no arguments for a fast, deterministic (no-LLM) run:
 
-    & "C:/Users/yagya/.conda/envs/ad_research/python.exe" scripts/run_compaction_demo.py
+    python scripts/run_compaction_demo.py
 
 Use the real LLM summarizer (loads the cached Qwen model):
 
-    & "C:/Users/yagya/.conda/envs/ad_research/python.exe" scripts/run_compaction_demo.py `
+    python scripts/run_compaction_demo.py `
       --model-name Qwen/Qwen2.5-1.5B-Instruct --local-files-only
 """
 import argparse

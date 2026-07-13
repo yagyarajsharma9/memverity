@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "memverity"
-version = "0.2.0"
+version = "0.3.0"
 description = "Verified persistent-memory control for language-model agents"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,13 +22,12 @@ classifiers = [
 ]
 dependencies = [
   "requests",
-  "torch",
-  "transformers",
-  "accelerate",
 ]
 
 [project.optional-dependencies]
-quantization = ["bitsandbytes"]
+models = ["torch", "transformers", "accelerate"]
+quantization = ["torch", "transformers", "accelerate", "bitsandbytes"]
+mcp = ["mcp>=1.27,<2"]
 
 [project.scripts]
 memverity-benchmark = "scripts.run_benchmark:main"
@@ -42,6 +41,7 @@ memverity-source-verification-demo = "scripts.run_source_verification_demo:main"
 memverity-text-ingestion-demo = "scripts.run_text_ingestion_demo:main"
 memverity-verification-benchmark = "scripts.run_verification_benchmark:main"
 memverity-serve = "scripts.serve:main"
+memverity-mcp = "memverity.mcp_server:main"
 
 [tool.setuptools]
 packages = ["memverity", "scripts"]

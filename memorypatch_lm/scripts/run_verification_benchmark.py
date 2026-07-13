@@ -12,7 +12,7 @@ deterministically.
 
 Run:
 
-    & "C:/Users/yagya/.conda/envs/ad_research/python.exe" scripts/run_verification_benchmark.py
+    python scripts/run_verification_benchmark.py
 
 Expected: every case classified correctly (accept_accuracy=1.0,
 reject_accuracy=1.0, overall_accuracy=1.0). If a future verifier change breaks

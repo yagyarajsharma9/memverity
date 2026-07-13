@@ -15,6 +15,7 @@ dist/
 *.egg-info/
 .coverage
 htmlcov/
+.memverity/
 
 # LaTeX build products (source and final reviewed PDF are kept separately)
 submission/acl-style/*.aux
@@ -28,3 +29,6 @@ submission/acl-style/*.synctex.gz
 
 # Local assistant handoff, not part of the public research artifact
 /HANDOFF_GPT.md
+
+# Private manuscript files are distributed separately from the public repository
+/deliverables/*.docx

@@ -115,7 +115,36 @@ Request:
 Clears the configured JSONL store. This operation is irreversible at the HTTP
 layer; back up the store if archival history must be retained.
 
+## MCP server
+
+Install and run the local stdio MCP server:
+
+```bash
+python -m pip install -e ".[mcp]"
+memverity-mcp
+```
+
+The server exposes seven tools:
+
+- `remember(key, value, context="", source="coding_agent")`
+- `verify(key, value)`
+- `recall(key)`
+- `search(query, limit=10)`
+- `history(key="", limit=20)`
+- `forget(key)`
+- `status()`
+
+`remember` passes every write through the existing behavioral patch verifier.
+`verify` performs the same check without committing it. `forget` archives a key
+and does not physically erase audit records. The store defaults to
+`.memverity/memory.jsonl`; set `MEMVERITY_STORE` to override it.
+
+Client setup examples are in [MCP.md](MCP.md).
+
 ## Backend selection
+
+Install `.[models]` before using the local Transformers backend. Install
+`.[quantization]` when 4-bit loading is also required.
 
 Evaluation scripts accept:
 

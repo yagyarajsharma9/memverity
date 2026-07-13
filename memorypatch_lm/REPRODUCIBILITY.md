@@ -8,7 +8,7 @@ model, and which recorded artifacts support the paper.
 Recorded model runs used:
 
 - Windows 11;
-- Python 3.11 in the `ad_research` Conda environment;
+- Python 3.11 in a Conda environment;
 - RTX 4050 Laptop GPU with 6 GB VRAM;
 - Qwen/Qwen2.5-1.5B-Instruct loaded from the local Hugging Face cache;
 - Transformers and Accelerate;
@@ -79,9 +79,9 @@ bash scripts/run_task7_matrix.sh
 ```
 
 The authoritative baseline files are named `task7_50_adversarial_*` and
-`task7_200_adversarial_*`. Files abbreviated as `task7_50_adv_*` belong to a
-prompt-exemplar experiment that was reverted and must not be used as headline
-evidence.
+`task7_200_adversarial_*`. A prompt-exemplar experiment abbreviated as
+`task7_50_adv_*` was reverted because it regressed the model-only condition;
+those obsolete outputs were removed in v0.3.0.
 
 ## Realistic-style conversations
 

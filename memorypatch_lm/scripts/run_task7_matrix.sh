@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -u
 cd "$(dirname "$0")/.." || exit 1
-PY="C:/Users/yagya/.conda/envs/ad_research/python.exe"
+PY="${PYTHON:-python}"
 MODEL="Qwen/Qwen2.5-1.5B-Instruct"
 OUT="outputs/task7"
 mkdir -p "$OUT"

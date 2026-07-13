@@ -69,6 +69,12 @@ python -m pip install --upgrade pip
 python -m pip install -e .
 ```
 
+Local Hugging Face Transformers support is optional:
+
+```bash
+python -m pip install -e ".[models]"
+```
+
 Optional 4-bit Transformers loading requires a compatible platform and:
 
 ```bash
@@ -120,6 +126,23 @@ Endpoints:
 The server is a local research prototype. It has no production authentication;
 do not expose it to an untrusted network.
 
+## Coding-agent MCP server
+
+Install the MCP extra and start the local stdio server:
+
+```bash
+python -m pip install -e ".[mcp]"
+memverity-mcp
+```
+
+The server exposes verified `remember`, `verify`, `recall`, `search`, `history`,
+`forget`, and `status` tools. It works with MCP clients such as Codex, Claude
+Code, and OpenCode without a separate LLM backend or network service. Memory is
+stored in `.memverity/memory.jsonl` by default and can be moved with the
+`MEMVERITY_STORE` environment variable.
+
+See [MCP.md](MCP.md) for copy-paste client configurations and security notes.
+
 ## Validation
 
 Fast checks that require no model download:
@@ -152,11 +175,14 @@ tests/                fast stdlib regression tests
 data/                 synthetic and handcrafted evaluation datasets
 outputs/              recorded JSON evidence
 figures/              benchmark figures and generators
+MCP.md                coding-agent MCP installation and configuration
+DEVELOPMENT_LOG.md    before/during/after maintenance record
 ```
 
 Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md). The concise
 evaluation record is in [STATUS.md](STATUS.md), with exact reproduction commands
-in [REPRODUCIBILITY.md](REPRODUCIBILITY.md).
+in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Repository cleanup and feature
+history are recorded in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
 
 ## Scope and limitations
 

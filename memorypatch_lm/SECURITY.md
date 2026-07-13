@@ -29,6 +29,9 @@ Include:
 - Web and document ingestion processes untrusted text.
 - OpenAI-compatible backends receive prompts and active-memory context; use only
   endpoints whose data-handling policy is acceptable.
+- The MCP server gives a connected agent read and write access to its configured
+  JSONL store. Configure it only in trusted clients and use a separate store per
+  project or user.
 - Patch verification protects structural memory invariants. It does not prove
   that a proposed fact is truthful, non-toxic, or authorized by the correct user.
 

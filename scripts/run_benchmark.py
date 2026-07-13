@@ -17,6 +17,8 @@ from memorypatch_lm.agent import (
     VectorMemoryAgent,
 )
 from memorypatch_lm.baselines import DCRBaselineAgent
+from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
+from memorypatch_lm.openai_backend import OpenAIBackend
 
 
 AGENTS = {

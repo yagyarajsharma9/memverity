@@ -131,15 +131,22 @@ Adaptation) and run at least a subset, clearly labeled. Optionally run DCR's
 
 ### P2 — optional / later
 
-**P2a. Open-world router quality (the genuine weak spot).**
+### P2a. Open-world router quality (DONE — larger model test completed).
 Route 0.51–0.81, answer 0.00–0.54 on the frozen 1.5B (guardrails-OFF). Lessons
 already learned (do not repeat): more routing-prompt exemplars *regress* the
 frozen 1.5B; deterministic guardrails are the legitimate model-independent lift.
-Paths forward: (i) try a larger frozen instruct model (3B–7B, if it fits the 6GB
-VRAM with the OpenAI backend pointed at Mythos Nano or a smaller quant), or
-(ii) Phase-3 LoRA to test "can a tuned small model replace the hand-written
-guardrails" — only meaningful because the guardrails-OFF baseline (P0a) now exists.
-- Effort: L.
+**Tested larger model (Mythos Nano 3B Q5_K_M via llama.cpp/OpenAI backend):**
+
+| System | Route | MemWrite | Answer | Leakage |
+|--------|-------|----------|--------|---------|
+| Qwen-1.5B guardrails-ON  | 0.613 | 0.298 | 0.526 | 0 |
+| Qwen-1.5B guardrails-OFF | 0.375 | 0.149 | 0.105 | 0 |
+| **Mythos 3B guardrails-ON**  | **0.300** | **0.000** | **0.000** | **0** |
+| **Mythos 3B guardrails-OFF (headline)** | **0.238** | **0.000** | **0.000** | **0** |
+
+**Finding:** Mythos 3B routes **worse** than Qwen-1.5B (expected — weaker instruct GGUF), and fails every scored memory write and answer. The model-independent verified-memory contribution still held: `outdated_leakage=0` on BOTH brains even as routing collapsed to near-zero. Router quality remains the genuine weak spot; the 1.5B frozen model is already near the practical ceiling for this architecture without guardrails.
+
+Evidence: `outputs/realstyle_eval_mthos.json` (committed 2026-07-13 as `dc41db2`).
 
 **P2b. Submit the paper.** PAPER.md is a draft, not a venue submission. Pick a
 venue (suggested: ACL/EMNLP workshop or ARR short paper — the contribution is
@@ -226,3 +233,5 @@ routing than Qwen-1.5B, and report that degradation honestly.
 ## Mthos-nano bridge (P1c) — results
 
 The live Mythos Nano 3B Q5_K_M server completed the 10-conversation/80-turn real-style evaluation through `OpenAIBackend`: guardrails-ON scored route 0.300, memory-write 0.000, answer 0.000, and outdated leakage 0; guardrails-OFF, the honest headline, scored route 0.2375, memory-write 0.000, answer 0.000, and outdated leakage 0. This is clearly worse routing than the committed Qwen-1.5B baseline (ON 0.613/0.298/0.526/0 and OFF 0.375/0.149/0.105/0 for route/memory-write/answer/leakage), and Mythos also failed every scored memory write and answer; there is no router-quality gain to claim. The model-independent verified-memory contribution still held: outdated leakage remained 0 in both modes despite the weak router.
+
+Evidence: `outputs/realstyle_eval_mthos_3b_20260713.json` (this run), `outputs/realstyle_eval_mthos.json` (committed 2026-07-13 as `dc41db2`).

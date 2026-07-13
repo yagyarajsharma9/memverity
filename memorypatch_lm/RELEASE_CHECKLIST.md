@@ -34,5 +34,5 @@
 - [x] Enable private vulnerability reporting.
 - [x] Add repository topics and a concise description.
 - [x] Create GitHub release `v0.2.0` with release notes.
-- [ ] Create GitHub release `v0.3.0` after final CI passes.
+- [x] Create GitHub release `v0.3.0` after final CI passes.
 - [ ] Archive the release in Zenodo and add the DOI to `CITATION.cff` if desired.

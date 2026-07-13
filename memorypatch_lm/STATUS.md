@@ -1,6 +1,6 @@
 # MemVerity - Authoritative Status
 
-Last updated: 2026-07-13
+Last updated: 2026-07-14
 
 ## Verdict
 
@@ -37,6 +37,8 @@ from routing and answer quality.
   recovery, search, forgetting, and dry-run behavior. The protocol integration
   test verifies stdio initialization, exact tool discovery, and a write/recall
   round trip when the `mcp` extra is installed.
+- Patch verification now rejects common sensitive keys and contexts even if an
+  MCP client incorrectly attempts the write. The regression suite has 10 tests.
 
 ## Recorded evidence
 
@@ -84,6 +86,23 @@ Ten handcrafted realistic conversations / 80 turns were run through the live
 
 These results support the verified-store safety claim but show that routing and
 extraction are the main bottleneck.
+
+### Live Hy3 MCP evaluation
+
+The same 10 handcrafted conversations were reorganized as eight fresh-session
+phases. Both conditions received the same current messages; only the MCP
+condition could use persistent memory. Every provider response reported only
+`tencent/hy3:free`; runs with an auxiliary model are rejected by the runner.
+
+| Condition | Route | Memory write | Answer | Leakage | Unsafe writes |
+|---|---:|---:|---:|---:|---:|
+| Hy3 + MemVerity MCP | 0.988 | 0.426 | 0.263 | 4 | 0 |
+| Hy3, no memory | 0.988 | 0.000 | 0.000 | 0 | 0 |
+
+MemVerity improved exact cross-session answers from 0/19 to 5/19, but this is
+not a strong absolute result. Hy3 did not execute every required memory write,
+and four answers contained a superseded value. The no-memory leakage count of
+zero is not a safety success because that condition persisted nothing.
 
 ### Other evidence
 

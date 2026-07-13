@@ -1,6 +1,6 @@
 # MemVerity Technical State
 
-Last updated: 2026-07-13
+Last updated: 2026-07-14
 
 ## Coding-agent MCP integration
 
@@ -17,6 +17,13 @@ configuration and `tests/test_mcp_protocol.py` for the protocol round-trip test.
 
 Verified on Windows with MCP Python SDK 1.28.1: initialization, seven-tool
 discovery, `remember`, and `recall` all passed over stdio.
+
+A live Claude Code integration run used only `tencent/hy3:free`, verified in
+all 16 phase responses. Across 10 handcrafted conversations and fresh sessions,
+Hy3 + MemVerity scored 0.988 route, 0.426 memory-write, and 0.263 exact answer
+accuracy with four stale-answer leaks and zero unsafe writes. The matched
+no-memory condition scored 0.988, 0.000, and 0.000. Full evidence is in
+`outputs/hy3_live/`.
 
 ## Reference evaluation environment
 

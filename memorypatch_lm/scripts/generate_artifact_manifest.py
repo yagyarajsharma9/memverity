@@ -21,6 +21,8 @@ INCLUDE = (
     "outputs/compaction_demo.json",
     "outputs/realstyle_eval.json",
     "outputs/realstyle_eval_mthos_3b_20260713.json",
+    "outputs/hy3_live/hy3_mcp_evaluation.json",
+    "outputs/hy3_live/HY3_LIVE_EVALUATION.md",
     "outputs/stale_headtohead_full.json",
     "figures/fig_task7.svg",
     "figures/fig_task7.pdf",

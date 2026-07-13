@@ -25,7 +25,9 @@ Include:
 - `scripts/serve.py` has no authentication, authorization, TLS, rate limiting,
   or multi-user isolation. Bind it to loopback only.
 - JSONL memory is stored unencrypted on disk.
-- Secret detection is a keyword heuristic and will miss credentials.
+- Sensitive-data rejection is a keyword heuristic and will miss some private
+  data or credentials. It blocks common authentication, financial, government
+  identifier, and precise-address keys or contexts.
 - Web and document ingestion processes untrusted text.
 - OpenAI-compatible backends receive prompts and active-memory context; use only
   endpoints whose data-handling policy is acceptable.

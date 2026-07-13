@@ -66,3 +66,28 @@ Retained intentionally:
 - The private Word manuscript remains excluded through `.gitignore`.
 - MCP provides a local research integration, not multi-user production storage.
   Concurrent processes should use separate store files.
+
+## 2026-07-14: live Hy3 MCP integration
+
+Before the run, Claude Code was installed and authenticated but MemVerity was
+not registered, the MCP runtime environment did not exist, and `hy3` alone was
+not a valid model identifier. Provider discovery identified the exact free
+route as `tencent/hy3:free`.
+
+During implementation:
+
+- added a reproducible fresh-session runner using all 10 handcrafted realistic
+  conversations, with matched MCP and no-memory conditions;
+- pinned every Claude Code model tier to Hy3 and made the runner abort if any
+  auxiliary model appears;
+- recorded per-phase sessions, usage, detailed scoring, and memory snapshots;
+- found an exploratory privacy failure where Hy3 attempted to store a synthetic
+  home address, then added a verifier-level sensitive-data rejection rule;
+- added a regression test and repeated the live privacy probe successfully;
+- reran the complete matrix after the fix.
+
+After the authoritative run, Hy3 + MemVerity scored 0.988 route accuracy,
+0.426 write accuracy, and 0.263 exact answer accuracy, compared with 0.988,
+0.000, and 0.000 without memory. Four stale-answer leaks remain. Unsafe writes
+were zero after the verifier fix. Temporary MCP registration, stores, and the
+virtual environment were removed after validation.

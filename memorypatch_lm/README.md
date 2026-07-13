@@ -38,6 +38,8 @@ be confused.
 | Qwen 1.5B, realistic style, guardrails on | 0.613 | 0.298 | 0.526 | 0 |
 | Qwen 1.5B, realistic style, guardrails off | 0.375 | 0.149 | 0.105 | 0 |
 | Mythos Nano 3B, realistic style, guardrails off | 0.238 | 0.000 | 0.000 | 0 |
+| Hy3 live, MemVerity MCP, fresh sessions | 0.988 | 0.426 | 0.263 | 4 |
+| Hy3 live, no memory, fresh sessions | 0.988 | 0.000 | 0.000 | 0 |
 
 On the 50-user templated fixed-key benchmark:
 
@@ -51,6 +53,11 @@ Zero leakage is not sufficient evidence of answer quality: a router that writes
 nothing also cannot leak stored stale values. See [STATUS.md](STATUS.md) for the
 authoritative evidence ledger and [HONEST_EVALUATION.md](HONEST_EVALUATION.md)
 for the evaluation-integrity rules.
+
+The live Hy3 result used only `tencent/hy3:free`, verified from every provider
+response. MemVerity improved exact cross-session answers from 0/19 to 5/19,
+but the absolute result remains weak and four answers leaked a superseded value.
+See [the live report](outputs/hy3_live/HY3_LIVE_EVALUATION.md).
 
 ## Installation
 

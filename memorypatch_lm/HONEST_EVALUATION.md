@@ -1,10 +1,24 @@
 # Honest Evaluation Guide
 
-Last updated: 2026-07-06
+Last updated: 2026-07-14
 
 This file exists because the early benchmark numbers (`accuracy=1.0`,
 `route_accuracy=1.0`) looked stronger than they actually were. This document
 explains why, what was fixed, and how to produce numbers you can defend.
+
+## Live provider and MCP rules
+
+- Record the exact provider model ID from every response, not only the CLI
+  argument. Abort a single-model run if an auxiliary model appears.
+- Give matched conditions the same current messages and session boundaries.
+- Report MCP tool-execution failures as end-to-end failures; do not silently
+  replace missing model writes with direct controller calls.
+- Preserve per-turn records, provider usage, and memory snapshots while deleting
+  temporary credentials, configuration, and runtime stores.
+- A no-memory system with zero stale leakage is not safer if it remembered
+  nothing. Report answer and write accuracy beside leakage.
+- Provider-reported nominal cost is not proof of billing, even when the selected
+  route contains `:free`.
 
 ## The problem with the original 1.0 metrics
 

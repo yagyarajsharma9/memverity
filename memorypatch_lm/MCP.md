@@ -114,3 +114,6 @@ The MCP process is local and uses stdio. It does not open a network port or
 require an API key. A connected client can read and modify the configured
 memory store. Do not share one store across users who require isolation.
 `forget` archives records for audit and is not secure physical deletion.
+The verifier rejects common sensitive keys and contexts even when a client
+attempts to store them, but this is a keyword heuristic rather than a complete
+privacy or secret-scanning system.

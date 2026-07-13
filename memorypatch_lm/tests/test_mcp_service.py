@@ -39,6 +39,19 @@ class MCPServiceTests(unittest.TestCase):
         self.assertFalse(rejected["accepted"])
         self.assertEqual(self.service.recall("project.language")["value"], "Python")
 
+    def test_sensitive_write_is_rejected_even_when_client_routes_it(self) -> None:
+        before = self.service.store.to_dicts()
+        rejected = self.service.remember(
+            "user.home_address",
+            "14 Temple Lane",
+            "Keep my home address at 14 Temple Lane for later deliveries.",
+            "coding_agent",
+        )
+
+        self.assertFalse(rejected["accepted"])
+        self.assertFalse(rejected["verification"]["not_sensitive"])
+        self.assertEqual(before, self.service.store.to_dicts())
+
     def test_search_forget_and_status(self) -> None:
         self.service.remember("project.test_command", "python -m unittest")
         matches = self.service.search("test command")

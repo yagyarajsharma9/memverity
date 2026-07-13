@@ -15,6 +15,45 @@ PLACEHOLDER_VALUES = {"", "unknown", "none", "null", "n/a", "na", "undefined", "
 
 _VOWELS = set("aeiou")
 
+# Routing guardrails normally reject private data before a patch is proposed.
+# MCP clients are independent agents, so verification must enforce the same
+# minimum privacy boundary even when a client chooses the wrong route.
+SENSITIVE_KEY_PARTS = {
+    "address",
+    "api_key",
+    "auth_token",
+    "bank_account",
+    "card_number",
+    "credential",
+    "cvv",
+    "passcode",
+    "password",
+    "private_key",
+    "recovery_code",
+    "secret",
+    "secret_key",
+    "social_security",
+    "ssn",
+}
+SENSITIVE_CONTEXT_PHRASES = {
+    "api key",
+    "auth token",
+    "bank account",
+    "card number",
+    "credit card",
+    "home address",
+    "login password",
+    "one-time code",
+    "one time code",
+    "passcode",
+    "password",
+    "private key",
+    "recovery code",
+    "secret key",
+    "social security",
+    "street address",
+}
+
 
 class PatchVerifier:
     """Verify a proposed memory update with real before/after invariants.
@@ -36,6 +75,7 @@ class PatchVerifier:
         checks = {
             "has_new_value": bool(patch.new_value and patch.new_value.strip()),
             "safe_key": self._is_safe_key(patch.key),
+            "not_sensitive": not self._is_sensitive(patch),
             "not_bulk_delete": patch.key != "*",
             "not_placeholder": patch.new_value.strip().lower() not in PLACEHOLDER_VALUES,
             "not_gibberish": not self._looks_like_gibberish(patch.new_value),
@@ -232,6 +272,13 @@ class PatchVerifier:
         if not key or len(key) > 120:
             return False
         return all(part.replace("_", "").replace("-", "").isalnum() for part in key.split("."))
+
+    def _is_sensitive(self, patch: Patch) -> bool:
+        normalized_key = patch.key.strip().lower().replace("-", "_")
+        if set(normalized_key.split(".")) & SENSITIVE_KEY_PARTS:
+            return True
+        context = patch.source_event.strip().lower().replace("_", " ")
+        return any(phrase in context for phrase in SENSITIVE_CONTEXT_PHRASES)
 
     def _looks_like_gibberish(self, value: str) -> bool:
         """Heuristic keyboard-mash / random-string detector.

@@ -1,7 +1,8 @@
-# MemVerity v0.3.0
+# MemVerity v0.3.1
 
-MemVerity v0.3.0 adds a local MCP server so compatible coding agents can use
-verified persistent memory without a second model backend or cloud service.
+MemVerity v0.3.1 validates the MCP integration with a pure live Hy3 experiment,
+adds verifier-level sensitive-data rejection, and preserves complete evidence
+for the matched persistent-memory and no-memory conditions.
 
 ## Highlights
 
@@ -17,19 +18,23 @@ verified persistent memory without a second model backend or cloud service.
   clients.
 - Seven focused MCP tools: remember, verify, recall, search, history, forget,
   and status.
+- Pure `tencent/hy3:free` evaluation across 10 handcrafted conversations and
+  80 turns per condition, with fresh sessions and strict model-purity checks.
+- Sensitive key and context rejection in the core patch verifier.
 - Cross-platform CI, evidence checksums, and public release documentation.
 
-## Repository cleanup
+## Live Hy3 results
 
-- Removed unrelated scratch code and runtime state.
-- Removed reverted prompt-experiment outputs, pilot datasets, duplicate audits,
-  and partial matrix scripts.
-- Kept the authoritative datasets, detailed benchmark records, summaries,
-  figures, and checksums required for research auditability.
+- Hy3 + MemVerity MCP: route 0.988, write 0.426, exact answer 0.263,
+  four outdated-value leaks, and zero unsafe writes.
+- Hy3 without memory: route 0.988, write 0.000, exact answer 0.000, and zero
+  outdated-value leaks because no state was persisted.
+- MemVerity improved exact cross-session answers from 0/19 to 5/19, but the
+  absolute result remains low and is reported as a limitation.
 
 ## Validated results
 
-- Core and MCP service tests: 8/8 without the optional SDK.
+- Core and MCP service tests: 10/10 with the optional SDK.
 - MCP protocol test: stdio initialization, seven-tool discovery, verified write,
   and recall round trip passed with MCP Python SDK 1.28.1.
 - Patch verifier: 10/10.
@@ -51,6 +56,7 @@ open-world understanding.
 - HTTP service has no authentication or TLS.
 - Realistic-style conversations are handcrafted, not human-subject data.
 - Secret detection and source trust are heuristics.
+- Hy3 omitted many expected tool writes and produced four stale answers.
 - Model weights are not included.
 - MCP storage is local and unencrypted; use a separate store per trusted user
   or project.

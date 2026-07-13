@@ -6,6 +6,22 @@ All notable public changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-07-14
+
+### Added
+
+- Reproducible live `tencent/hy3:free` evaluation with matched MemVerity MCP
+  and no-memory conditions, strict model-purity checks, detailed records, and
+  memory-state snapshots.
+- Regression coverage for sensitive writes attempted by MCP clients.
+- SPDX license metadata for warning-free builds with current setuptools releases.
+
+### Security
+
+- Patch verification now rejects common authentication, financial, government
+  identifier, and precise-address keys or contexts even when an external MCP
+  agent chooses the wrong route.
+
 ## [0.3.0] - 2026-07-13
 
 ### Added

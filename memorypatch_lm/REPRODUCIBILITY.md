@@ -98,6 +98,22 @@ The dataset contains 10 author-constructed conversations and no human-subject
 data. The script runs every turn through the actual agent and reports guardrails
 on and off separately.
 
+## Live Hy3 through MemVerity MCP
+
+Install the MCP extra and authenticate Claude Code, then run:
+
+```powershell
+.venv\Scripts\python.exe scripts\run_hy3_mcp_eval.py
+```
+
+The runner requests `tencent/hy3:free`, pins every Claude Code model tier to
+that identifier, and aborts if provider metadata contains another model. It
+uses the 10 handcrafted conversations as eight fresh-session phases and runs
+matched MCP and no-memory conditions. Temporary MCP configuration and memory
+stores are deleted automatically. Results are stored in
+`outputs/hy3_live/hy3_mcp_evaluation.json` and summarized in
+`outputs/hy3_live/HY3_LIVE_EVALUATION.md`.
+
 ## Output interpretation
 
 - `*_summary.json` files contain aggregate metrics.

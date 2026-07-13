@@ -24,7 +24,7 @@ def panel(x, y, pw, ph, ptitle, labels, values, ymax, colors, fmt="{:.3f}", na="
     pad = 45
     left = x + pad
     right = x + pw - 10
-    top = y + 30
+    top = y + 45
     bottom = y + ph - 25
     span = bottom - top
     s = [f'<text x="{x+pw/2}" y="{y+18}" text-anchor="middle" font-size="13" font-weight="bold">{ptitle}</text>']
@@ -56,7 +56,7 @@ def panel_grouped(x, y, pw, ph, ptitle, labels, v1, v2, ymax, colors, fmt="{:.3f
     left = x + pad
     right = x + pw - 10
     bottom = y + ph - 25
-    span = bottom - (y + 30)
+    span = bottom - (y + 45)
     s = [f'<text x="{x+pw/2}" y="{y+18}" text-anchor="middle" font-size="13" font-weight="bold">{ptitle}</text>']
     for g in range(0, 5):
         val = ymax * g / 4
@@ -84,10 +84,10 @@ body1 = panel(10, 30, 370, 330, "Answer accuracy (templated)",
               ["memorypatch", "simple_memory", "vector_memory"],
               [1.000, 0.455, 0.455], 1.0,
               ["#2e7d32", "#c62828", "#ef6c00"])
-body1 += panel(400, 30, 370, 330, "Outdated leakage (stale active values)",
+body1 += panel(400, 30, 370, 330, "Outdated leakage (stale key resolutions)",
               ["memorypatch", "simple_memory", "vector_memory"],
-              [0, 150, None], 150,
-              ["#2e7d32", "#c62828", "#ef6c00"], fmt="{:.0f}", na="n/a")
+              [0, 150, 100], 150,
+              ["#2e7d32", "#c62828", "#ef6c00"], fmt="{:.0f}")
 svg1 = make_svg(780, 380, body1, "Figure 1. Verified memorypatch vs naive memory (50-user, Levels 1-5)")
 with open(os.path.join(HERE, "fig_task8.svg"), "w") as f:
     f.write(svg1)

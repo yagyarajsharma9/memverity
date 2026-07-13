@@ -51,7 +51,23 @@ class MemoryStore:
 
     def answer_key(self, key: str) -> str | None:
         memory = self.latest_active(key)
-        return memory.value if memory else None
+        if memory:
+            return memory.value
+
+        # A verified compaction can replace several physical records with one
+        # summary while retaining an exact per-key value map in metadata. This
+        # keeps original keys addressable without keeping every old record
+        # active or trying to parse values back out of free-form summary text.
+        summaries = [
+            item for item in self.memories
+            if item.status == MemoryStatus.ACTIVE
+            and item.source == "compaction"
+            and key in item.metadata.get("key_values", {})
+        ]
+        if not summaries:
+            return None
+        latest = sorted(summaries, key=lambda item: item.updated_at)[-1]
+        return str(latest.metadata["key_values"][key])
 
     def answer_key_first(self, key: str) -> str | None:
         memory = self.first_active(key)

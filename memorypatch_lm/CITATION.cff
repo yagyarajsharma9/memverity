@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use MemoryPatch-LM, please cite this software and the accompanying paper."
+title: "MemoryPatch-LM: Behavioral Verification for Persistent Memory in Small Language-Model Agents"
+type: software
+version: 0.1.0
+date-released: 2026-07-13
+repository-code: "https://github.com/yagyarajsharma9/memorypatch-lm"
+authors:
+  - name: "MemoryPatch-LM contributors"
+license: MIT
+abstract: >-
+  A training-free research prototype for behaviorally verified corrections,
+  archive-don't-delete memory, and verified compaction in small LLM agents.
+keywords:
+  - language model agents
+  - persistent memory
+  - memory verification
+  - temporal validity
+  - stale information
+preferred-citation:
+  type: article
+  title: "MemoryPatch-LM: Behavioral Verification for Persistent Memory in Small Language-Model Agents"
+  authors:
+    - name: "MemoryPatch-LM contributors"
+  year: 2026
+  notes: "Manuscript in preparation; update this record with the archival identifier after publication."

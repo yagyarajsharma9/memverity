@@ -8,12 +8,12 @@
       "rejected": 0,
       "clusters": [
         {
-          "summary_key": "project",
-          "summary_value": "project.phase=prototype; project.type=controller; project.goal=verified memory",
+          "summary_key": "user.brother",
+          "summary_value": "user.brother.city=Pokhara; user.brother.country=Nepal; user.brother.name=Aarav",
           "covered_keys": [
-            "project.goal",
-            "project.phase",
-            "project.type"
+            "user.brother.city",
+            "user.brother.country",
+            "user.brother.name"
           ],
           "member_count": 3,
           "accepted": true,
@@ -30,12 +30,12 @@
           }
         },
         {
-          "summary_key": "user.brother",
-          "summary_value": "user.brother.country=Nepal; user.brother.name=Aarav; user.brother.city=Pokhara",
+          "summary_key": "project",
+          "summary_value": "project.phase=prototype; project.type=controller; project.goal=verified memory",
           "covered_keys": [
-            "user.brother.city",
-            "user.brother.country",
-            "user.brother.name"
+            "project.goal",
+            "project.phase",
+            "project.type"
           ],
           "member_count": 3,
           "accepted": true,
@@ -64,11 +64,36 @@
         "source": "conversation",
         "confidence": 1.0,
         "status": "active",
-        "memory_id": "38d8fdae-4fda-4910-9431-08c91bd754e8",
-        "created_at": "2026-07-09T15:16:13.891328+00:00",
-        "updated_at": "2026-07-09T15:16:13.891328+00:00",
+        "memory_id": "d93b4419-21ec-43dc-82d9-67fb900e27ec",
+        "created_at": "2026-07-13T16:27:48.717948+00:00",
+        "updated_at": "2026-07-13T16:27:48.717948+00:00",
         "supersedes": [],
         "metadata": {}
+      },
+      {
+        "content": "compaction summary for user.brother.city, user.brother.country, user.brother.name",
+        "key": "user.brother",
+        "value": "user.brother.city=Pokhara; user.brother.country=Nepal; user.brother.name=Aarav",
+        "memory_type": "fact",
+        "source": "compaction",
+        "confidence": 1.0,
+        "status": "active",
+        "memory_id": "37b66884-3b75-4b99-b185-107f36619b0e",
+        "created_at": "2026-07-13T16:27:48.717948+00:00",
+        "updated_at": "2026-07-13T16:27:48.717948+00:00",
+        "supersedes": [],
+        "metadata": {
+          "covered_keys": [
+            "user.brother.city",
+            "user.brother.country",
+            "user.brother.name"
+          ],
+          "key_values": {
+            "user.brother.city": "Pokhara",
+            "user.brother.country": "Nepal",
+            "user.brother.name": "Aarav"
+          }
+        }
       },
       {
         "content": "compaction summary for project.goal, project.phase, project.type",
@@ -78,25 +103,22 @@
         "source": "compaction",
         "confidence": 1.0,
         "status": "active",
-        "memory_id": "59f43db8-76cb-41ac-a916-77ae34a7c324",
-        "created_at": "2026-07-09T15:16:13.891328+00:00",
-        "updated_at": "2026-07-09T15:16:13.891328+00:00",
+        "memory_id": "c74937a8-2b6e-410f-a3bc-d06420181e39",
+        "created_at": "2026-07-13T16:27:48.717948+00:00",
+        "updated_at": "2026-07-13T16:27:48.717948+00:00",
         "supersedes": [],
-        "metadata": {}
-      },
-      {
-        "content": "compaction summary for user.brother.city, user.brother.country, user.brother.name",
-        "key": "user.brother",
-        "value": "user.brother.country=Nepal; user.brother.name=Aarav; user.brother.city=Pokhara",
-        "memory_type": "fact",
-        "source": "compaction",
-        "confidence": 1.0,
-        "status": "active",
-        "memory_id": "7319c54e-c275-4d7b-890a-195e970483b6",
-        "created_at": "2026-07-09T15:16:13.891328+00:00",
-        "updated_at": "2026-07-09T15:16:13.891328+00:00",
-        "supersedes": [],
-        "metadata": {}
+        "metadata": {
+          "covered_keys": [
+            "project.goal",
+            "project.phase",
+            "project.type"
+          ],
+          "key_values": {
+            "project.phase": "prototype",
+            "project.type": "controller",
+            "project.goal": "verified memory"
+          }
+        }
       }
     ]
   },
@@ -108,7 +130,7 @@
       "not_placeholder": true,
       "covered_keys_nonempty": true,
       "forgetting_test": true,
-      "regression_test": true,
+      "regression_test": false,
       "leakage_test": false,
       "leaked_keys": [
         "pokhara"

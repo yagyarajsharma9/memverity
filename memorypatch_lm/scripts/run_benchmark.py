@@ -19,6 +19,7 @@ from memorypatch_lm.agent import (
 from memorypatch_lm.baselines import DCRBaselineAgent
 from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
 from memorypatch_lm.openai_backend import OpenAIBackend
+from memorypatch_lm.schema import MemoryStatus
 
 
 AGENTS = {
@@ -225,6 +226,30 @@ def run_scenario(agent, scenario: dict) -> dict:
         for memory in memories:
             if memory.status == MemoryStatus.ACTIVE and memory.value == stale_values.get(memory.key):
                 outdated_leakage += 1
+    else:
+        # Append-only/vector baselines do not expose MemoryStore. Measure the
+        # stale value their own retrieval path would currently return instead
+        # of silently reporting zero merely because `.store` is absent.
+        lookup = getattr(agent, "_lookup", None)
+        if callable(lookup):
+            final_values = scenario.get("metadata", {})
+            stale_values = {}
+            scenario_text = "\n".join(turn.get("user", "") for turn in scenario.get("turns", []))
+            if (
+                final_values.get("current_city")
+                and final_values.get("initial_city") != final_values.get("current_city")
+                and final_values.get("current_city") in scenario_text
+            ):
+                stale_values["current_city"] = final_values.get("initial_city")
+            if (
+                final_values.get("current_project")
+                and final_values.get("initial_project") != final_values.get("current_project")
+                and final_values.get("current_project") in scenario_text
+            ):
+                stale_values["project"] = final_values.get("initial_project")
+            for key, stale_value in stale_values.items():
+                if stale_value is not None and normalize(lookup(key) or "") == normalize(stale_value):
+                    outdated_leakage += 1
 
     return {
         "user_id": scenario["user_id"],

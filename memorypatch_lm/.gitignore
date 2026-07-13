@@ -11,3 +11,25 @@ outputs/open_world_smoke_*/
 # Local agent/assistant scaffolding (not part of the research project)
 .claude/
 .agents/
+
+# Local environments and build artifacts
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+.coverage
+htmlcov/
+
+# LaTeX build products (source and final reviewed PDF are kept separately)
+submission/acl-style/*.aux
+submission/acl-style/*.bbl
+submission/acl-style/*.blg
+submission/acl-style/*.fdb_latexmk
+submission/acl-style/*.fls
+submission/acl-style/*.log
+submission/acl-style/*.out
+submission/acl-style/*.synctex.gz
+
+# Local assistant handoff, not part of the public research artifact
+/HANDOFF_GPT.md

@@ -1,5 +1,17 @@
 # MemoryPatch-LM — Submission Plan
 
+## Packaging update (2026-07-13)
+
+An anonymous ACL/ARR short-paper source package now exists in
+`submission/acl-style/`. It uses the official ACL review style and contains a
+1,227-word pre-limitations manuscript plus a 144-word abstract, two result
+tables, a focused Limitations section, and Ethical Considerations. Official ARR
+rules allow four content pages for short papers, with Limitations, Ethical
+Considerations, and references outside that content limit. The environment has
+no TeX distribution, so final PDF compilation, A4/page-count/font checks, the
+responsible-NLP form, author metadata, and OpenReview submission remain external
+release steps.
+
 **Paper:** `PAPER.md` (current draft, ~3,800 words body excluding appendices/refs)
 **Contribution:** Independent training-free confirmation of verified-memory direction at 1.5B, with behavioral clone-and-simulate patch verifier (C1) and adversarial 4-cell honesty protocol (C2).
 

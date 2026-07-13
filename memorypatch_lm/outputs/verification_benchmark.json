@@ -146,7 +146,7 @@
         "not_placeholder": true,
         "covered_keys_nonempty": true,
         "forgetting_test": true,
-        "regression_test": true,
+        "regression_test": false,
         "leakage_test": false,
         "leaked_keys": [
           "pokhara"

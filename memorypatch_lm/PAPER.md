@@ -7,13 +7,13 @@
 Small instruct LLMs forget between turns and silently serve stale facts when a
 user corrects them. We present MemoryPatch-LM, a memory-control layer that
 sits around a frozen small LLM (Qwen2.5-1.5B-Instruct) and gives it permanent
-external memory with three properties: (1) every memory write is a verified
-patch that must pass before/after simulation invariants; (2) old memory is
+external memory with three properties: (1) corrections and compactions are
+verified patches that must pass before/after simulation invariants; (2) old memory is
 archived, never deleted, so corrections preserve history; (3) a lexical
 staleness/leakage metric tracks whether obsolete values resurface. Across a
 fixed-key benchmark the verified system reaches 1.0 accuracy with zero
-outdated leakage, while naive append memory (a RAG/vector strawman) drops to
-0.45 accuracy and leaks 150 stale values. On adversarial paraphrased phrasing a
+outdated leakage, while naive append baselines drop to 0.45 accuracy and return
+100--150 stale scenario-key values (100 vector; 150 simple append). On adversarial paraphrased phrasing a
 rule-based extractor collapses from 1.0 to 0.0, motivating the LLM-based router,
 which reaches a 0.982 honest headline (adversarial, guardrails off) at 20
 users. We scale the open-world routing benchmark to 200 users / 3,400 route
@@ -74,7 +74,7 @@ lineage. Section 7 concludes.
     user / document / tool text
       -> route  + extract claims (LLM or regex)
       -> propose Patch / KnowledgeClaim
-      -> verify (clone store, simulate before/after, check invariants)
+      -> verify patch behavior or consolidate source evidence
       -> accept -> archive old value, activate new
          reject -> keep memory unchanged
       -> answer using latest ACTIVE verified memory
@@ -123,15 +123,13 @@ Free-form messages are routed to answer_only / remember / update / forget_reques
 
 ### 4.1 Fixed-key: verified memory vs naive vector/RAG memory (Task 8)
 
-50-user Levels 1-5, outdated_leakage = stale ACTIVE values.
+50-user Levels 1-5. `outdated_leakage` counts stale values returned by the
+system's current key-resolution path for each superseded scenario key.
 
     system                                    templated  adversarial  leakage
     memorypatch (verified, archive)            1.000      0.000       0
     simple_memory (append, no verify)          0.455      0.000       150
-    vector_memory (cosine retrieve, no verify) 0.455      0.000       n/a*
-
-* vector_memory keeps no MemoryStore, so its leak count is not computed; like
-simple_memory it appends stale values without archiving.
+    vector_memory (cosine retrieve, no verify) 0.455      0.000       100
 
 ![Figure 1: verified memorypatch vs naive memory (50-user, Levels 1-5)](figures/fig_task8.svg)
 
@@ -221,8 +219,8 @@ Scaled 50/200-user matrix: see outputs/task7/.
 
 1. The LLM honest headline (0.982) leaves a ~0.96 to 0.98 ceiling; implicit-update
    facts (L3) and some adversarial name phrasings (L1) are weak spots.
-2. Free keyless internet ingestion (DuckDuckGo/GitHub) is implemented but
-   unbenchmarked end-to-end at scale.
+2. Free keyless internet ingestion is benchmarked only on a small local corpus
+   and four live web sources; it is not evaluated at production scale.
 3. Compaction clustering is token-jaccard (simple); may under/over-cluster very
    short or near-duplicate facts.
 4. No LoRA/fine-tuning yet (not required - the contribution is model-independent).
@@ -307,7 +305,7 @@ demonstration that the mechanism works at 1.5B with no training.
 
 We presented MemoryPatch-LM, a training-free memory controller for a frozen 1.5B
 LLM that decides per message whether to remember, update, reject, or answer, and
-applies changes only through verified patches. The contribution is not new
+applies corrections and compactions through verified patches. The contribution is not new
 primitives - temporal validity, leakage metrics, and patch/rollback are now
 established by MemStrata, STALE, and the memory-agent lineage - but two things
 the prior art does not: a behavioral clone-and-simulate verifier (C1) that asserts
@@ -315,7 +313,8 @@ target, regression, forgetting, and compaction-leakage invariants on a deep copy
 of the store, and an adversarial four-cell honesty framework (C2) that reports the
 LLM alone rather than the best-case number. These two assets are what make the
 result defensible: on the fixed-key benchmark the verified system holds
-outdated_leakage at 0 where naive memory leaks 150 stale values, and the LLM
+outdated_leakage at 0 where naive memory returns 100--150 stale scenario-key
+values, and the LLM
 router reaches a 0.982 honest headline (adversarial, guardrails off) at 1.5B with
 no training - a small-scale confirmation of a direction the field is rapidly
 advancing. The principal limitation is the open-world router, whose accuracy is
@@ -411,18 +410,7 @@ Adversarial evaluation is used on the system's OWN benchmarks (synthetic paraphr
 
 No human subjects were involved. The "real-style" dataset (`data/realstyle_10.jsonl`, 10 conversations / 80 turns) is handcrafted by the authors, not scraped from human interactions.
 
-## Limitations (refreshed)
-
-1. **LLM honest headline ceiling:** The 0.982 (adversarial + guardrails-off, 20 users) leaves a ~2% gap; implicit-update facts (L3) and some adversarial name phrasings (L1) are the remaining weak spots.
-2. **Free keyless internet ingestion** (DuckDuckGo/GitHub) is implemented but unbenchmarked end-to-end at scale.
-3. **Compaction clustering** uses token Jaccard overlap (simple); may under/over-cluster very short or near-duplicate facts.
-4. **No fine-tuning/LoRA** (not required — the contribution is model-independent), but Phase-3 LoRA would be the only way to test "can a tuned small model replace hand-written guardrails" once the guardrails-off baseline exists (P0a).
-5. **Real-style evaluation is small and handcrafted:** 10 conversations / 80 turns (`data/realstyle_10.jsonl`), run *through* the live agent (`scripts/run_real_eval.py`). The honest numbers on the frozen 1.5B are: guardrails-ON route 0.613 / memory-write 0.298 / answer 0.526 / leakage 0; guardrails-OFF (honest headline) route 0.375 / memory-write 0.149 / answer 0.105 / leakage 0. This is a substantial drop from the synthetic 0.982, attributable to paraphrased facts, free-form preference phrasings, and one-shot open-world routing. It is reported openly because the verified-patch layer *still keeps outdated_leakage=0* even when routing/extraction degrade — that is the actual contribution. Scale and diversity of the real-style set is the main remaining gap.
-6. **STALE/DCR comparison is probe-replication, not their data:** The head-to-head uses our replication of STALE's three axes and DCR's max(timestamp) aggregator inside our harness, clearly labeled as such in `outputs/stale_headtohead_full.json`. Their original probe sets are not publicly available; we replicate the *shape*, not their data.
-
-## Ethics (continued)
-
-No further ethics considerations beyond those stated above. The system has no autonomous agency, no tool-use capabilities that affect the external world, and no training or data-collection component that could leak private information beyond what the user explicitly provides.
+## References
 
 - Yadav, N. MemStrata: Temporal Validity in Retrieval Memory. arXiv:2606.26511.
 - Chao, H. et al. STALE: Can LLM Agents Know When Their Memories Are No Longer Valid? arXiv:2605.06527.
@@ -432,5 +420,4 @@ No further ethics considerations beyond those stated above. The system has no au
 - Xu, W. et al. A-MEM: Agentic Memory for LLM Agents. arXiv:2502.12110.
 - Zep AI. Graphiti: A Temporal Knowledge Graph Architecture for Agent Memory. arXiv:2501.13956.
 - Wang, S. et al. Knowledge Editing for Large Language Models: A Survey. arXiv:2310.16218.
-- Hu et al. MemoryAgentBench (MAB). 2026. (cited in Reddy & Challaram, arXiv:2606.01435; verify arXiv ID)
 - Park, J. S. et al. Generative Agents: Interactive Simulacra of Human Behavior. arXiv:2304.03442.

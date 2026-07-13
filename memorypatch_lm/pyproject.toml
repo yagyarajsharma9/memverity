@@ -25,6 +25,7 @@ memorypatch-ingestion = "scripts.run_ingestion_pipeline:main"
 memorypatch-source-verification-demo = "scripts.run_source_verification_demo:main"
 memorypatch-text-ingestion-demo = "scripts.run_text_ingestion_demo:main"
 memorypatch-verification-benchmark = "scripts.run_verification_benchmark:main"
+memorypatch-serve = "scripts.serve:main"
 
 [tool.setuptools]
 packages = ["memorypatch_lm", "scripts"]

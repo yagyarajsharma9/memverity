@@ -16,9 +16,7 @@ from memorypatch_lm.agent import (
     SimpleMemoryAgent,
     VectorMemoryAgent,
 )
-from memorypatch_lm.llm_backend import LLMAnalyzer, LLMConfig, TransformersBackend
-from memorypatch_lm.openai_backend import OpenAIBackend
-from memorypatch_lm.schema import MemoryStatus
+from memorypatch_lm.baselines import DCRBaselineAgent
 
 
 AGENTS = {
@@ -29,6 +27,7 @@ AGENTS = {
     "llm_memorypatch": LLMMemoryPatchAgent,
     "open_world_llm": OpenWorldMemoryPatchAgent,
     "vector_memory": VectorMemoryAgent,
+    "dcr_baseline": DCRBaselineAgent,
 }
 
 
@@ -62,6 +61,8 @@ def build_agent(system: str, args, analyzer: LLMAnalyzer | None = None):
         if system == "llm_memorypatch":
             return LLMMemoryPatchAgent(analyzer)
         return OpenWorldMemoryPatchAgent(analyzer)
+    if system == "dcr_baseline":
+        return DCRBaselineAgent()
     return AGENTS[system]()
 
 

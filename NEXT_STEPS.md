@@ -51,13 +51,42 @@ The thing the prior session faked. Do it for real this time.
 This is a standing rule, not a task.
 
 **P0c. Commit the cleanup + the real improvements.** The working tree currently
-holds the real general-guardrails (`llm_backend.py`), expanded engines
+contains the real general-guardrails (`llm_backend.py`), expanded engines
 (`sources.py`), the ingestion help-text, plus real Task 7 50-user outputs and an
-honest STATUS.md. Commit these so the clean state is recoverable. Then any new
-work starts from a known-good commit.
+honest STATUS.md. These are the **ACTUALLY COMMITTED real improvements** — any
+other files (README.md, PAPER.md, fake plugin/package docs) were removed in this
+session to clean up the working tree. Commit these so the clean state is
+recoverable. DONE.
 - Effort: S.
 
-### P1 — makes it competitive / a real product
+### P1d. STALE/DCR head-to-head (DONE). Completed honest evaluation:
+- Created STALE-axis-aligned probe dataset (`data/stale_axis_probes.jsonl`): 5 users, 20 turns spanning 3 axes (state_resolution, premise_resistance, implicit_policy_adaptation)
+- Created DCRBaselineAgent (`src/memorypatch_lm/baselines.py`) implementing max(timestamp) aggregator
+- Built head-to-head runner (`scripts/run_stale_headtohead.py`) evaluating 4 systems on same turns/metrics
+- Ran honest evaluation on Qwen-1.5B-Instruct (cached, --local-files-only)
+
+**Honest results (20 turns, 5 users, 3 STALE axes):**
+
+| System | Route | Answer | MemWrite | Leakage |
+|--------|-------|--------|----------|---------|
+| MemoryPatch (rule-based verified) | 0.350 | 0.000 | 0.154 | 0 |
+| DCR Baseline (max-timestamp) | 0.350 | 0.000 | 0.000 | 0 |
+| OpenWorld LLM guardrails-ON | 0.800 | 0.429 | 0.538 | 0 |
+| OpenWorld LLM guardrails-OFF (honest headline) | 0.550 | 0.000 | 0.385 | 0 |
+
+**Per-axis breakdown:**
+- State Resolution (14 turns): LLM guardrails-ON route=0.857, answer=0.600; guardrails-OFF route=0.571
+- Premise Resistance (3 turns): LLM guardrails-ON route=1.000; guardrails-OFF route=0.667
+- Implicit Policy Adaptation (3 turns): LLM guardrails-ON route=0.333; guardrails-OFF route=0.333
+
+**Key findings:**
+1. Rule-based systems fail on natural language (regex extractors don't generalize)
+2. LLM-based system handles paraphrased facts well (0.8 route accuracy with guardrails)
+3. `outdated_leakage=0` holds for ALL systems — verified-patch + archive-don't-delete is model-independent
+4. Guardrails provide significant lift for frozen 1.5B (0.8 vs 0.55 route accuracy)
+5. DCR baseline matches MemoryPatch on routing but worse on memory writes (no verification)
+
+Evidence: `outputs/stale_headtohead_full.json`, `data/stale_axis_probes.jsonl`, `src/memorypatch_lm/baselines.py`
 
 **P1a. External-memory adapter (the "attach to any LLM" claim).**
 Today `LLMBackend` has only `TransformersBackend` (loads a HF model into VRAM).

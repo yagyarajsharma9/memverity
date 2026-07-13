@@ -29,11 +29,11 @@ Systems:
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 20 --output data\synthetic_users.jsonl
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\compare_results.py --output-dir outputs
+python scripts\generate_benchmark.py --users 20 --output data\synthetic_users.jsonl
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
+python scripts\compare_results.py --output-dir outputs
 ```
 
 Result:
@@ -70,12 +70,12 @@ Systems:
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 200 --levels 5 --output data\synthetic_users.jsonl
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system full_context
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\compare_results.py --output-dir outputs
+python scripts\generate_benchmark.py --users 200 --levels 5 --output data\synthetic_users.jsonl
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system full_context
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
+python scripts\compare_results.py --output-dir outputs
 ```
 
 Result:
@@ -116,8 +116,8 @@ System:
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\llm_check_users.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
+python scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
+python scripts\run_benchmark.py --dataset data\llm_check_users.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
 ```
 
 Result:
@@ -155,8 +155,8 @@ System:
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 1 --levels 6 --only-level 6 --output data\open_world_level6_smoke.jsonl
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\open_world_level6_smoke.jsonl --system open_world_llm --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
+python scripts\generate_benchmark.py --users 1 --levels 6 --only-level 6 --output data\open_world_level6_smoke.jsonl
+python scripts\run_benchmark.py --dataset data\open_world_level6_smoke.jsonl --system open_world_llm --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
 ```
 
 Result:
@@ -183,7 +183,7 @@ Test the permanent-memory idea: old knowledge remains in memory but loses active
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_consolidation_demo.py
+python scripts\run_consolidation_demo.py
 ```
 
 Result:
@@ -217,7 +217,7 @@ local text -> LLM extracts knowledge claims -> consolidation updates permanent m
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_text_ingestion_demo.py --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 256 --local-files-only
+python scripts\run_text_ingestion_demo.py --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 256 --local-files-only
 ```
 
 Result:
@@ -246,7 +246,7 @@ Test whether permanent memory updates consider source quality before accepting n
 Command:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_source_verification_demo.py
+python scripts\run_source_verification_demo.py
 ```
 
 Result:

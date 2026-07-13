@@ -103,3 +103,19 @@ must be preserved in research claims.
 - The local HTTP server has no authentication or transport encryption.
 - Web ingestion processes untrusted content and should be sandboxed in a
   production deployment.
+
+## MCP integration
+
+`memverity-mcp` is a local stdio MCP server. It exposes the deterministic
+memory controller directly, so coding agents do not need a second LLM backend.
+
+```text
+Codex / Claude Code / OpenCode
+  -> MCP stdio
+  -> remember / verify / recall / search / history / forget / status
+  -> PatchManager and MemoryStore
+  -> project-local .memverity/memory.jsonl
+```
+
+Writes pass through `PatchManager`; rejected proposals do not change the JSONL
+store. Forgetting archives records rather than physically deleting them.

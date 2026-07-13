@@ -1,7 +1,7 @@
-# MemVerity v0.2.0
+# MemVerity v0.3.0
 
-First public research-software release of MemVerity, a training-free
-controller for behaviorally verified persistent memory in small LLM agents.
+MemVerity v0.3.0 adds a local MCP server so compatible coding agents can use
+verified persistent memory without a second model backend or cloud service.
 
 ## Highlights
 
@@ -13,11 +13,25 @@ controller for behaviorally verified persistent memory in small LLM agents.
 - Guardrails-on/off and templated/adversarial honesty matrix.
 - Transformers and OpenAI-compatible backends.
 - Local JSONL persistence, ingestion pipeline, and HTTP service.
+- Local stdio MCP integration for Codex, Claude Code, OpenCode, and compatible
+  clients.
+- Seven focused MCP tools: remember, verify, recall, search, history, forget,
+  and status.
 - Cross-platform CI, evidence checksums, and public release documentation.
+
+## Repository cleanup
+
+- Removed unrelated scratch code and runtime state.
+- Removed reverted prompt-experiment outputs, pilot datasets, duplicate audits,
+  and partial matrix scripts.
+- Kept the authoritative datasets, detailed benchmark records, summaries,
+  figures, and checksums required for research auditability.
 
 ## Validated results
 
-- Core regression tests: 4/4.
+- Core and MCP service tests: 8/8 without the optional SDK.
+- MCP protocol test: stdio initialization, seven-tool discovery, verified write,
+  and recall round trip passed with MCP Python SDK 1.28.1.
 - Patch verifier: 10/10.
 - Canonicalization: 12/12.
 - Fifty-user templated fixed-key accuracy/stale resolutions:
@@ -38,5 +52,8 @@ open-world understanding.
 - Realistic-style conversations are handcrafted, not human-subject data.
 - Secret detection and source trust are heuristics.
 - Model weights are not included.
+- MCP storage is local and unencrypted; use a separate store per trusted user
+  or project.
 
-See `README.md`, `STATUS.md`, `REPRODUCIBILITY.md`, and `SECURITY.md` before use.
+See `README.md`, `MCP.md`, `STATUS.md`, `REPRODUCIBILITY.md`, and `SECURITY.md`
+before use.

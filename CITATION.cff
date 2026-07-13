@@ -2,11 +2,12 @@ cff-version: 1.2.0
 message: "If you use MemVerity, please cite this software release."
 title: "MemVerity: Verified Persistent Memory for Language-Model Agents"
 type: software
-version: 0.2.0
+version: 0.3.0
 date-released: 2026-07-13
 repository-code: "https://github.com/yagyarajsharma9/memverity"
 authors:
-  - name: "MemVerity contributors"
+  - family-names: "Sharma"
+    given-names: "Yagyaraj"
 license: MIT
 abstract: >-
   A training-free research prototype for behaviorally verified corrections,

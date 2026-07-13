@@ -1,4 +1,3 @@
-requests
-torch
-transformers
-accelerate
+# Full research and MCP development environment.
+# For lightweight deterministic use, install the package without extras.
+-e .[models,mcp]

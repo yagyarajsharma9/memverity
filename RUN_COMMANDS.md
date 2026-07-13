@@ -1,23 +1,15 @@
 # MemVerity Run Commands
 
-Use these commands from:
-
-```powershell
-C:\Users\yagya\OneDrive\Desktop\LLM_research\memverity
-```
-
 The project now has both lightweight rule baselines and a real LLM-backed mode using cached `Qwen/Qwen2.5-1.5B-Instruct`.
 
 ## 1. Enter Project Folder
 
-```powershell
-cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memverity
-```
+Run every command from the cloned MemVerity repository root.
 
 ## 2. Compile Check
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" -m py_compile `
+python -m py_compile `
   scripts\generate_benchmark.py `
   scripts\run_benchmark.py `
   scripts\compare_results.py `
@@ -26,6 +18,8 @@ cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memverity
   src\memverity\extractors.py `
   src\memverity\llm_backend.py `
   src\memverity\memory.py `
+  src\memverity\mcp_service.py `
+  src\memverity\mcp_server.py `
   src\memverity\patches.py `
   src\memverity\schema.py
 ```
@@ -35,37 +29,37 @@ cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memverity
 Small quick run:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 20 --output data\synthetic_users.jsonl
+python scripts\generate_benchmark.py --users 20 --output data\synthetic_users.jsonl
 ```
 
 Research-sized run:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 200 --levels 5 --output data\synthetic_users.jsonl
+python scripts\generate_benchmark.py --users 200 --levels 5 --output data\synthetic_users.jsonl
 ```
 
 ## 4. Run Baselines
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system full_context
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system full_context
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
+python scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memverity
 ```
 
 ## 5. Compare Results
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\compare_results.py --output-dir outputs
+python scripts\compare_results.py --output-dir outputs
 ```
 
 Expected pattern:
@@ -103,17 +97,17 @@ Only run this after the lightweight benchmark works. The Qwen model is already c
 Check packages:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" -c "import torch, transformers, accelerate; print(torch.__version__, transformers.__version__, accelerate.__version__, torch.cuda.is_available())"
+python -c "import torch, transformers, accelerate; print(torch.__version__, transformers.__version__, accelerate.__version__, torch.cuda.is_available())"
 ```
 
 Run LLM-based MemVerity on a very small dataset:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
+python scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
+python scripts\run_benchmark.py `
   --dataset data\llm_check_users.jsonl `
   --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
@@ -136,7 +130,7 @@ outdated_leakage=0
 If memory is too high, 4-bit mode would be the next option, but it needs `bitsandbytes` installed first:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
+python scripts\run_benchmark.py `
   --dataset data\llm_check_users.jsonl `
   --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
@@ -148,11 +142,11 @@ If memory is too high, 4-bit mode would be the next option, but it needs `bitsan
 After that succeeds, increase users slowly:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 20 --levels 5 --output data\llm_users.jsonl
+python scripts\generate_benchmark.py --users 20 --levels 5 --output data\llm_users.jsonl
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
+python scripts\run_benchmark.py `
   --dataset data\llm_users.jsonl `
   --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
@@ -167,7 +161,7 @@ This mode tests the updated goal: user can say anything, and the system first ro
 Generate a pure Level 6 messy conversation dataset:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py `
+python scripts\generate_benchmark.py `
   --users 1 `
   --levels 6 `
   --only-level 6 `
@@ -177,7 +171,7 @@ Generate a pure Level 6 messy conversation dataset:
 Run the open-world LLM memory controller:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
+python scripts\run_benchmark.py `
   --dataset data\open_world_level6_smoke.jsonl `
   --system open_world_llm `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
@@ -201,7 +195,7 @@ memory_write_accuracy=0.67 (both)
 This tests the "human-like memory" idea: old knowledge is not deleted, but weaker old knowledge is archived when stronger verified knowledge arrives.
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_consolidation_demo.py
+python scripts\run_consolidation_demo.py
 ```
 
 Expected pattern (consolidation now uses cross-source grouping; the weaker
@@ -229,7 +223,7 @@ local text -> LLM extracts knowledge claims -> consolidation updates memory
 ```
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_text_ingestion_demo.py `
+python scripts\run_text_ingestion_demo.py `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
   --max-new-tokens 256 `
   --local-files-only
@@ -254,7 +248,7 @@ outputs\text_ingestion_demo.json
 This checks whether different sources get different trust before memory updates are accepted.
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_source_verification_demo.py
+python scripts\run_source_verification_demo.py
 ```
 
 Expected pattern (cross-source aware; the high-trust spec is active, the
@@ -284,7 +278,7 @@ private rejection. Pure Python (no LLM). Reports the six metrics from
 `NEXT_STEPS.md` Task 2.
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_cross_source_benchmark.py
+python scripts\run_cross_source_benchmark.py
 ```
 
 Expected (all scenarios pass):
@@ -318,7 +312,7 @@ and an audit trail is written.
 Local folder (offline):
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_ingestion_pipeline.py `
+python scripts\run_ingestion_pipeline.py `
   --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 256 --local-files-only `
   --source-type local-folder --path data\sample_corpus `
   --output outputs\ingestion_audit.json
@@ -327,7 +321,7 @@ Local folder (offline):
 Free web search (keyless; needs network):
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_ingestion_pipeline.py `
+python scripts\run_ingestion_pipeline.py `
   --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 256 --local-files-only `
   --source-type web --query "memory augmented small language model" `
   --engines web,github --max-results 3 --max-claims 4 `
@@ -369,7 +363,7 @@ or resurrect a stale value is rejected. Deterministic by default (no LLM
 needed); optionally use Qwen for the summarizer.
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_compaction_demo.py
+python scripts\run_compaction_demo.py
 ```
 
 Expected (two clusters compacted; stale-value compaction rejected;
@@ -388,7 +382,7 @@ Safety demo ... status=rejected leakage_test=False leaked_keys=['pokhara']
 Optional LLM summarizer (loads the cached Qwen model):
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_compaction_demo.py `
+python scripts\run_compaction_demo.py `
   --model-name Qwen/Qwen2.5-1.5B-Instruct --local-files-only
 ```
 
@@ -406,7 +400,7 @@ script reports accept/reject/overall accuracy plus a per-invariant breakdown.
 Pure Python, no LLM.
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_verification_benchmark.py
+python scripts\run_verification_benchmark.py
 ```
 
 Expected (all cases classified correctly):
@@ -434,7 +428,7 @@ on its invariants (lowercase, valid segments, <=3 segments, no stopword
 segments, idempotency, `is_canonical`). Pure Python, no LLM.
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_canonicalization_tests.py
+python scripts\run_canonicalization_tests.py
 ```
 
 Expected (all passing):
@@ -508,8 +502,8 @@ data/openworld_200_adversarial.jsonl
 To regenerate (optional):
 
 ```powershell
-& $PY scripts\generate_benchmark.py --users 200 --levels 6 --variant templated   --output data\openworld_200_templated.jsonl
-& $PY scripts\generate_benchmark.py --users 200 --levels 6 --variant adversarial --output data\openworld_200_adversarial.jsonl
+python scripts\generate_benchmark.py --users 200 --levels 6 --variant templated   --output data\openworld_200_templated.jsonl
+python scripts\generate_benchmark.py --users 200 --levels 6 --variant adversarial --output data\openworld_200_adversarial.jsonl
 ```
 
 Output files in `outputs/task7/`:

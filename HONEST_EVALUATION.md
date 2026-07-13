@@ -68,27 +68,25 @@ Rule-based systems (`memverity`) do not use the LLM, so `--no-guardrails` does
 not change them; run the adversarial variant to see them drop. The LLM systems
 (`llm_memverity`, `open_world_llm`) are where the four cells differ.
 
-### Commands (run on the Windows machine with the cached model)
+### Commands
 
 ```powershell
-$PY = "C:\Users\yagya\.conda\envs\ad_research\python.exe"
-
 # Two datasets: easy (templated) and honest (adversarial)
-& $PY scripts\generate_benchmark.py --users 50 --levels 5 --variant templated   --output data\templated_users.jsonl
-& $PY scripts\generate_benchmark.py --users 50 --levels 5 --variant adversarial --output data\adversarial_users.jsonl
+python scripts\generate_benchmark.py --users 50 --levels 5 --variant templated   --output data\templated_users.jsonl
+python scripts\generate_benchmark.py --users 50 --levels 5 --variant adversarial --output data\adversarial_users.jsonl
 
 # Rule baseline on both (no LLM, so guardrail flag is irrelevant)
-& $PY scripts\run_benchmark.py --dataset data\templated_users.jsonl   --system memverity --output-dir outputs\templated
-& $PY scripts\run_benchmark.py --dataset data\adversarial_users.jsonl --system memverity --output-dir outputs\adversarial
+python scripts\run_benchmark.py --dataset data\templated_users.jsonl   --system memverity --output-dir outputs\templated
+python scripts\run_benchmark.py --dataset data\adversarial_users.jsonl --system memverity --output-dir outputs\adversarial
 
 # LLM system, honesty matrix (small user count because inference is slow)
-& $PY scripts\generate_benchmark.py --users 5 --levels 5 --variant templated   --output data\llm_templated.jsonl
-& $PY scripts\generate_benchmark.py --users 5 --levels 5 --variant adversarial --output data\llm_adversarial.jsonl
+python scripts\generate_benchmark.py --users 5 --levels 5 --variant templated   --output data\llm_templated.jsonl
+python scripts\generate_benchmark.py --users 5 --levels 5 --variant adversarial --output data\llm_adversarial.jsonl
 
-& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_templated_guard
-& $PY scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_templated_noguard
-& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_adv_guard
-& $PY scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_adv_noguard
+python scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_templated_guard
+python scripts\run_benchmark.py --dataset data\llm_templated.jsonl   --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_templated_noguard
+python scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --output-dir outputs\llm_adv_guard
+python scripts\run_benchmark.py --dataset data\llm_adversarial.jsonl --system llm_memverity --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only --no-guardrails --output-dir outputs\llm_adv_noguard
 ```
 
 ## How to read the outcome

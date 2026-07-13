@@ -6,6 +6,31 @@ All notable public changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-07-13
+
+### Added
+
+- Local MCP stdio server for plug-and-play use with Codex, Claude Code,
+  OpenCode, and other MCP clients.
+- Verified `remember`, dry-run `verify`, exact `recall`, active-memory `search`,
+  audit `history`, archival `forget`, and store `status` MCP tools.
+- Project-local JSONL persistence configurable through `MEMVERITY_STORE`.
+
+### Changed
+
+- Added MCP protocol testing to the Windows/Linux CI matrix.
+- Made the retained benchmark shell scripts portable through the `PYTHON`
+  environment variable instead of a machine-specific interpreter path.
+- Updated public citation authorship to Yagyaraj Sharma.
+- Moved PyTorch, Transformers, and Accelerate to the optional `models` extra so
+  deterministic and MCP-only installations do not download the model stack.
+
+### Removed
+
+- Removed a scratch student-list script unrelated to MemVerity.
+- Removed the tracked runtime memory store, superseded pilot datasets, partial
+  matrix runners, duplicate audits, and reverted prompt-experiment outputs.
+
 ## [0.2.0] - 2026-07-13
 
 ### Changed

@@ -1,4 +1,4 @@
-# MemVerity — Authoritative Status
+# MemVerity - Authoritative Status
 
 Last updated: 2026-07-13
 
@@ -7,7 +7,8 @@ Last updated: 2026-07-13
 The research prototype is feature-complete for its current Phase 1–2 scope:
 verified corrections, archive-don't-delete storage, compaction, cross-source
 consolidation, local/web ingestion, Transformers and OpenAI-compatible backends,
-an HTTP service, and reproducible evaluation scripts are implemented.
+an HTTP service, a local coding-agent MCP server, and reproducible evaluation
+scripts are implemented.
 
 The controller is reliable at preventing stale active memory in the recorded
 runs. The open-world router is not production-quality: the honest real-style
@@ -29,6 +30,13 @@ from routing and answer quality.
 - `python -m unittest discover -s tests -v` passes the core regression suite.
 - Runtime and packaging dependencies are aligned; `bitsandbytes` is an optional
   `quantization` extra, not a required dependency.
+- The optional `mcp` extra installs a local stdio server with seven tools for
+  verified writes, dry-run verification, recall, search, history, archival
+  forgetting, and store status.
+- MCP service tests cover correction persistence, rejected writes, restart
+  recovery, search, forgetting, and dry-run behavior. The protocol integration
+  test verifies stdio initialization, exact tool discovery, and a write/recall
+  round trip when the `mcp` extra is installed.
 
 ## Recorded evidence
 
@@ -58,9 +66,9 @@ The authoritative Task 7 results are the baseline files named
 | 200 | templated | on | 0.824 | 0.500 | 0.500 | 0 |
 | 200 | templated | off | 0.588 | 0.500 | 0.333 | 0 |
 
-The similarly named `task7_50_adv_*` files contain an experimental prompt with
-exemplars that was later reverted because it regressed the guardrails-off
-system. Those results are historical artifacts and are not headline numbers.
+A prompt-exemplar experiment abbreviated as `task7_50_adv_*` was reverted
+because it regressed the guardrails-off system. Its obsolete output files were
+removed in v0.3.0 and are not part of the evidence manifest.
 
 ### Real-style evaluation
 
@@ -86,6 +94,8 @@ extraction are the main bottleneck.
   original STALE dataset.
 - Ingestion: a small local corpus and four live web sources were evaluated.
 - HTTP service: `/health`, `/route`, `/remember`, `/answer`, `/memory`, `/reset`.
+- MCP server: `memverity-mcp`, with configuration examples for Codex, Claude
+  Code, OpenCode, and generic MCP clients in `MCP.md`.
 
 ## Remaining engineering work
 
@@ -99,7 +109,8 @@ extraction are the main bottleneck.
 
 - Always report guardrails-on and guardrails-off separately.
 - Treat adversarial guardrails-off as the model-only headline.
-- Never use the reverted `task7_50_adv_*` experiment as the current result.
+- Do not reconstruct the reverted `task7_50_adv_*` experiment as a current
+  result.
 - Do not infer answer quality from leakage=0; a system that writes nothing also
   cannot leak stale stored values.
 - Do not describe the handcrafted `realstyle_10` dataset as real user data.

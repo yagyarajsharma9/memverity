@@ -1,28 +1,26 @@
 # MemVerity Technical State
 
-Last updated: 2026-07-06
+Last updated: 2026-07-13
 
-## Environment
+## Coding-agent MCP integration
 
-Use this Python executable:
+Install the optional protocol dependency and start the local stdio server:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe"
+python -m pip install -e ".[mcp]"
+memverity-mcp
 ```
 
-Environment root:
+The server uses `.memverity/memory.jsonl` unless `MEMVERITY_STORE` is set. It
+does not require a model backend or open a network port. See `MCP.md` for client
+configuration and `tests/test_mcp_protocol.py` for the protocol round-trip test.
 
-```text
-C:\Users\yagya\.conda\envs\ad_research
-```
+Verified on Windows with MCP Python SDK 1.28.1: initialization, seven-tool
+discovery, `remember`, and `recall` all passed over stdio.
 
-Package folder:
+## Reference evaluation environment
 
-```text
-C:\Users\yagya\.conda\envs\ad_research\Lib\site-packages
-```
-
-Verified:
+The recorded GPU experiments used:
 
 ```text
 torch 2.12.0+cu126
@@ -39,21 +37,9 @@ Qwen/Qwen2.5-1.5B-Instruct cached locally
 tokenizer vocab: 151665
 ```
 
-Qwen cache folder:
-
-```text
-C:\Users\yagya\.cache\huggingface\hub\models--Qwen--Qwen2.5-1.5B-Instruct
-```
-
-Qwen snapshot:
-
-```text
-C:\Users\yagya\.cache\huggingface\hub\models--Qwen--Qwen2.5-1.5B-Instruct\snapshots\989aa7980e4cf806f80c7fef2b1adb7bc71aa306
-```
-
-For the environment/package/model location map, see CLAUDE.md (Environment section).
-
-Use local model mode:
+Public commands use the active `python` executable and do not depend on a
+personal filesystem path. Use local model mode when reproducing the cached
+Qwen experiments:
 
 ```text
 --local-files-only
@@ -64,7 +50,7 @@ Use local model mode:
 Run from project root:
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" -m py_compile `
+python -m py_compile `
   scripts\generate_benchmark.py `
   scripts\run_benchmark.py `
   scripts\compare_results.py `
@@ -86,6 +72,8 @@ Run from project root:
   src\memverity\knowledge.py `
   src\memverity\llm_backend.py `
   src\memverity\memory.py `
+  src\memverity\mcp_service.py `
+  src\memverity\mcp_server.py `
   src\memverity\patches.py `
   src\memverity\schema.py
 ```
@@ -97,9 +85,9 @@ Last compile result: passed.
 ### LLM MemVerity Check
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
+python scripts\generate_benchmark.py --users 3 --levels 5 --output data\llm_check_users.jsonl
 
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
+python scripts\run_benchmark.py `
   --dataset data\llm_check_users.jsonl `
   --system llm_memverity `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
@@ -120,13 +108,13 @@ outdated_leakage=0
 ### Open-World Level 6 Check
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py `
+python scripts\generate_benchmark.py `
   --users 1 `
   --levels 6 `
   --only-level 6 `
   --output data\open_world_level6_smoke.jsonl
 
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py `
+python scripts\run_benchmark.py `
   --dataset data\open_world_level6_smoke.jsonl `
   --system open_world_llm `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
@@ -145,7 +133,7 @@ memory_write_accuracy=0.67 (both)
 ### Consolidation Demo
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_consolidation_demo.py
+python scripts\run_consolidation_demo.py
 ```
 
 Expected (cross-source grouping; weaker claim archived, not deleted):
@@ -160,7 +148,7 @@ rejected=1
 ### Text Ingestion Demo
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_text_ingestion_demo.py `
+python scripts\run_text_ingestion_demo.py `
   --model-name Qwen/Qwen2.5-1.5B-Instruct `
   --max-new-tokens 256 `
   --local-files-only
@@ -178,7 +166,7 @@ rejected=1
 ### Source Verification Demo
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_source_verification_demo.py
+python scripts\run_source_verification_demo.py
 ```
 
 Expected (cross-source grouping; high-trust spec active, weak rumor and
@@ -193,7 +181,7 @@ rejected=2
 ### Verified Compaction Demo
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_compaction_demo.py
+python scripts\run_compaction_demo.py
 ```
 
 Expected (deterministic; two clusters compacted, stale-value compaction
@@ -212,14 +200,14 @@ Safety demo ... status=rejected leakage_test=False leaked_keys=['pokhara']
 Optional LLM summarizer (loads the cached Qwen model):
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_compaction_demo.py `
+python scripts\run_compaction_demo.py `
   --model-name Qwen/Qwen2.5-1.5B-Instruct --local-files-only
 ```
 
 ### Patch-Verification Benchmark (Task 6)
 
 ```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_verification_benchmark.py
+python scripts\run_verification_benchmark.py
 ```
 
 Expected (pure Python; 10 crafted patches, all classified correctly):

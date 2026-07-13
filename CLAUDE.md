@@ -19,7 +19,9 @@ The contribution is the memory-control layer (verified patches, archive-don't-de
   and run from `C:\Users\yagya\OneDrive\Desktop\LLM_research\memorypatch_lm`.
 - Model `Qwen/Qwen2.5-1.5B-Instruct` is **already cached locally** → pass `--local-files-only` to avoid network checks.
 - Rule baselines need no GPU. LLM mode runs on the RTX 4050 (6GB). 4-bit (`--load-in-4bit`) needs `bitsandbytes`, which is **NOT installed** — do not assume it works.
-- Compile/smoke test (no LLM): `& $PY -m py_compile src\memorypatch_lm\*.py scripts\*.py`
+- Fast validation (no LLM): compile all Python files, then run
+  `& $PY -m unittest discover -s tests -v` and
+  `& $PY scripts\run_verification_benchmark.py`.
 
 ## Common commands
 Generate benchmark (Levels 1–5 are fixed-key; Level 6 is open-world):
@@ -76,5 +78,6 @@ See **HONEST_EVALUATION.md** for the full incident writeup and command matrix.
 The other `*.md`/`*.txt` (EXPERIMENT_NOTES, TECHNICAL_STATE, PROJECT_SPEC.txt) are working notes, not source of truth.
 
 ## Conventions
-- Outputs are JSON written to `outputs/`; there is no pytest suite. `py_compile` is the smoke test.
+- Outputs are JSON written to `outputs/`; core regressions use stdlib `unittest`.
+  Compilation alone is insufficient because it cannot detect undefined runtime names.
 - Scripts print JSON; no logging framework. Keep `PAPER.md` consistent with the latest `outputs/`.

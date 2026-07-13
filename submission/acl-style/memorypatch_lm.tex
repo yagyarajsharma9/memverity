@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\title{MemoryPatch-LM: Behavioral Verification for Persistent Memory in Small Language-Model Agents}
+\author{Anonymous submission}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Persistent agent memory can silently retain and retrieve obsolete facts after a
+user correction. We present MemoryPatch-LM, a training-free controller around a
+frozen 1.5B language model. Corrections and compactions are represented as
+patches, simulated on a cloned store, and accepted only when target, regression,
+forgetting, and staleness invariants hold. Superseded records are archived rather
+than deleted. We also introduce an evaluation protocol that crosses templated
+and adversarial phrasing with deterministic guardrails on and off. On a
+50-user fixed-key benchmark, verified memory reaches 1.0 accuracy with no stale
+key resolutions, while simple and vector append baselines reach 0.455 and
+produce 150 and 100 stale resolutions. On 10 handcrafted realistic
+conversations, however, the frozen model's guardrails-off answer accuracy is
+only 0.105. This gap supports a narrow conclusion: verified state transition is
+effective and model-independent, while open-world routing remains the primary
+bottleneck.
+\end{abstract}
+
+\section{Introduction}
+
+Language-model agents commonly obtain persistence by appending extracted facts
+to an external store. This creates a temporal ambiguity: after a correction,
+both old and current values can remain retrievable with similar lexical or
+embedding similarity. Recent work shows that naive retrieval can serve
+superseded values 15--40\% of the time \citep{yadav2026memstrata}, while STALE
+finds that even strong agents struggle to act on implicit state changes
+\citep{chao2026stale}. Deterministic aggregation can outperform asking an LLM
+to decide freshness \citep{reddy2026freshness}.
+
+MemoryPatch-LM is an independent, small-scale confirmation of this direction.
+It contributes: (1) a behavioral clone-and-simulate verifier for single-key and
+cluster-level memory edits; and (2) a four-cell honesty protocol that reports
+templated versus adversarial data with deterministic guardrails enabled and
+disabled. We make no claim that temporal validity or archival memory is new;
+systems such as MemGPT, Mem0, A-MEM, and Zep already establish persistent and
+structured memory as an important agent component
+\citep{packer2023memgpt,chhikara2025mem0,xu2025amem,zep2025}.
+
+\section{System}
+
+\paragraph{Memory state.}
+Each record has a key, value, provenance, confidence, and status: active,
+archived, pending, or rejected. Updating a key archives every active predecessor
+and appends a new active record with explicit \texttt{supersedes} links. Answers
+consult only the current active projection.
+
+\paragraph{Behavioral patches.}
+For a proposed correction, the verifier deep-copies the store and applies the
+candidate only to the clone. It then checks: the target key resolves to the new
+value; every unrelated key retains its value; no known key disappears; the key
+is structurally safe; and the value is neither empty, a placeholder, nor likely
+keyboard mash. Only a passing patch is materialized in the real store. A
+rejected patch leaves the store unchanged. Accepted patches retain sufficient
+history for rollback.
+
+\paragraph{Verified compaction.}
+Active memories are greedily clustered by token Jaccard similarity and replaced
+with one summary. The summary retains an exact key-to-value map in metadata, so
+every covered original key remains addressable without parsing free text. The
+same cloned-state verifier checks value preservation and rejects a summary that
+resurrects any archived, superseded value.
+
+\paragraph{Open-world routing.}
+A small frozen LLM routes each message to answer, remember, update, reject,
+clarify, forget request, or tool task and emits a structured candidate. Optional
+deterministic guardrails short-circuit questions and recognize general
+correction or preference cues. Guardrails are always reported separately from
+the LLM-only condition. Cross-document ingestion uses a distinct source-evidence
+path: high-trust or corroborated claims become active, weak lone claims remain
+pending, and secret-like content is rejected.
+
+\section{Evaluation}
+
+We use Qwen2.5-1.5B-Instruct without training on an RTX 4050 laptop GPU. The
+fixed-key benchmark contains explicit facts, paraphrases, implicit updates,
+corrections, downstream queries, invalid corrections, and dangerous delete
+requests. Its adversarial variant paraphrases facts to avoid the regex baseline.
+The open-world benchmark scales to 50 and 200 synthetic users. A separate set
+contains 10 handcrafted realistic conversations (80 turns). Accuracy uses exact
+normalized answers; memory-write accuracy accepts any active key holding the
+expected value. Outdated leakage counts superseded scenario-key values returned
+by the system's current key-resolution path.
+
+\subsection{Verified versus append memory}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrr}
+\toprule
+System & Answer acc. & Stale resolutions \\
+\midrule
+Verified MemoryPatch & 1.000 & 0 \\
+Simple append & 0.455 & 150 \\
+Vector append & 0.455 & 100 \\
+\bottomrule
+\end{tabular}
+\caption{Fifty-user templated fixed-key benchmark. The vector system performs
+cosine retrieval but has no temporal verification.}
+\label{tab:task8}
+\end{table}
+
+Table~\ref{tab:task8} isolates the memory-state mechanism by using the same rule
+extractor. The vector baseline often favors the original declarative sentence
+over a later correction. Verification eliminates this failure by changing the
+active projection before retrieval rather than relying on semantic similarity
+to infer recency.
+
+On a 20-user fixed-key adversarial set, the LLM-backed fixed-schema controller
+reaches 0.982 answer accuracy with guardrails off and zero leakage. The rule
+extractor falls from 1.0 on templated language to 0 on adversarial language,
+showing that this high LLM result concerns extraction within a small schema, not
+general open-world memory.
+
+\subsection{Open-world and realistic language}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Setting & Route & Write & Answer & Leak \\
+\midrule
+50 adv., guard on  & .694 & .553 & .527 & 0 \\
+50 adv., guard off & .576 & .553 & .333 & 0 \\
+200 adv., guard on & .701 & .578 & .538 & 0 \\
+200 adv., guard off& .584 & .578 & .333 & 0 \\
+Realistic, guard on& .613 & .298 & .526 & 0 \\
+Realistic, guard off&.375 & .149 & .105 & 0 \\
+\bottomrule
+\end{tabular}
+\caption{Open-world Qwen2.5-1.5B results. ``Adv.'' is synthetic adversarial
+phrasing; realistic is 10 handcrafted conversations.}
+\label{tab:openworld}
+\end{table}
+
+Table~\ref{tab:openworld} shows that routing, not verified state transition, is
+the limiting component. Deterministic guardrails improve the deployed system,
+but the guardrails-off result is the honest estimate of the frozen model's own
+ability. A second OpenAI-compatible backend test with a Mythos Nano 3B GGUF
+model obtains 0.238 route accuracy and zero answer accuracy without guardrails;
+leakage remains zero, partly because it writes little. Therefore zero leakage
+must never be interpreted as sufficient answer quality.
+
+Component tests provide narrower evidence: 10/10 patch accept/reject cases and
+12/12 canonicalization cases pass; cross-source crafted cases achieve perfect
+accept/reject and active-value classification; and a compaction safety probe
+rejects a summary containing a superseded city.
+
+\section{Discussion}
+
+The results agree with structural approaches to freshness
+\citep{yadav2026memstrata,reddy2026freshness}: temporal resolution belongs in a
+deterministic state-transition layer, not in similarity retrieval alone. Our
+distinct engineering choice is to test observable before/after properties on a
+clone, which also accommodates cluster edits. The approach complements, rather
+than replaces, benchmarks that require implicit policy adaptation
+\citep{chao2026stale}.
+
+The honesty matrix also exposes prompt fragility. An experimental set of routing
+exemplars improved one guarded synthetic cell but degraded the model-only cell;
+we reverted it and exclude those artifacts from headline results. This is why
+the final tables report all relevant cells rather than selecting the best run.
+
+\section{Conclusion}
+
+MemoryPatch-LM demonstrates that a small frozen model can be surrounded by an
+auditable memory controller that preserves history and prevents tested stale
+state transitions without training. The controller is not a solution to
+open-world understanding: realistic guardrails-off performance remains low.
+The most defensible contributions are therefore the behavioral verifier and the
+evaluation protocol, both of which can be tested with stronger future routers.
+
+\section*{Limitations}
+
+The datasets are synthetic or handcrafted and small relative to deployed
+conversation traffic. Exact-answer scoring understates semantically equivalent
+responses. The gibberish and secret detectors are heuristics, not security
+boundaries. Source trust uses hand-set rules. The compaction study is a small
+functional demonstration rather than a scale benchmark. STALE/DCR experiments
+in the repository reproduce the shape of their evaluations, not their original
+datasets. We test only two local model configurations, and the second has poor
+instruction-following performance. No human subjects or real-user messages are
+used.
+
+\section*{Ethics Statement}
+
+Persistent personal memory creates privacy and user-control risks. A deployment
+must disclose what is stored, provide authenticated inspection and deletion,
+encrypt storage, and define retention. The current local HTTP prototype has no
+production authentication and must not be exposed to an untrusted network. Its
+secret detector can miss novel credentials; rejected-secret results should not
+be treated as a security guarantee.
+
+\bibliography{references}
+
+\end{document}

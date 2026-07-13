@@ -1,0 +1,36 @@
+name: Research result or reproduction
+description: Report an independent run, negative result, or metric discrepancy
+title: "[Result]: "
+labels: [research]
+body:
+  - type: input
+    id: commit
+    attributes:
+      label: Commit
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Exact command and dataset
+    validations:
+      required: true
+  - type: dropdown
+    id: guardrails
+    attributes:
+      label: Guardrails
+      options: ["On", "Off", "Not applicable"]
+    validations:
+      required: true
+  - type: textarea
+    id: metrics
+    attributes:
+      label: Metrics and output artifact
+    validations:
+      required: true
+  - type: textarea
+    id: interpretation
+    attributes:
+      label: Interpretation and possible confounders
+    validations:
+      required: true

@@ -466,11 +466,12 @@ Expected (measured 2026-07-11, 50 users, Levels 1-5):
 system                templated  adversarial  outdated_leakage
 memorypatch          1.000       0.000        0
 simple_memory        0.455       0.000        150
-vector_memory        0.455       0.000        n/a (no MemoryStore)
+  vector_memory        0.455       0.000        100 (stale key resolutions)
 ```
 
 Reading: the verified system holds accuracy at 1.0 with zero leakage, while naive
-append/vector memory drops to 0.455 and leaks 150 stale values. The vector strawman
+append/vector memory drops to 0.455; simple append has 150 stale key resolutions
+and vector retrieval has 100. The vector strawman
 ranks the stale "I live in X" sentence higher than the correction on downstream
 queries (more shared surface tokens), so it returns the old city. The contribution
 is verification + archive, not retrieval architecture.

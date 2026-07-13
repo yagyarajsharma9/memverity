@@ -1,5 +1,9 @@
 # MemoryPatch-LM — Master Handoff & Execution Playbook
 
+> Execution history below is retained for reproducibility. For current results
+> and remaining work, use `STATUS.md`; reverted `task7_50_adv_*` runs are not
+> headline evidence.
+
 Last updated: 2026-07-13
 Read this FIRST when picking up the project. This is the single document that
 tells you (a) what state the project is in, (b) what to do next, (c) exactly how
@@ -39,7 +43,7 @@ All work below is committed. `git log --oneline -6` shows the recent history.
 | Verified compaction | cluster+summarize+archive via the same verifier | `src/memorypatch_lm/compaction.py` | `75c55bc` |
 | Canonicalized keys | normalize LLM keys to `domain.entity.attribute` | `src/memorypatch_lm/canonicalize.py` | `7829240` |
 | Task 7 open-world matrix | 50-user, 8/8 configs complete | `outputs/task7/task7_50_adv_*` | `d8d8bf3` |
-| Task 8 RAG/vector comparison | verified beats naive (1.0 vs 0.455, 150 leaks) | `outputs/task8/` | `1d1c8f5` |
+| Task 8 RAG/vector comparison | verified 1.0/0 leaks; simple 0.455/150; vector 0.455/100 | `outputs/task8/` | `1d1c8f5` + stabilization rerun |
 | Fixed-key honest headline | 0.982 (adversarial + guardrails-off, 20 users) | `outputs/llm_adv20_noguard/` | `edd4a7a` |
 | **P0a** Real-style eval (live agent) | 10 conv / 80 turns via `OpenWorldMemoryPatchAgent.respond` | `outputs/realstyle_eval.json`, `scripts/run_real_eval.py` | `b816add` |
 | **P1a** OpenAI-compatible backend | `OpenAIBackend` POSTs to any `/v1/chat/completions` | `src/memorypatch_lm/openai_backend.py`, `plugin.py`, `pyproject.toml` | `b816add` |

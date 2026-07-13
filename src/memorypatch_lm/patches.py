@@ -115,6 +115,17 @@ class PatchVerifier:
         covered_keys = list(meta.get("covered_keys", []))
         summary_key = meta.get("summary_key", "") or patch.key
         summary_value = patch.new_value
+        key_values = dict(meta.get("key_values", {}))
+        if not key_values:
+            key_values = {
+                key: value
+                for key in covered_keys
+                if (value := store.answer_key(key)) is not None
+            }
+        # Normalize legacy/manually-created compaction patches so the real
+        # apply path materializes exactly the state that was verified.
+        meta["key_values"] = key_values
+        patch.compaction = meta
 
         checks: dict[str, bool] = {
             "has_summary": bool(summary_value and summary_value.strip()),
@@ -134,8 +145,6 @@ class PatchVerifier:
             return checks
 
         before = self._active_snapshot(store)
-        covered_set = set(covered_keys)
-
         clone = copy.deepcopy(store)
         # Apply the compaction on the clone exactly as PatchManager would.
         archived_ids = list(meta.get("archived_member_ids", []))
@@ -149,25 +158,24 @@ class PatchVerifier:
             content=f"compaction summary for {', '.join(covered_keys)}",
             source="compaction",
         )
+        clone_summary = clone.latest_active(summary_key)
+        if clone_summary is not None:
+            clone_summary.metadata.update({
+                "covered_keys": covered_keys,
+                "key_values": key_values,
+            })
 
         after = self._active_snapshot(clone)
 
-        # forgetting_test: a key that was active before must still be
-        # answerable after compaction UNLESS it was intentionally merged into
-        # the summary (i.e. it is in covered_keys). A key that vanishes without
-        # being covered is genuine memory loss and fails.
-        forgetting_ok = all(
-            key in after or key in covered_set
-            for key in before
-        )
+        # Every previously active key must remain addressable. Covered keys are
+        # served through the compacted summary's exact key_values metadata.
+        forgetting_ok = all(key in after for key in before)
 
-        # regression_test: every key NOT covered by this compaction and NOT the
-        # summary key must keep its original value. Only the summary may change
-        # answers; anything else is corruption.
+        # Compaction reduces representation size; it must not change the value
+        # returned for any previously addressable key.
         regression_ok = all(
             after.get(key) == value
             for key, value in before.items()
-            if key not in covered_set and key != summary_key
         )
 
         # leakage_test: the compaction summary must not resurrect a stale
@@ -211,6 +219,9 @@ class PatchVerifier:
     def _active_snapshot(self, store: MemoryStore) -> dict[str, str | None]:
         """Latest active value per key, using the store's own retrieval path."""
         keys = {m.key for m in store.memories if m.status == MemoryStatus.ACTIVE}
+        for memory in store.memories:
+            if memory.status == MemoryStatus.ACTIVE and memory.source == "compaction":
+                keys.update(memory.metadata.get("key_values", {}).keys())
         return {key: store.answer_key(key) for key in keys}
 
     def _is_safe_key(self, key: str) -> bool:
@@ -309,6 +320,12 @@ class PatchManager:
                 content=f"compaction summary for {', '.join(meta.get('covered_keys', []))}",
                 source="compaction",
             )
+            summary = self.store.latest_active(meta.get("summary_key", patch.key))
+            if summary is not None:
+                summary.metadata.update({
+                    "covered_keys": list(meta.get("covered_keys", [])),
+                    "key_values": dict(meta.get("key_values", {})),
+                })
             return
         self.store.upsert_fact(
             key=patch.key,
@@ -319,7 +336,7 @@ class PatchManager:
 
     def rollback(self, patch_id: str) -> Patch | None:
         patch = next((item for item in self.history if item.patch_id == patch_id), None)
-        if patch is None or patch.status != PatchStatus.ACCEPTED or patch.old_value is None:
+        if patch is None or patch.status != PatchStatus.ACCEPTED:
             return None
         # Compaction rolls back by reactivating the archived members and
         # removing the summary, restoring the pre-compaction state exactly.
@@ -337,6 +354,8 @@ class PatchManager:
                     memory.updated_at = now_iso()
             patch.status = PatchStatus.ROLLED_BACK
             return patch
+        if patch.old_value is None:
+            return None
         self.store.upsert_fact(
             key=patch.key,
             value=patch.old_value,

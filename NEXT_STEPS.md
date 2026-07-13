@@ -1,4 +1,8 @@
-# MemoryPatch-LM — Next Steps (authoritative roadmap)
+# MemoryPatch-LM — Next Steps (historical roadmap)
+
+> This file preserves the execution history. `STATUS.md` is the authoritative
+> current state. The only submission blocker is paper compression/formatting;
+> router scaling and LoRA are optional future experiments.
 
 Last updated: 2026-07-13
 Read this FIRST when picking up the project. `STATUS.md` is the evidence ledger;

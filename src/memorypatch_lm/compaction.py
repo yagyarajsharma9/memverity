@@ -163,6 +163,9 @@ class Compactor:
         members: list[Memory],
     ) -> dict[str, Any]:
         covered_keys = sorted({m.key for m in members})
+        key_values: dict[str, str] = {}
+        for memory in sorted(members, key=lambda item: item.updated_at):
+            key_values[memory.key] = memory.value
         summary_key = self._summary_key(covered_keys)
         summary_value = self._summarize(members)
         archived_member_ids = [m.memory_id for m in members]
@@ -177,6 +180,7 @@ class Compactor:
             compaction={
                 "summary_key": summary_key,
                 "covered_keys": covered_keys,
+                "key_values": key_values,
                 "archived_member_ids": archived_member_ids,
                 "member_count": len(members),
             },

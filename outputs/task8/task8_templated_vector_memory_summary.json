@@ -8,7 +8,7 @@
   "patch_count": 0,
   "accepted_patch_count": 0,
   "rejected_patch_count": 0,
-  "outdated_leakage": 0,
+  "outdated_leakage": 100,
   "route_total": 0,
   "route_correct": 0,
   "route_accuracy": null,

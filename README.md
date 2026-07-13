@@ -1,107 +1,183 @@
 # MemoryPatch-LM
 
-Open-world verified memory control for small language-model agents.
-
-This project has rule-based baselines plus an LLM-backed MemoryPatch agent using `Qwen/Qwen2.5-1.5B-Instruct` through Transformers. Heavy LoRA training is not active yet; current experiments are inference-only.
-
-## Updated Goal
-
-Build an open-world memory controller around a small LLM.
-
-The user may ask anything. MemoryPatch-LM should not assume fixed prompts or fixed questions. It should decide:
-
-- whether the message is normal chat,
-- whether something should be remembered,
-- whether the memory is new, duplicate, correction, contradiction, or dangerous,
-- whether to store, update, reject, archive, or ask clarification,
-- how to answer using current active memory without leaking outdated memory.
-
-In simple words:
+MemoryPatch-LM is a research prototype for verified persistent memory in small
+language-model agents. It separates memory-state control from the language
+model: the model proposes what a message means, while deterministic code decides
+whether a correction or compaction is safe to apply.
 
 ```text
-small LLM + memory decision layer + verified patch system = safer local assistant memory
+message -> route/extract -> propose change -> simulate on clone
+        -> verify invariants -> archive old state -> activate new state
 ```
 
-The system should:
+The project is inference-only. It does not require fine-tuning or LoRA.
 
-- remembers important facts,
-- updates outdated facts,
-- detects corrections,
-- proposes patches,
-- verifies patches before applying them,
-- avoids repeated mistakes,
-- answers normal non-memory questions without forcing them into memory,
-- handles open-ended user statements beyond fixed keys,
-- can later use a local quantized LLM and LoRA patches.
+## Research question
 
-The current fixed-key benchmark is only Phase 1. It proves the memory-patch mechanism is measurable. The research goal is to move from fixed keys to open memory schemas and messy real conversations.
+Can a small frozen LLM use permanent external memory without silently serving
+superseded facts after corrections?
 
-## Quick Start
+The implementation focuses on:
 
-Use the existing conda environment:
+- behavioral patch verification on a deep copy of the memory store;
+- archive-don't-delete updates with explicit supersession history;
+- verified compaction that preserves original-key addressability;
+- separate guardrails-on and guardrails-off evaluation;
+- fixed-key, adversarial, open-world, realistic-style, cross-source, and
+  STALE-shaped evaluation harnesses;
+- local Transformers and OpenAI-compatible model backends;
+- a persistent JSONL store and local HTTP service.
 
-```powershell
-cd C:\Users\yagya\OneDrive\Desktop\LLM_research\memorypatch_lm
+## Honest result summary
+
+The memory controller is stronger than the open-world router. These should not
+be confused.
+
+| Evaluation | Route | Memory write | Answer | Outdated leakage |
+|---|---:|---:|---:|---:|
+| Qwen 1.5B, realistic style, guardrails on | 0.613 | 0.298 | 0.526 | 0 |
+| Qwen 1.5B, realistic style, guardrails off | 0.375 | 0.149 | 0.105 | 0 |
+| Mythos Nano 3B, realistic style, guardrails off | 0.238 | 0.000 | 0.000 | 0 |
+
+On the 50-user templated fixed-key benchmark:
+
+| System | Answer accuracy | Stale key resolutions |
+|---|---:|---:|
+| Verified MemoryPatch | 1.000 | 0 |
+| Simple append memory | 0.455 | 150 |
+| Vector append memory | 0.455 | 100 |
+
+Zero leakage is not sufficient evidence of answer quality: a router that writes
+nothing also cannot leak stored stale values. See [STATUS.md](STATUS.md) for the
+authoritative evidence ledger and [HONEST_EVALUATION.md](HONEST_EVALUATION.md)
+for the evaluation-integrity rules.
+
+## Installation
+
+Python 3.10 or newer is required.
+
+```bash
+git clone https://github.com/yagyarajsharma9/memorypatch-lm.git
+cd memorypatch-lm
+python -m venv .venv
 ```
 
-Generate a synthetic benchmark:
+Activate the environment, then install the package:
 
-```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\generate_benchmark.py --users 50 --levels 5 --output data\synthetic_users.jsonl
+```bash
+python -m pip install --upgrade pip
+python -m pip install -e .
 ```
 
-Run lightweight baselines:
+Optional 4-bit Transformers loading requires a compatible platform and:
 
-```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system no_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system simple_memory
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\synthetic_users.jsonl --system memorypatch
+```bash
+python -m pip install -e ".[quantization]"
 ```
 
-Run the cached LLM-backed agent:
+The recorded experiments used `Qwen/Qwen2.5-1.5B-Instruct`. Model weights are
+not included in this repository.
 
-```powershell
-& "C:\Users\yagya\.conda\envs\ad_research\python.exe" scripts\run_benchmark.py --dataset data\llm_check_users.jsonl --system llm_memorypatch --model-name Qwen/Qwen2.5-1.5B-Instruct --max-new-tokens 128 --local-files-only
+## Quick start
+
+Generate a deterministic dataset and run the rule controller:
+
+```bash
+python scripts/generate_benchmark.py --users 50 --levels 5 --output data/synthetic_users.jsonl
+python scripts/run_benchmark.py --dataset data/synthetic_users.jsonl --system memorypatch
 ```
 
-Results are written to `outputs/`.
+Run the cached Transformers model:
 
-## Evaluation Honesty (read this before trusting any 1.0)
+```bash
+python scripts/run_benchmark.py \
+  --dataset data/llm_check_users.jsonl \
+  --system llm_memorypatch \
+  --model-name Qwen/Qwen2.5-1.5B-Instruct \
+  --max-new-tokens 128 \
+  --local-files-only
+```
 
-Earlier versions reported `accuracy=1.0` and `route_accuracy=1.0`. Those numbers
-were inflated: the benchmark sentences matched the extractor regexes word-for-word,
-the "open-world" guardrails were hardcoded to the exact benchmark sentences, and
-the patch verifier's regression/contradiction checks were hardcoded `True`.
+Add `--no-guardrails` to measure the model without deterministic routing aids.
 
-This has been corrected. See **[HONEST_EVALUATION.md](HONEST_EVALUATION.md)** for
-the full explanation and the command matrix. In short:
+## HTTP service
 
-- The patch verifier now runs real before/after simulation on a cloned store.
-- Guardrails can be disabled with `--no-guardrails` to measure the LLM alone.
-- `generate_benchmark.py --variant adversarial` paraphrases the facts so they
-  dodge the regexes/guardrails — the honest generalization test.
-- Report the **adversarial + guardrails-off** number as the headline. A credible
-  0.7 there is worth more than a rigged 1.0.
+Start the rule-based local service:
 
-## Does this project require training / fine-tuning?
+```bash
+memorypatch-serve --host 127.0.0.1 --port 8765 --system memorypatch
+```
 
-**No.** The contribution is the memory-control layer (verified patches,
-archive-don't-delete, `outdated_leakage` metric), which is model-independent. A
-frozen Qwen2.5-1.5B-Instruct is enough to demonstrate every claim. LoRA/fine-tuning
-is an optional Phase-3 experiment and only makes sense *after* you have an honest
-guardrails-off baseline to compare against.
+Endpoints:
 
-## Current Status
+- `GET /health`
+- `GET /memory`
+- `POST /route`
+- `POST /remember`
+- `POST /answer`
+- `POST /reset` with `{"confirm": true}`
 
-- Rule baselines work.
-- LLM-backed MemoryPatch mode works with cached Qwen2.5-1.5B-Instruct.
-- Patch accept/reject, memory archiving, and stale-leakage metrics are implemented.
-- Patch verification is now behavioral (before/after invariants on a cloned store),
-  not hardcoded booleans.
-- Deterministic guardrails still exist but are now optional (`--no-guardrails`) and
-  must be reported separately from LLM-only performance.
-- The benchmark now has a `templated` (easy) and an `adversarial` (honest) variant.
-- Current benchmark is still narrow and synthetic; the next goal is scaling the
-  adversarial open-world set.
-- 4-bit mode needs `bitsandbytes`; the current environment does not have it installed.
-- Fine-tuning/LoRA training is not implemented yet (and is not required — see above).
+The server is a local research prototype. It has no production authentication;
+do not expose it to an untrusted network.
+
+## Validation
+
+Fast checks that require no model download:
+
+```bash
+python -m unittest discover -s tests -v
+python scripts/run_verification_benchmark.py
+python scripts/run_canonicalization_tests.py
+python scripts/run_cross_source_benchmark.py
+python scripts/run_compaction_demo.py
+```
+
+Expected core results:
+
+- regression tests: 4/4;
+- patch verification: 10/10;
+- canonicalization: 12/12;
+- cross-source crafted metrics: all pass;
+- compaction: original keys remain retrievable and stale summaries are rejected.
+
+See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and [RUN_COMMANDS.md](RUN_COMMANDS.md)
+for complete commands and artifact provenance.
+
+## Repository map
+
+```text
+src/memorypatch_lm/   package implementation
+scripts/              benchmark, demo, ingestion, evaluation, and server entry points
+tests/                fast stdlib regression tests
+data/                 synthetic and handcrafted evaluation datasets
+outputs/              recorded JSON evidence
+figures/              paper figures and generators
+submission/acl-style/ anonymous ACL/ARR short-paper source
+```
+
+Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md). The concise
+paper source is [submission/acl-style/memorypatch_lm.tex](submission/acl-style/memorypatch_lm.tex),
+and the extended research narrative is [PAPER.md](PAPER.md).
+
+## Scope and limitations
+
+- Open-world routing is prompt-fragile on the tested small frozen models.
+- The realistic-style set is handcrafted, not real-user data.
+- Secret detection and source trust are heuristics, not security boundaries.
+- The HTTP service is not hardened for public deployment.
+- Cross-source consolidation uses evidence rules; only conversational corrections
+  and compactions use the behavioral patch verifier.
+- STALE/DCR experiments reproduce the shape of those evaluations, not their
+  original datasets.
+
+## Citing and contributing
+
+Citation metadata is in [CITATION.cff](CITATION.cff). Until an archival paper
+identifier is available, cite the software release and repository URL.
+
+Contributions are welcome under [CONTRIBUTING.md](CONTRIBUTING.md). Please also
+read [SECURITY.md](SECURITY.md) before reporting security-sensitive issues.
+
+## License
+
+Released under the [MIT License](LICENSE).

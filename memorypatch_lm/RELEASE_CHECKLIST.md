@@ -31,8 +31,8 @@
 - [x] Ethical Considerations included.
 - [x] Primary recent citations verified.
 - [x] GitHub paper-build workflow included.
-- [ ] Compile the final PDF and confirm four content pages.
-- [ ] Confirm A4 size and embedded fonts.
+- [x] Compile and visually inspect the final three-page PDF (within the four-page content limit).
+- [x] Confirm A4 size and embedded fonts.
 - [ ] Complete the responsible-NLP checklist accurately.
 - [ ] Confirm all authors and contribution statements.
 
@@ -42,7 +42,7 @@
 - [ ] Replace generic citation authorship with the final author list.
 - [x] Add `repository-code` to `CITATION.cff` after the URL is known.
 - [x] Configure the Git remote and push the default branch.
-- [ ] Confirm both GitHub Actions workflows pass.
+- [x] Confirm both GitHub Actions workflows pass.
 - [x] Enable private vulnerability reporting.
 - [x] Add repository topics and a concise description.
 - [x] Create GitHub release `v0.1.0` with release notes.

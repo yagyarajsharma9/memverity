@@ -1,9 +1,24 @@
 # MemoryPatch-LM — Status
 
 Last updated: 2026-07-13
-Verdict: The verified-memory engine (patches, archive-don't-delete, leakage metric, honesty matrix, Task 7/8) is real, honest, and committed. A prior session produced fake "real conversation eval" + fake plugin docs — those have been removed; the working tree is clean (only real improvements retained). The project is a research prototype, NOT yet a product and NOT yet publishable: real-data eval, head-to-head baselines, and an external-memory adapter are still REMAINING.
+Verdict: P0a (real-data eval via the live agent) and P1a (OpenAI-compatible adapter + plugin wrapper) are now DONE and committed, replacing the prior session's fake equivalents. Honest real-style numbers: guardrails-OFF route 0.375 / answer 0.105 / leakage 0. The verified-patch layer keeps `outdated_leakage=0` even as routing/extraction degrade — that is the actual contribution. Remaining: scale the real-style set, head-to-head on STALE/DCR, router-quality lift, paper submission.
 
 ## ✅ DONE (with evidence)
+- **Real-style conversation eval (P0a, via live agent)**: 10 handcrafted
+  conversations / 80 turns run *through* `OpenWorldMemoryPatchAgent.respond` in
+  `scripts/run_real_eval.py`. Honest 1.5B numbers — guardrails-ON: route 0.613 /
+  memory-write 0.298 / answer 0.526 / leakage 0; guardrails-OFF: route 0.375 /
+  memory-write 0.149 / answer 0.105 / leakage 0. NOT self-annotated (the agent
+  really runs; route comes from the agent's own `route` event). Evidence:
+  `data/realstyle_10.jsonl`, `scripts/run_real_eval.py`,
+  `outputs/realstyle_eval.json`; PAPER.md §5 limitation #5.
+- **OpenAI-compatible backend adapter (P1a, model independence)**: `OpenAIBackend`
+  POSTs to any `/v1/chat/completions` endpoint (OpenAI, llama.cpp server, vLLM,
+  Ollama, Mythos Nano). `run_benchmark.py` / `run_real_eval.py` accept
+  `--backend openai --base-url <url>`. `src/memorypatch_lm/plugin.py::MemoryPatchPlugin`
+  exposes `.remember()/.answer()/.route()`. `pyproject.toml` enables
+  `pip install -e .` (local, NOT published). Evidence: `src/memorypatch_lm/openai_backend.py`,
+  `src/memorypatch_lm/plugin.py`, `pyproject.toml`; PAPER.md §5.1.
 - **Verified patch layer (C1)**: before/after clone-and-simulate verifier.
   Evidence: `src/memorypatch_lm/patches.py`; Task 6 benchmark 10/10
   (`outputs/verification_benchmark.json`).

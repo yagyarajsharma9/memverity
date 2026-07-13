@@ -172,3 +172,11 @@ git status --short   # only the 3 real improvements + real outputs + STATUS.md
 
 If `git status` shows anything other than the documented real improvements + real
 outputs + `.claude/` + `STATUS.md`, stop and investigate before writing code.
+
+## Mthos-nano bridge (P1c)
+
+The Mthos-nano folder at `C:\Users\yagya\OneDrive\Desktop\Mthos-nano` exposes an
+OpenAI-compatible server at `http://127.0.0.1:8080/v1` via
+`scripts/run-server.sh`; with `OpenAIBackend`, point `--base-url` there to use
+Mythos Nano 3B as the brain with MemoryPatch-LM as verified memory. Expect worse
+routing than Qwen-1.5B, and report that degradation honestly.

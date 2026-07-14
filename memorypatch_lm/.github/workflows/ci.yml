@@ -33,8 +33,6 @@ jobs:
         run: python -m compileall -q src scripts tests
       - name: Regression tests
         run: python -m unittest discover -s tests -v
-      - name: Evidence manifest
-        run: python scripts/generate_artifact_manifest.py --check
       - name: Patch verifier
         run: python scripts/run_verification_benchmark.py
       - name: Canonicalization

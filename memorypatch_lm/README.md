@@ -50,14 +50,15 @@ On the 50-user templated fixed-key benchmark:
 | Vector append memory | 0.455 | 100 |
 
 Zero leakage is not sufficient evidence of answer quality: a router that writes
-nothing also cannot leak stored stale values. See [STATUS.md](STATUS.md) for the
-authoritative evidence ledger and [HONEST_EVALUATION.md](HONEST_EVALUATION.md)
-for the evaluation-integrity rules.
+nothing also cannot leak stored stale values. The full evidence ledger, honest
+evaluation numbers, and evaluation-integrity rules are bundled in
+[`research-bundle.zip`](research-bundle.zip) (datasets, outputs, figures, and
+dev/provenance docs) — not in the product tree.
 
 The live Hy3 result used only `tencent/hy3:free`, verified from every provider
 response. MemVerity improved exact cross-session answers from 0/19 to 5/19,
 but the absolute result remains weak and four answers leaked a superseded value.
-See [the live report](outputs/hy3_live/HY3_LIVE_EVALUATION.md).
+The live evaluation JSON and report are in [`research-bundle.zip`](research-bundle.zip).
 
 ## Installation
 
@@ -93,25 +94,23 @@ not included in this repository.
 
 ## Quick start
 
-Generate a deterministic dataset and run the rule controller:
+Run the deterministic patch-verification benchmark and the compaction demo (no
+model download required):
 
 ```bash
-python scripts/generate_benchmark.py --users 50 --levels 5 --output data/synthetic_users.jsonl
-python scripts/run_benchmark.py --dataset data/synthetic_users.jsonl --system memverity
+python scripts/run_verification_benchmark.py
+python scripts/run_compaction_demo.py
 ```
 
-Run the cached Transformers model:
+Start the verified MCP memory server for a coding agent (see the MCP section):
 
 ```bash
-python scripts/run_benchmark.py \
-  --dataset data/llm_check_users.jsonl \
-  --system llm_memverity \
-  --model-name Qwen/Qwen2.5-1.5B-Instruct \
-  --max-new-tokens 128 \
-  --local-files-only
+python -m pip install -e ".[mcp]"
+memverity-mcp
 ```
 
-Add `--no-guardrails` to measure the model without deterministic routing aids.
+The dataset-generation and evaluation scripts are research tooling kept in
+[`research-bundle.zip`](research-bundle.zip), not in the product tree.
 
 ## HTTP service
 
@@ -164,32 +163,32 @@ python scripts/run_compaction_demo.py
 
 Expected core results:
 
-- regression tests: 4/4;
+- regression tests: pass (10 tests; the MCP protocol test is skipped unless the
+  `mcp` extra is installed);
 - patch verification: 10/10;
 - canonicalization: 12/12;
 - cross-source crafted metrics: all pass;
 - compaction: original keys remain retrievable and stale summaries are rejected.
 
-See [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and [RUN_COMMANDS.md](RUN_COMMANDS.md)
-for complete commands and artifact provenance.
+Complete evaluation commands and artifact provenance are in
+[`research-bundle.zip`](research-bundle.zip).
 
 ## Repository map
 
 ```text
-src/memverity/   package implementation
-scripts/              benchmark, demo, ingestion, evaluation, and server entry points
+src/memverity/        package implementation (the verified memory controller)
+scripts/              product entry points: serve.py + verification/demo scripts
 tests/                fast stdlib regression tests
-data/                 synthetic and handcrafted evaluation datasets
-outputs/              recorded JSON evidence
-figures/              benchmark figures and generators
+data/sample_corpus/   text used by the product ingestion demos
+.memverity/           runtime JSONL memory store (gitignored)
+research-bundle.zip   full research: datasets, evidence, figures, dev docs, scripts
 MCP.md                coding-agent MCP installation and configuration
-DEVELOPMENT_LOG.md    before/during/after maintenance record
 ```
 
-Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md). The concise
-evaluation record is in [STATUS.md](STATUS.md), with exact reproduction commands
-in [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Repository cleanup and feature
-history are recorded in [DEVELOPMENT_LOG.md](DEVELOPMENT_LOG.md).
+Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md). The full evidence
+ledger, honest-evaluation numbers, and maintenance history are bundled in
+[`research-bundle.zip`](research-bundle.zip) — the repository ships the product
+only, not the research.
 
 ## Scope and limitations
 

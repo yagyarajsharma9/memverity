@@ -6,6 +6,17 @@ All notable public changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- Repository now ships the product only. Datasets, evaluation outputs, figures,
+  dev/provenance docs, and research scripts were untracked and bundled into
+  `research-bundle.zip` committed at the repo root. The private manuscript under
+  `deliverables/` stays gitignored.
+- `README.md`, `CONTRIBUTING.md`, and the repository map now point to
+  `research-bundle.zip` instead of removed research files.
+- CI "Evidence manifest" step removed (it depended on a research script that is
+  no longer in the product tree).
+
 ## [0.3.1] - 2026-07-14
 
 ### Added
@@ -58,7 +69,8 @@ All notable public changes are documented here. The format follows
 ### Removed
 
 - Research manuscript, submission materials, paper-build workflow, and paper
-  release asset from the software repository.
+  release asset from the software repository. Research artifacts are now bundled
+  in-repo as `research-bundle.zip` rather than attached as a separate release asset.
 
 ### Added
 

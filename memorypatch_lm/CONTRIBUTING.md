@@ -29,7 +29,9 @@ python scripts/run_compaction_demo.py
 - Do not add benchmark-specific strings to general guardrails or safety checks.
 - Report guardrails-on and guardrails-off results separately.
 - Never replace recorded outputs without documenting the command and code state.
-- Update `STATUS.md`, `PAPER.md`, and `REPRODUCIBILITY.md` when claims change.
+- Update [`research-bundle.zip`](research-bundle.zip) and `CHANGELOG.md` when
+  claims or results change. The evidence ledger and honest-evaluation numbers
+  live in the research bundle, not the product tree.
 - Do not commit model weights, credentials, private conversations, or API tokens.
 
 ## Code style

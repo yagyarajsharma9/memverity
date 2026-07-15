@@ -112,7 +112,7 @@ memory controller directly, so coding agents do not need a second LLM backend.
 ```text
 Codex / Claude Code / OpenCode
   -> MCP stdio
-  -> remember / verify / recall / search / history / forget / status
+  -> remember / verify / recall / search / history / forget / status / verify_answer
   -> PatchManager and MemoryStore
   -> project-local .memverity/memory.jsonl
 ```

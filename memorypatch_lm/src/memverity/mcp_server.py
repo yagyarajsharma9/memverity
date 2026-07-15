@@ -36,6 +36,16 @@ def recall(key: str) -> dict[str, Any]:
 
 
 @mcp.tool()
+def verify_answer(draft: str) -> dict[str, Any]:
+    """Verify a draft answer does not leak a superseded (archived) memory value.
+
+    Run this before sending an answer to the user. Returns passed=False when the
+    draft contains a stale value whose key currently has a different active value.
+    """
+    return service.verify_answer(draft)
+
+
+@mcp.tool()
 def search(query: str, limit: int = 10) -> dict[str, Any]:
     """Search active memory when the exact key is unknown."""
     return service.search(query, limit)

@@ -43,7 +43,8 @@ class MCPProtocolTests(unittest.TestCase):
                     names = {tool.name for tool in tools.tools}
                     self.assertEqual(
                         names,
-                        {"remember", "verify", "recall", "search", "history", "forget", "status"},
+                        {"remember", "verify", "recall", "search", "history",
+                         "forget", "status", "verify_answer"},
                     )
 
                     write = await session.call_tool(

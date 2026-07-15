@@ -31,6 +31,7 @@ different path for each project or user that must remain isolated.
 | `history` | Inspect active and archived records |
 | `forget` | Archive a key so it is no longer current |
 | `status` | Show the store path, counts, and active keys |
+| `verify_answer` | Check a draft answer for leaked superseded (archived) values — run before replying to the user |
 
 Use stable dotted keys such as `project.test_command`, `project.architecture`,
 or `user.editor_preference`. The `remember` tool uses `PatchManager`; a rejected

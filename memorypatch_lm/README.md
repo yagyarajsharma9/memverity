@@ -141,7 +141,9 @@ memverity-mcp
 ```
 
 The server exposes verified `remember`, `verify`, `recall`, `search`, `history`,
-`forget`, and `status` tools. It works with MCP clients such as Codex, Claude
+`forget`, `status`, and `verify_answer` tools. `verify_answer` checks a draft
+reply for leaked superseded (archived) values and should be run before sending
+an answer to the user. It works with MCP clients such as Codex, Claude
 Code, and OpenCode without a separate LLM backend or network service. Memory is
 stored in `.memverity/memory.jsonl` by default and can be moved with the
 `MEMVERITY_STORE` environment variable.

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import re
 
 from .memory import MemoryStore
 from .schema import MemoryStatus, Patch, PatchStatus, now_iso
@@ -255,6 +256,68 @@ class PatchVerifier:
             if k in {"forgetting_test", "regression_test", "leakage_test"}
         )
         return checks
+
+    def verify_answer(self, store: MemoryStore, draft: str) -> dict:
+        """Verify a draft answer does not leak a superseded (archived) value.
+
+        This is the read-side mirror of ``verify_memory_update``. Writes are
+        already guarded, but the live Hy3 evaluation showed the remaining leaks
+        happen at *answer* time: the model answered from its own context instead
+        of from verified memory, surfacing an outdated value. This checks the
+        committed answer against the store's archived state and flags any
+        superseded value whose key now has a different active value.
+
+        Deterministic and model-independent (no LLM call). Returns structured
+        findings so a client can treat ``passed`` as a pre-send gate.
+        """
+        stale: list[tuple[str, str]] = []
+        for memory in store.memories:
+            if memory.status != MemoryStatus.ARCHIVED:
+                continue
+            if memory.source == "compaction":
+                key_values = memory.metadata.get("key_values")
+                if isinstance(key_values, dict):
+                    for key, value in key_values.items():
+                        stale.append((key, str(value)))
+            else:
+                stale.append((memory.key, memory.value))
+
+        findings = []
+        normalized_draft = self._normalize_text(draft)
+        for key, value in stale:
+            stale_norm = self._normalize_text(value)
+            if len(stale_norm) < 3:
+                # Skip trivial/placeholder values to avoid false positives.
+                continue
+            if not re.search(r"\b" + re.escape(stale_norm) + r"\b", normalized_draft):
+                continue
+            current = store.answer_key(key)
+            if current is None:
+                findings.append({
+                    "key": key,
+                    "stale_value": value,
+                    "current_value": None,
+                    "kind": "archived_no_active",
+                })
+            elif self._normalize_text(current) != stale_norm:
+                findings.append({
+                    "key": key,
+                    "stale_value": value,
+                    "current_value": current,
+                    "kind": "superseded",
+                })
+
+        return {
+            "passed": len(findings) == 0,
+            "checked_stale_values": len(stale),
+            "findings": findings,
+        }
+
+    @staticmethod
+    def _normalize_text(text: str) -> str:
+        """Lowercase, strip punctuation, collapse whitespace for substring matching."""
+        collapsed = re.sub(r"[^a-z0-9 ]", " ", (text or "").lower())
+        return " ".join(collapsed.split())
 
     def _active_snapshot(self, store: MemoryStore) -> dict[str, str | None]:
         """Latest active value per key, using the store's own retrieval path."""

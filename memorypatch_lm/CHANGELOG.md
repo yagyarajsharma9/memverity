@@ -6,6 +6,15 @@ All notable public changes are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- **Answer-time read verifier** (`PatchVerifier.verify_answer`): the read-side
+  mirror of the write verifier. It flags a draft answer that contains a
+  superseded (archived) memory value whose key now has a different active value,
+  closing the leak gap seen at answer time in the live Hy3 evaluation. Exposed
+  as the `verify_answer` MCP tool so any client can gate replies before sending
+  them. Deterministic, model-independent, and covered by regression tests.
+
 ### Changed
 
 - Repository now ships the product only. Datasets, evaluation outputs, figures,

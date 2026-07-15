@@ -80,6 +80,15 @@ class MemVerityMCPService:
         value = self.store.answer_key(normalized)
         return {"found": value is not None, "key": normalized, "value": value}
 
+    def verify_answer(self, draft: str) -> dict[str, Any]:
+        """Verify a draft answer does not leak a superseded (archived) value.
+
+        Read-side mirror of the write verifier. Run this *before* sending an
+        answer to the user; ``passed=False`` means the draft contains a stale
+        value whose key now has a different active value. Deterministic, no LLM.
+        """
+        return self.manager.verifier.verify_answer(self.store, draft)
+
     def search(self, query: str, limit: int = 10) -> dict[str, Any]:
         """Search active memory keys and values with lightweight token overlap."""
         terms = self._tokens(query)

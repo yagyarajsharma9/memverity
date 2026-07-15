@@ -67,6 +67,20 @@ class MCPServiceTests(unittest.TestCase):
         self.assertTrue(result["would_accept"])
         self.assertFalse(self.service.recall("project.framework")["found"])
 
+    def test_verify_answer_flags_stale_leak(self) -> None:
+        self.service.remember("current_city", "Kathmandu", "Moved to Kathmandu")
+        # A correction archives the old value.
+        self.service.remember("current_city", "Lalitpur", "Moved again to Lalitpur")
+        result = self.service.verify_answer("I still live in Kathmandu.")
+        self.assertFalse(result["passed"])
+        self.assertEqual(result["findings"][0]["current_value"], "Lalitpur")
+
+    def test_verify_answer_passes_clean_draft(self) -> None:
+        self.service.remember("current_city", "Kathmandu", "Moved to Kathmandu")
+        result = self.service.verify_answer("You now live in Kathmandu.")
+        self.assertTrue(result["passed"])
+        self.assertEqual(result["findings"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,8 +50,6 @@ from `pyproject.toml`** — every target module's `main()` was verified to exist
 
 | Entry point | Target |
 |-------------|--------|
-| `memverity-benchmark` | `scripts.run_benchmark:main` |
-| `memverity-real-eval` | `scripts.run_real_eval:main` |
 | `memverity-canonicalization-tests` | `scripts.run_canonicalization_tests:main` |
 | `memverity-compaction-demo` | `scripts.run_compaction_demo:main` |
 | `memverity-consolidation-demo` | `scripts.run_consolidation_demo:main` |
@@ -66,14 +64,10 @@ from `pyproject.toml`** — every target module's `main()` was verified to exist
 The package is installed editable (`pip show memverity` -> v0.3.1); `memverity-mcp`
 and `memverity-serve` are on PATH.
 
-> **Known caveat (repo, not manifest only):** `memverity-benchmark`
-> (`scripts.run_benchmark`) and `memverity-real-eval` (`scripts.run_real_eval`)
-> are wired as product entry points in `pyproject.toml`, but §7 of this manifest
-> and `STATUS.md` classify those two scripts as *research tooling* (they need a
-> served model / GPU and are not part of the deterministic product surface).
-> Decide one of: (a) drop these two entry points from `pyproject.toml`, or
-> (b) reclassify them as product eval scripts. Left as-is for now; flag, don't
-> silently change `pyproject.toml`.
+`scripts/run_benchmark.py` and `scripts/run_real_eval.py` are **research
+tooling** (they need a served model / GPU and are not part of the deterministic
+product surface). They intentionally have **no** product entry point, per §7.
+They remain in `scripts/` as importable modules but are not exposed as CLIs.
 
 ---
 
@@ -110,8 +104,10 @@ above.)*
 | `scripts/run_source_verification_demo.py` | `memverity-source-verification-demo` | source-trust verification demo |
 | `scripts/run_text_ingestion_demo.py` | `memverity-text-ingestion-demo` | text ingestion demo |
 | `scripts/run_ingestion_pipeline.py` | `memverity-ingestion` | local + web ingestion pipeline |
-| `scripts/run_benchmark.py` | `memverity-benchmark` | fixed-key benchmark (research; see §2 caveat) |
-| `scripts/run_real_eval.py` | `memverity-real-eval` | open-world agent eval (research; see §2 caveat) |
+
+**Research scripts also in `scripts/` (no product entry point; see §7):**
+`run_benchmark.py` (fixed-key benchmark) and `run_real_eval.py` (open-world
+agent eval). They are importable modules but are not exposed as CLIs.
 
 ---
 

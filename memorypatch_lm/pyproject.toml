@@ -29,8 +29,6 @@ quantization = ["torch", "transformers", "accelerate", "bitsandbytes"]
 mcp = ["mcp>=1.27,<2"]
 
 [project.scripts]
-memverity-benchmark = "scripts.run_benchmark:main"
-memverity-real-eval = "scripts.run_real_eval:main"
 memverity-canonicalization-tests = "scripts.run_canonicalization_tests:main"
 memverity-compaction-demo = "scripts.run_compaction_demo:main"
 memverity-consolidation-demo = "scripts.run_consolidation_demo:main"

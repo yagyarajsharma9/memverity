@@ -51,14 +51,13 @@ On the 50-user templated fixed-key benchmark:
 
 Zero leakage is not sufficient evidence of answer quality: a router that writes
 nothing also cannot leak stored stale values. The full evidence ledger, honest
-evaluation numbers, and evaluation-integrity rules are bundled in
-[`research-bundle.zip`](research-bundle.zip) (datasets, outputs, figures, and
+evaluation numbers, and evaluation-integrity rules are provided as a separate research archive (datasets, outputs, figures, and
 dev/provenance docs) — not in the product tree.
 
 The live Hy3 result used only `tencent/hy3:free`, verified from every provider
 response. MemVerity improved exact cross-session answers from 0/19 to 5/19,
 but the absolute result remains weak and four answers leaked a superseded value.
-The live evaluation JSON and report are in [`research-bundle.zip`](research-bundle.zip).
+The live evaluation JSON and report are provided as a separate research archive.
 
 ## Installation
 
@@ -110,7 +109,7 @@ memverity-mcp
 ```
 
 The dataset-generation and evaluation scripts are research tooling kept in
-[`research-bundle.zip`](research-bundle.zip), not in the product tree.
+a separate research archive, not in the product tree.
 
 ## HTTP service
 
@@ -171,7 +170,7 @@ Expected core results:
 - compaction: original keys remain retrievable and stale summaries are rejected.
 
 Complete evaluation commands and artifact provenance are in
-[`research-bundle.zip`](research-bundle.zip).
+a separate research archive.
 
 ## Repository map
 
@@ -181,14 +180,12 @@ scripts/              product entry points: serve.py + verification/demo scripts
 tests/                fast stdlib regression tests
 data/sample_corpus/   text used by the product ingestion demos
 .memverity/           runtime JSONL memory store (gitignored)
-research-bundle.zip   full research: datasets, evidence, figures, dev docs, scripts
+research artifacts  full research datasets, evidence, figures, dev docs, and scripts are provided separately (not in this repository)
 MCP.md                coding-agent MCP installation and configuration
 ```
 
 Architecture details are in [ARCHITECTURE.md](ARCHITECTURE.md). The full evidence
-ledger, honest-evaluation numbers, and maintenance history are bundled in
-[`research-bundle.zip`](research-bundle.zip) — the repository ships the product
-only, not the research.
+ledger, honest-evaluation numbers, and maintenance history are provided as a separate research archive — the repository ships the product only, not the research.
 
 ## Scope and limitations
 

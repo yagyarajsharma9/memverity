@@ -27,7 +27,7 @@ dependencies = [
 [project.optional-dependencies]
 models = ["torch", "transformers", "accelerate"]
 quantization = ["torch", "transformers", "accelerate", "bitsandbytes"]
-mcp = ["mcp>=1.27,<2"]
+mcp = ["mcp>=1.27,<3"]
 
 [project.scripts]
 memverity-benchmark = "scripts.run_benchmark:main"
